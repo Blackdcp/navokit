@@ -1,10 +1,26 @@
 ---
-title: "Cross-Scene Lighting Continuity in AI Video: How to Lock Color Grading and Photometric Consistency"
-description: "Why sequential AI video shots drift into mismatched color spaces, and how the Color Palette Invariance Vector (CPIV) locks grading, exposure ratios, and key-light angles across multi-shot cuts."
-date: "2026-09-16"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: >-
+  Cross-Scene Lighting Continuity in AI Video: How to Lock Color Grading and
+  Photometric Consistency
+description: >-
+  Why sequential AI video shots drift into mismatched color spaces, and how the
+  Color Palette Invariance Vector (CPIV) locks grading, exposure ratios, and
+  key-light angles across multi-shot cuts.
+date: '2026-09-16'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
+tldr: >-
+  Maintaining lighting and color consistency across multiple AI video shots
+  requires locking a reusable visual bible inside every prompt: keep the light
+  direction, color temperature (e.g., 3200K warm tungsten vs. overcast
+  daylight), contrast profile, and lens/film palette identical across scenes
+  while varying only the subject action and camera framing.
+sources:
+  - title: Academy Color Encoding System (ACES) Overview
+    url: 'https://www.oscars.org/science-technology/sci-tech-projects/aces'
+relatedTools:
+  - free-ai-video-generator
 ---
 
 If you have ever tried editing multiple AI-generated video shots into a continuous cinematic sequence, you have hit the most notorious wall in generative filmmaking:

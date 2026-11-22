@@ -5,7 +5,7 @@ date: "2026-07-15"
 updatedAt: "2026-11-22"
 workflowId: "content-export"
 toolIds: ["markdown-to-image"]
-relatedTools: ["markdown-to-image", "ai-social-booster"]
+relatedTools: ["ai-word-checker", "markdown-to-image", "ai-social-booster"]
 intent: "how_to"
 difficulty: "beginner"
 readingTime: 6
@@ -22,6 +22,8 @@ If you use Claude for writing, editing, or coding, you have probably noticed a r
 Whether Claude opens with *"Here's my honest take"*, describes an architectural detail as a *"load-bearing seam"*, or invites you to *"delve into the nuanced tapestry"*, these overused buzzwords immediately signal AI-generated prose. They pad your sentences with filler and dilute direct technical or editorial writing.
 
 Below is the complete list of **words Claude overuses**, plain-English replacements, a **copy-paste negative-constraint system prompt**, and a quick way to **disable flavor text in Claude Code**.
+
+> **Want to scan a draft right now?** Paste your text into our free, 100% browser-local [AI Buzzword & Cliché Checker](/en/tools/ai-word-checker)—it highlights every overused Claude & ChatGPT phrase in context, lets you replace clichés in one click, and generates a tailored System Prompt or `CLAUDE.md` rule block.
 
 ## What Words Does Claude Overuse? (Quick Reference Table)
 

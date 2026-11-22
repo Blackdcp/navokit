@@ -1,10 +1,18 @@
 ---
-title: "跨分镜光影一致性：如何在 AI 视频中锁定电影调色与环境光色谱"
-description: "为什么拼接 AI 分镜总会因为冷暖色温跳跃而秒变业余废片？揭秘「调色不变性向量（CPIV）」，彻底锁死色温、光比与黑电平，打造好莱坞级连贯长片。"
-date: "2026-09-16"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 跨分镜光影一致性：如何在 AI 视频中锁定电影调色与环境光色谱
+description: 为什么拼接 AI 分镜总会因为冷暖色温跳跃而秒变业余废片？揭秘「调色不变性向量（CPIV）」，彻底锁死色温、光比与黑电平，打造好莱坞级连贯长片。
+date: '2026-09-16'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
+tldr: >-
+  让多段 AI 生成视频保持跨镜头光影与色彩一致，关键是在每个分镜提示词中复用同一套“光影锚点”：固定主光方向、色温基调（如 3200K
+  暖钨丝灯或冷阴天漫射光）、对比度与胶片色调描述，跨分镜只改变主体动作与景别构图。
+sources:
+  - title: 电影艺术与科学学院：ACES 色彩编码系统官方介绍
+    url: 'https://www.oscars.org/science-technology/sci-tech-projects/aces'
+relatedTools:
+  - free-ai-video-generator
 ---
 
 每一个尝试用生成式 AI 制作微电影或商业广告的创作者，都会在后期剪辑台上遭遇同一个毁灭性的噩梦：

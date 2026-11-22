@@ -28,6 +28,16 @@ export const productMedia: Record<string, ProductMedia> = {
     imageSourceUrl: "/images/tool-examples/mermaid-diagram-card.png",
     checkedAt: "2026-11-21",
   },
+  "ai-word-checker": {
+    image: "/images/tool-examples/ai-word-checker-card.png",
+    imageAlt: {
+      en: "NavoKit AI Buzzword Checker highlighting overused Claude words like honest take, delve, load-bearing, and tapestry with plain replacements.",
+      zh: "NavoKit AI 味/套话检测器界面示例，高亮标出高频 AI 套话并给出人话替换建议。",
+    },
+    sourceUrl: "https://www.navokit.com/en/tools/ai-word-checker",
+    imageSourceUrl: "/images/tool-examples/ai-word-checker-card.png",
+    checkedAt: "2026-11-22",
+  },
   "ai-social-booster": {
     image: "/images/tool-examples/social-workspace-launch.png",
     imageAlt: {

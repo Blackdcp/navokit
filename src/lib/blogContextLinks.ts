@@ -40,6 +40,13 @@ export function getBlogContextLinks(post: BlogPost): BlogContextLink[] {
   const links: BlogContextLink[] = [];
   const seen = new Set<string>();
 
+  if (/(claude|buzzword|ai-words|anti-ai|copywriting|authentic-ai|套话|腔调|文案)/.test(text)) {
+    const href = `/${lang}/tools/ai-word-checker`;
+    if (!seen.has(href)) {
+      seen.add(href);
+      links.push({ label: lang === "zh" ? "AI 味/套话检测器（免费本地）" : "AI Buzzword & Cliché Checker", href, kind: "workflow" });
+    }
+  }
   if (/(mermaid|flowchart|sequence|diagram|architecture|流程图|架构图|时序图)/.test(text)) {
     const href = `/${lang}/tools/mermaid-to-image`;
     if (!seen.has(href)) {

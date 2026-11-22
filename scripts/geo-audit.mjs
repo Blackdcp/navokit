@@ -206,6 +206,7 @@ async function main() {
       ["/alternatives/flora", "CollectionPage"],
       ["/tools/markdown-to-image/chatgpt-to-image", "WebApplication"],
       ["/tools/mermaid-to-image", "WebApplication"],
+      ["/tools/ai-word-checker", "WebApplication"],
     ]) {
       const pathname = `/${lang}${suffix}`;
       const page = await getPage(base.origin, pathname);

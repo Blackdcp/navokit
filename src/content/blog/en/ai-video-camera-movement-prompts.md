@@ -1,10 +1,22 @@
 ---
-title: "Camera Movement Prompt Engineering: Directing Cinematic Shots in AI Video"
-description: "Master pan, tilt, zoom, dolly, and roll using the 6-DOF Cinematographic Syntax Matrix to produce predictable, studio-grade AI video camera dynamics."
-date: "2026-08-19"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'Camera Movement Prompt Engineering: Directing Cinematic Shots in AI Video'
+description: >-
+  Master pan, tilt, zoom, dolly, and roll using the 6-DOF Cinematographic Syntax
+  Matrix to produce predictable, studio-grade AI video camera dynamics.
+date: '2026-08-19'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
+tldr: >-
+  To control camera movement reliably in text-to-video prompts, specify one
+  clear physical camera verb (such as slow push-in, lateral truck, low-angle
+  tracking, or 360-degree orbital arc), pair it with a single continuous subject
+  motion, and avoid stacking conflicting camera moves in the same short clip.
+sources:
+  - title: 'MDN Web Docs: HTML Video & Media Formats Guide'
+    url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Formats'
+relatedTools:
+  - free-ai-video-generator
 ---
 
 Most AI video creators hit the same frustrating bottleneck: you generate a visually stunning character or scene, but the camera drifts aimlessly, tilts upside-down, or behaves like a floating smartphone held by an amateur.

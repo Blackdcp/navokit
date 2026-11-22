@@ -1,11 +1,26 @@
 ---
-title: "The Jevons Paradox of AI Compute: Why Cheaper Inference Means Exponential Demand"
-description: "As LLM API costs approach zero, the demand for compute won't stabilize—it will violently explode. Unpacking the economics of agentic loops and infinite context elasticity."
-date: "2026-08-11"
-updatedAt: "2026-08-11T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: >-
+  The Jevons Paradox of AI Compute: Why Cheaper Inference Means Exponential
+  Demand
+description: >-
+  Why cheaper AI inference tokens expand total compute demand instead of
+  shrinking it: Jevons Paradox, elastic agentic workloads, and infrastructure
+  economics explained.
+date: '2026-08-11'
+updatedAt: '2026-08-11T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
+tldr: >-
+  Under the Jevons Paradox in AI compute, falling per-token inference costs
+  rarely reduce total compute spending—instead, cheaper intelligence unlocks
+  elastic workloads like multi-step coding agents, test-time reasoning search,
+  and continuous background automation that consume far more total tokens.
+sources:
+  - title: 'Wikipedia: Jevons Paradox (Historical Economics Reference)'
+    url: 'https://en.wikipedia.org/wiki/Jevons_paradox'
+relatedTools:
+  - mermaid-to-image
 ---
 
 In 1865, English economist William Stanley Jevons observed a counterintuitive phenomenon: technological improvements that increased the efficiency of coal use didn't lead to a decrease in coal consumption. Instead, they caused consumption to skyrocket. By making coal power cheaper and more efficient, it became economically viable for vastly more applications. 

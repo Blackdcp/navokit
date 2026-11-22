@@ -1,0 +1,23 @@
+{
+  "id": "ai-word-checker",
+  "categoryId": "writing",
+  "categoryName": "Writing & Editing",
+  "title": "AI Buzzword Checker",
+  "subtitle": "Highlight Claude and ChatGPT overused words locally, replace clichés in one click, and copy a custom system prompt.",
+  "tags": ["Claude buzzwords", "Writing polish", "Local tool"],
+  "features": [
+    "Highlights 70+ overused English and Chinese AI buzzwords locally",
+    "One-click inline replacement and Auto-clean with Undo",
+    "Generates custom Claude Projects system prompts and CLAUDE.md blocks",
+    "100% browser-local with zero text upload"
+  ],
+  "status": "available",
+  "processingNote": "Scanning and editing happen locally in your browser.",
+  "isFeatured": false,
+  "homePriority": 4,
+  "homeAccent": "slate",
+  "homeIcon": "✦",
+  "homePreviewTitle": "0 AI buzzwords",
+  "homePreviewText": "Spot 'delve', 'honest take', and 'load-bearing' locally and copy a clean prompt.",
+  "homePreviewMeta": "Local scan · System Prompt"
+}

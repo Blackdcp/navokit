@@ -1,11 +1,22 @@
 ---
-title: "向量数据库通用化终局：为什么 pgvector 和嵌入式 SQLite 正在吞噬独立向量引擎"
-description: "纯向量数据库赛道的神话破灭：深度拆解“双数据库分布式同步梦魇”、PostgreSQL HNSW 性能平替与 SQLite 边缘本地向量革命。"
-date: "2026-09-10"
-updatedAt: "2026-09-10T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 向量数据库通用化终局：为什么 pgvector 和嵌入式 SQLite 正在吞噬独立向量引擎
+description: 纯向量数据库赛道的神话破灭：深度拆解“双数据库分布式同步梦魇”、PostgreSQL HNSW 性能平替与 SQLite 边缘本地向量革命。
+date: '2026-09-10'
+updatedAt: '2026-09-10T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
+tldr: >-
+  独立向量数据库正面临通用化冲击：绝大多数百万至千万级 RAG 业务直接使用 PostgreSQL（pgvector）或嵌入式
+  SQLite（sqlite-vec）即可同时获得 ACID
+  事务、结构化字段联合过滤和极简运维；只有在超大规模低延迟检索、且需与在线事务库严格资源隔离时，独立向量引擎才具不可替代性。
+sources:
+  - title: pgvector：PostgreSQL 开源向量检索扩展
+    url: 'https://github.com/pgvector/pgvector'
+  - title: sqlite-vec：SQLite 嵌入式向量检索扩展
+    url: 'https://github.com/asg017/sqlite-vec'
+relatedTools:
+  - mermaid-to-image
 ---
 
 在 2023 年大模型爆火的初期，风险投资机构向一众“独立向量数据库”（Standalone Vector DB，如 Pinecone、Weaviate、Milvus、Qdrant）狂掷了数亿美元。当时的故事极具诱惑力：*向量嵌入是全新的数据范式！传统关系型数据库根本无法承受高维 HNSW 索引的实时写入与召回！*

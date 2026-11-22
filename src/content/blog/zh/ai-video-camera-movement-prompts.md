@@ -1,10 +1,18 @@
 ---
-title: "AI 视频运镜提示词工程：推拉摇移与镜头语法的精准控制"
-description: "掌握基于 6 自由度（6-DOF）的运镜语法矩阵，用数学与工业级镜头动力学指令彻底终结 AI 视频镜头漂移与人物畸变。"
-date: "2026-08-19"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: AI 视频运镜提示词工程：推拉摇移与镜头语法的精准控制
+description: 掌握基于 6 自由度（6-DOF）的运镜语法矩阵，用数学与工业级镜头动力学指令彻底终结 AI 视频镜头漂移与人物畸变。
+date: '2026-08-19'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
+tldr: >-
+  想在文生视频提示词里精准控制运镜，核心原则是“单镜头只给一个明确物理机位动作”（如缓慢推进 slow push-in、低机位跟拍 low
+  tracking、横移 truck 或环绕轨道镜头），并只配一个连续主体动作，避免在几秒短片里堆叠相互冲突的复合运镜。
+sources:
+  - title: MDN Web Docs：Web 媒体与视频格式技术指南
+    url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Formats'
+relatedTools:
+  - free-ai-video-generator
 ---
 
 几乎所有 AI 视频创作者都踩过同样的坑：你写出了一段质感极佳的人物和光影提示词，但画面一动起来，镜头就像被喝醉的摄影师手持一样胡乱漂移、上下颠簸，甚至直接把人物扭曲成麻花。

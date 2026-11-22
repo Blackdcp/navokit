@@ -1,0 +1,23 @@
+{
+  "id": "ai-word-checker",
+  "categoryId": "writing",
+  "categoryName": "写作与去 AI 味",
+  "title": "AI 味/套话检测器",
+  "subtitle": "在浏览器本地高亮标出 Claude / ChatGPT 高频套话，一键替换为人话并生成定制反套话系统提示词。",
+  "tags": ["去 AI 味", "Claude 禁用词", "本地工具"],
+  "features": [
+    "内置 70+ 中英文高频 AI 味套话与模板过渡句词库",
+    "点击高亮词逐条替换或一键清理（支持随时撤销）",
+    "自动生成定制 Claude Projects 提示词与 CLAUDE.md 去废话规则",
+    "100% 浏览器本地运行，草稿不上传服务器"
+  ],
+  "status": "available",
+  "processingNote": "所有检测与改写均在你的浏览器本地完成。",
+  "isFeatured": false,
+  "homePriority": 4,
+  "homeAccent": "slate",
+  "homeIcon": "✦",
+  "homePreviewTitle": "0 处 AI 套话",
+  "homePreviewText": "本地检测深入探讨、老实说、Delve 等套话，一键生成反套话提示词。",
+  "homePreviewMeta": "本地检测 · 提示词生成"
+}

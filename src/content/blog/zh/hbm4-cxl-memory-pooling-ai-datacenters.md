@@ -1,11 +1,22 @@
 ---
-title: "从 HBM4 到 CXL 内存池化：AI 智算中心的终极物理墙与解法"
-description: "为什么算力越来越廉价，显存带宽却成了掐死大模型的物理瓶颈？深度剖析 3D 堆叠 HBM4 定制逻辑底座、CXL 3.1 内存池化与搁浅内存的终局救赎。"
-date: "2026-09-14"
-updatedAt: "2026-09-14T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 从 HBM4 到 CXL 内存池化：AI 智算中心的终极物理墙与解法
+description: 为什么算力越来越廉价，显存带宽却成了掐死大模型的物理瓶颈？深度剖析 3D 堆叠 HBM4 定制逻辑底座、CXL 3.1 内存池化与搁浅内存的终局救赎。
+date: '2026-09-14'
+updatedAt: '2026-09-14T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
+tldr: >-
+  大模型推理的核心瓶颈已从纯算力（FLOPs）转向显存带宽与 KV Cache 容量墙。HBM4 通过将单堆栈位宽翻倍至 2048-bit
+  大幅抬高片上带宽，而 CXL（Compute Express Link）内存池化则允许跨节点共享解耦内存，显著降低 AI 智算中心的显存闲置与扩容成本。
+sources:
+  - title: JEDEC 官方发布：HBM4 高带宽内存标准关键特性
+    url: >-
+      https://www.jedec.org/news/pressreleases/jedec-announces-key-attributes-upcoming-hbm4-standard
+  - title: Compute Express Link (CXL) 联盟官方规范
+    url: 'https://computeexpresslink.org/cxl-specification/'
+relatedTools:
+  - mermaid-to-image
 ---
 
 当科技媒体与公众讨论人工智能的算力竞争时，所有人的目光都紧紧盯着英伟达的芯片迭代：*从 Blackwell 到 Rubin，从 10 万卡集群到单机几十 PFLOPS 的浮点算力狂欢！*

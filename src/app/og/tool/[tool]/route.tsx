@@ -8,6 +8,7 @@ type ToolSlug =
   | "ai-social-booster"
   | "markdown-to-image"
   | "mermaid-to-image"
+  | "ai-word-checker"
   | "chatgpt-to-image"
   | "claude-to-image"
   | "obsidian-to-image"
@@ -76,6 +77,17 @@ const toolCards: Record<ToolSlug, OgToolConfig> = {
     outputLabel: "Export",
     outputs: ["Copy PNG in 1 click", "Lossless SVG download", "Light & Dark themes"],
     footer: "Mermaid to Image",
+    accent: "#0B1220",
+  },
+  "ai-word-checker": {
+    eyebrow: "AI BUZZWORD CHECKER",
+    title: "Spot Claude & ChatGPT overused words",
+    subtitle: "Highlight clichés locally, replace in 1 click, and copy a custom prompt.",
+    inputLabel: "Draft",
+    input: "Here's my honest take: let's delve into this nuanced, load-bearing tapestry...",
+    outputLabel: "Clean Edits",
+    outputs: ["70+ EN & ZH clichés", "1-click replace + Undo", "System Prompt & CLAUDE.md"],
+    footer: "AI Buzzword Checker",
     accent: "#0B1220",
   },
   "chatgpt-to-image": {

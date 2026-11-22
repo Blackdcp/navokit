@@ -5,7 +5,7 @@ date: "2026-07-15"
 updatedAt: "2026-11-22"
 workflowId: "content-export"
 toolIds: ["markdown-to-image"]
-relatedTools: ["markdown-to-image", "ai-social-booster"]
+relatedTools: ["ai-word-checker", "markdown-to-image", "ai-social-booster"]
 intent: "how_to"
 difficulty: "beginner"
 readingTime: 6
@@ -22,6 +22,8 @@ sources:
 无论是英文里反复出现的 *"Delve"*、*"Honest take"*、*"Load-bearing seams"*，还是中文里动辄“让我们深入探讨”、“不可否认”、“值得注意的是”、“总而言之”，这些高频套话不仅稀释信息密度，还会一眼暴露“这是 AI 写的”。
 
 下面给你一份可直接落地的 **Claude 高频禁用词对照表**、**一键复制的系统提示词**，以及 **Claude Code 彻底关闭废话输出的 `CLAUDE.md` 配置**。
+
+> **想立刻检测手头的文案有没有“AI 味”？** 直接打开免费纯本地运行的 [AI 腔调与高频套话检测器](/zh/tools/ai-word-checker)——粘贴中英文草稿即可高亮所有高频套话、一键替换成人话，并按命中词自动生成专属 Claude Projects 系统提示词或 `CLAUDE.md` 规则。
 
 ## Claude 最常滥用的“AI 味”词汇对照表
 

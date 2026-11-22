@@ -1,11 +1,19 @@
 ---
-title: "AI算力的杰文斯悖论：为什么推理成本下降只会让需求彻底引爆"
-description: "随着LLM API成本逼近于零，算力需求非但不会趋于稳定，反而会呈指数级爆发。深度拆解智能体循环的经济学与无限上下文弹性。"
-date: "2026-08-11"
-updatedAt: "2026-08-11T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: AI算力的杰文斯悖论：为什么推理成本下降只会让需求彻底引爆
+description: 随着LLM API成本逼近于零，算力需求非但不会趋于稳定，反而会呈指数级爆发。深度拆解智能体循环的经济学与无限上下文弹性。
+date: '2026-08-11'
+updatedAt: '2026-08-11T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
+tldr: >-
+  AI 算力的杰文斯悖论指单次推理 Token 成本大幅下降并不会让总算力消耗萎缩——相反，更便宜的智能会迅速解锁多步 Agent
+  循环、测试时推理搜索与全天候后台自动化等高弹性场景，推动总算力需求呈指数级放大。
+sources:
+  - title: 维基百科：杰文斯悖论（Jevons Paradox）经济学背景
+    url: 'https://en.wikipedia.org/wiki/Jevons_paradox'
+relatedTools:
+  - mermaid-to-image
 ---
 
 1865年，英国经济学家威廉·斯坦利·杰文斯观察到了一个反直觉的现象：提高煤炭使用效率的技术进步，非但没有减少煤炭消耗，反而让消耗量飙升。因为煤炭动力变得更便宜、更高效，它在更多应用场景中变得具备商业可行性。
