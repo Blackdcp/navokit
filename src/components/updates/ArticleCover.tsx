@@ -13,15 +13,14 @@ export default function ArticleCover({ slug, lang, title, className = "", compac
   priority?: boolean;
 }) {
   const cover = getArticleCover(slug, lang);
+  const altText = title ? `${title} — ${cover.alt}` : cover.alt;
   return (
     <div
       className={`article-cover${compact ? " article-cover--compact" : ""}${thumbnail ? " article-cover--thumbnail" : ""} ${className}`.trim()}
       data-cover-theme={cover.theme}
       style={{ "--cover-background": cover.background, "--cover-ink": cover.ink } as CSSProperties}
-      role="img"
-      aria-label={title ? `${title} — ${cover.alt}` : cover.alt}
     >
-      <Image className="article-cover__art" src={cover.src} alt="" aria-hidden="true" width={1200} height={750} loading={priority ? "eager" : "lazy"} unoptimized />
+      <Image className="article-cover__art" src={cover.src} alt={altText} width={1200} height={750} loading={priority ? "eager" : "lazy"} unoptimized />
       <div className="article-cover__caption" aria-hidden="true">
         <span>{cover.eyebrow}</span>
         <strong>{cover.label}</strong>

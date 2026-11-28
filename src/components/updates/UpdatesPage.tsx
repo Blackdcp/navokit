@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "../SiteHeader";
 import SiteFooter from "../SiteFooter";
-import AdBanner from "../AdBanner";
 import { getArticleUpdates, getUpdates } from "../../lib/discovery";
 import { getTopics } from "../../lib/catalog";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "../../lib/schema";
@@ -74,11 +73,6 @@ export default function UpdatesPage({ lang, archive = false, initialTopic = "all
             {!archive && <Link className="updates-archive-link" href={`/${lang}/blog`}>{zh ? "浏览文章归档" : "Browse the article archive"}<span aria-hidden="true">→</span></Link>}
           </aside>
         </div>
-        <aside className="updates-ad" aria-label={zh ? "广告" : "Advertisement"}>
-          <span>{zh ? "广告" : "Advertisement"}</span>
-          <AdBanner adKey="5681eab12afa08484fbf5519ae7b0dfd" width={728} height={90} className="hidden md:flex" />
-          <AdBanner adKey="c8f2c965c00540fcd54ab30efc5a218b" width={320} height={50} className="md:hidden" />
-        </aside>
       </main>
       <SiteFooter lang={lang} />
     </div>

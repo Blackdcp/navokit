@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: "e
       </section>
       <section className="information-section">
         <h2>{zh ? "免费浏览" : "Free to explore"}</h2>
-        <div><p>{zh ? "产品库与内容免费浏览，第三方广告支持网站运营。广告和外部产品由各自的服务商提供，访问时适用相应的政策。" : "The directory and content are free to browse. Third-party advertising supports the site. Ads and external products are supplied by their providers and have their own policies."}</p><Link href={`/${lang}/privacy`}>{zh ? "了解隐私与数据处理 →" : "Read about privacy and data →"}</Link></div>
+        <div><p>{zh ? "产品库、站内工具与内容免费浏览，不挂载弹窗或第三方广告联盟脚本。收录的外部产品由各自的服务商运营，访问时适用相应的政策。" : "The directory, local tools, and content are free to browse without intrusive pop-ups or third-party ad scripts. External products are operated by their respective providers under their own policies."}</p><Link href={`/${lang}/privacy`}>{zh ? "了解隐私与数据处理 →" : "Read about privacy and data →"}</Link></div>
       </section>
     </SiteInformationPage>
   );

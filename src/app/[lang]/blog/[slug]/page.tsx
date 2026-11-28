@@ -18,8 +18,6 @@ import SiteFooter from "../../../../components/SiteFooter";
 import type { Metadata } from "next";
 import { localizedCanonical, SITE_URL } from "../../../../lib/site";
 import { breadcrumbList, safeJsonLd } from "../../../../lib/schema";
-import NativeBanner from "../../../../components/NativeBanner";
-import AdBanner from "../../../../components/AdBanner";
 import { getTopics } from "../../../../lib/catalog";
 import { getPostTopicIds } from "../../../../lib/discovery";
 import { getBlogContextLinks } from "../../../../lib/blogContextLinks";
@@ -212,12 +210,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
               {otherLinks.length > 0 && <><h3>{zh ? "文中外部链接" : "Other links in this article"}</h3><ul>{otherLinks.map(link => <li key={link.url}><a href={link.url} target="_blank" rel="noopener noreferrer"><span>{link.title}</span><ArrowUpRight size={16} aria-hidden="true" /></a><span>{link.hostname}</span></li>)}</ul></>}
             </section>
 
-            <aside className="reading-ad" aria-label={zh ? "广告" : "Advertisement"}>
-              <span>{zh ? "广告" : "Advertisement"}</span>
-              <AdBanner adKey="344331274ea8dd6662b8d4324302c3af" width={468} height={60} className="hidden sm:flex" />
-              <AdBanner adKey="c8f2c965c00540fcd54ab30efc5a218b" width={320} height={50} className="sm:hidden" />
-            </aside>
-
             {relatedTools.length > 0 && <section className="reading-related">
               <div className="reading-section-title"><h2>{zh ? "文中相关工具" : "Related tools"}</h2><Link href={`/${lang}/tools`}>{zh ? "查看产品库" : "See directory"}<ArrowUpRight size={16} aria-hidden="true" /></Link></div>
               <div className="reading-tools">{relatedTools.map(tool => <Link key={tool.id} href={`/${lang}/tools/${tool.id}`}><strong>{tool.title}</strong><span>{tool.subtitle}</span><ArrowUpRight size={18} aria-hidden="true" /></Link>)}</div>
@@ -240,7 +232,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
               <div className="reading-related-posts">{relatedPosts.map(item => <Link key={item.slug} href={`/${lang}/blog/${item.slug}`}><ArticleCover slug={item.slug} title={item.title} lang={lang} compact /><div className="reading-related-copy"><span>{formatBlogIntent(item.intent, lang)} · {formatReadingTime(item, lang)}</span><h3>{item.title}</h3><span className="reading-related-link">{zh ? "阅读文章" : "Read article"}<ArrowUpRight size={16} aria-hidden="true" /></span></div></Link>)}</div>
             </section>}
 
-            <aside className="reading-ad reading-ad--native" aria-label={zh ? "广告" : "Advertisement"}><span>{zh ? "广告" : "Advertisement"}</span><NativeBanner /></aside>
             <div className="reading-end"><Link className="button button--secondary" href={`/${lang}/blog`}><ArrowLeft size={16} aria-hidden="true" />{zh ? "返回文章档案" : "Back to articles"}</Link><a href="#top" className="reading-top-link">{zh ? "回到顶部 ↑" : "Back to top ↑"}</a></div>
           </article>
           <aside className="reading-sidebar">

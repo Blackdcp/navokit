@@ -485,7 +485,7 @@ async function auditPages() {
       descriptionIncludes: "discover emerging tech products",
       canonical: expectedUrl("/en/about"),
       schemas: ["AboutPage"],
-      visibleText: ["New discoveries", "Navo + Kit", "Discover new products", "Third-party advertising"],
+      visibleText: ["New discoveries", "Navo + Kit", "Discover new products", "Free to explore"],
     },
     {
       path: "/zh/about",
@@ -493,14 +493,14 @@ async function auditPages() {
       descriptionIncludes: "发现新锐科技产品",
       canonical: expectedUrl("/zh/about"),
       schemas: ["AboutPage"],
-      visibleText: ["发现新东西", "Navo + Kit", "让信息可以追溯", "第三方广告"],
+      visibleText: ["发现新东西", "Navo + Kit", "让信息可以追溯", "免费浏览"],
     },
     {
       path: "/en/privacy",
       titleIncludes: "Privacy Policy",
       descriptionIncludes: "How NavoKit handles product submissions",
       canonical: expectedUrl("/en/privacy"),
-      visibleText: ["Privacy Policy", "AI Video Generator", "Advertising and browser controls", "Adsterra"],
+      visibleText: ["Privacy Policy", "AI Video Generator", "Cookies and browser controls"],
     },
     {
       path: "/en/terms",
