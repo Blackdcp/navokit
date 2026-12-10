@@ -1,26 +1,15 @@
 ---
-title: >-
-  The Physics of AI Memory: Why HBM4 and CXL Pooling Are the True Bottlenecks of
-  2026 Data Centers
-description: >-
-  Why compute FLOPs are cheap while memory latency is hitting physical limits:
-  An architectural breakdown of 3D stacked HBM4, CXL 3.1 fabric pooling, and the
-  death of stranded GPU memory.
+title: 'The Physics of AI Memory: Why HBM4 and CXL Pooling Are the True Bottlenecks of 2026 Data Centers'
+description: 'Compute FLOPs are cheap while memory bandwidth bottlenecks AI clusters. Breakdown of 3D-stacked HBM4, CXL 3.1 pooling, and stranded GPU RAM.'
 date: '2026-09-14'
 updatedAt: '2026-09-14T10:00:00Z'
 intent: industry_analysis
 difficulty: advanced
 readingTime: 9
-tldr: >-
-  Large-scale LLM inference is increasingly bottlenecked by memory bandwidth and
-  KV-cache capacity rather than raw FLOPs. HBM4 expands on-package memory
-  bandwidth through a wider 2048-bit interface per stack, while Compute Express
-  Link (CXL) memory pooling enables disaggregated, shared DRAM tiers across
-  hosts to reduce stranded memory in AI datacenters.
+tldr: 'Large-scale LLM inference is increasingly bottlenecked by memory bandwidth and KV-cache capacity rather than raw FLOPs. HBM4 expands on-package memory bandwidth through a wider 2048-bit interface per stack, while Compute Express Link (CXL) memory pooling enables disaggregated, shared DRAM tiers across hosts to reduce stranded memory in AI datacenters.'
 sources:
   - title: 'JEDEC: HBM4 High Bandwidth Memory Standard Overview'
-    url: >-
-      https://www.jedec.org/news/pressreleases/jedec-announces-key-attributes-upcoming-hbm4-standard
+    url: 'https://www.jedec.org/news/pressreleases/jedec-announces-key-attributes-upcoming-hbm4-standard'
   - title: Compute Express Link (CXL) Consortium Specifications
     url: 'https://computeexpresslink.org/cxl-specification/'
 relatedTools:

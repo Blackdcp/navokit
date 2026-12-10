@@ -1,6 +1,6 @@
 ---
 title: Markdown 图片卡片指南：把笔记变成可分享视觉内容
-description: 学习如何把笔记、AI 回复、清单、提示词和短教程整理成干净的 Markdown 图片卡片。
+description: 完整指南：教你把日常笔记、AI 对话精华、清单、提示词模板与短教程整理成排版干净、适合移动端阅读和社交分发的 Markdown 图片卡片。
 date: '2026-07-01'
 updatedAt: '2026-07-01'
 workflowId: content-export
@@ -12,9 +12,7 @@ relatedTools:
 intent: how_to
 difficulty: beginner
 readingTime: 7
-tldr: >-
-  高转发率的 Markdown 图片卡片核心在于“3
-  秒可读”：每张只放一个主题、使用清晰标题层级与短列表、保留充足留白与高对比度字体，把卡片当作可独立传播的结论单元，而不是把整篇长文塞进一张长图。
+tldr: 高转发率的 Markdown 图片卡片核心在于“3 秒可读”：每张只放一个主题、使用清晰标题层级与短列表、保留充足留白与高对比度字体，把卡片当作可独立传播的结论单元，而不是把整篇长文塞进一张长图。
 sources:
   - title: CommonMark 官方规范
     url: 'https://spec.commonmark.org/'

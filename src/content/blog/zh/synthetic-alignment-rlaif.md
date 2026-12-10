@@ -1,10 +1,10 @@
 ---
-title: "合成对齐：模型如何通过 RLAIF 秘密自学人类价值观"
-description: "深入解析基于人工智能反馈的强化学习（RLAIF）、宪法 AI，以及自动化偏好模型取代人类标注员的技术机制。"
-date: "2026-08-15"
-updatedAt: "2026-08-15T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 合成对齐：模型如何通过 RLAIF 秘密自学人类价值观
+description: 深入解析基于人工智能反馈的强化学习（RLAIF）、宪法 AI 原则与自动化偏好打分模型如何替代大规模人工标注，推动大模型对齐扩展。
+date: '2026-08-15'
+updatedAt: '2026-08-15T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

@@ -1,10 +1,10 @@
 ---
-title: "The Economics of Model Distillation vs. Fine-Tuning: LoRA, QLoRA, or Full-Parameter Training?"
-description: "A pragmatic financial and architectural teardown of modern adaptation methods: When to use LoRA adapters, when full fine-tuning is required, and how teacher-student distillation slashes inference COGS."
-date: "2026-08-31"
-updatedAt: "2026-08-31T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'The Economics of Model Distillation vs. Fine-Tuning: LoRA, QLoRA, or Full-Parameter Training?'
+description: 'Financial and architectural teardown of LLM adaptation: when to choose LoRA, full fine-tuning, or teacher-student distillation to cut COGS.'
+date: '2026-08-31'
+updatedAt: '2026-08-31T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

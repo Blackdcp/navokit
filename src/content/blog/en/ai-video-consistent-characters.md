@@ -1,10 +1,10 @@
 ---
-title: "Consistent Characters in AI Video: Cracking the Hardest Problem in Generative Storytelling"
-description: "Stop generating random faces in every scene. Here is the practitioner’s framework for seed locking, reference conditioning, and mastering temporal consistency."
-date: "2026-08-05"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'Consistent Characters in AI Video: Cracking the Hardest Problem in Generative Storytelling'
+description: 'Stop generating random faces in every scene. Use seed locking, reference conditioning, and temporal checks to keep AI video characters steady.'
+date: '2026-08-05'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 If you’ve spent more than ten minutes trying to build a narrative using generative AI video, you already know the pain. You prompt a "cyberpunk detective with a neon scar," get a phenomenal opening shot, and then prompt the exact same phrase for the next scene. What you get back is a completely different person. The scar moved, the jacket changed color, and the facial structure morphed from Harrison Ford to an unrecognizable NPC. 

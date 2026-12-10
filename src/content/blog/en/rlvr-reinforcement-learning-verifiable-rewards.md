@@ -1,10 +1,10 @@
 ---
-title: "RLVR (Reinforcement Learning with Verifiable Rewards): The Death of Subjective RLHF in Frontier Reasoning"
-description: "Why subjective human feedback and neural reward models hit a hard scaling wall, and how deterministic code and formal math verifiers unlocked self-improving reasoning in OpenAI o1 and DeepSeek R1."
-date: "2026-10-03"
-updatedAt: "2026-10-03T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'RLVR (Reinforcement Learning with Verifiable Rewards): The Death of Subjective RLHF in Frontier Reasoning'
+description: Subjective preference rewards hit a ceiling. Learn how verifiable code and math rewards power self-improving reasoning in modern models.
+date: '2026-10-03'
+updatedAt: '2026-10-03T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

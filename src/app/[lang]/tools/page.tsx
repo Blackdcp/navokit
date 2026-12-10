@@ -14,7 +14,9 @@ import "@/components/catalog/compare-pages.css";
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "产品库：发现新锐 AI 产品与实用工具 | NavoKit" : "Discover emerging AI products & useful tools | NavoKit";
-  const description = lang === "zh" ? "发现值得探索的新锐 AI 产品与实用工具。按用途与行业分类浏览，了解具体场景、使用条件和官方来源。" : "Discover emerging AI products and focused tools. Browse by category, explore practical use cases, and check each product's requirements and official sources.";
+  const description = lang === "zh"
+    ? "发现值得探索的新锐 AI 产品与免费实用工具。按 15 类用途与工作场景浏览对比，查看适用平台、定价模式、使用条件与官方来源。"
+    : "Discover emerging AI products and focused tools. Browse 15 categories, explore practical use cases, and check requirements and official sources.";
   return {
     title,
     description,

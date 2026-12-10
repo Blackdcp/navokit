@@ -1,10 +1,10 @@
 ---
-title: "WebAssembly Sandboxing for AI Agents: High-Concurrency Micro-Isolation at Sub-Millisecond Speeds"
-description: "Why traditional Docker containers fail autonomous AI agent workloads, and how WebAssembly (Wasm) and WASI deliver secure, deterministic, sub-millisecond untrusted code execution."
-date: "2026-09-17"
-updatedAt: "2026-09-17T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'WebAssembly Sandboxing for AI Agents: High-Concurrency Micro-Isolation at Sub-Millisecond Speeds'
+description: 'Heavy containers slow autonomous agent tools. Learn how WebAssembly (Wasm) and WASI deliver secure, sub-millisecond code micro-isolation.'
+date: '2026-09-17'
+updatedAt: '2026-09-17T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

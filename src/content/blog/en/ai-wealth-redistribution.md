@@ -1,10 +1,10 @@
 ---
-title: "The Silicon Valley Anxiety: How Will the Trillions in AI Wealth Be 'Redistributed'?"
-description: "Index Ventures co-founder Neil Rimer recently stated that the massive wealth accumulated around AI will face 'some form of redistribution.' As AI capabilities soar, so does the economic anxiety surrounding who exactly benefits from this revolution."
-date: "2026-07-18"
-updatedAt: "2026-07-18"
-intent: "industry_analysis"
-difficulty: "intermediate"
+title: 'The Silicon Valley Anxiety: How Will the Trillions in AI Wealth Be ''Redistributed''?'
+description: Index Ventures co-founder Neil Rimer argues AI wealth will face redistribution. Explore the economic anxiety behind who captures AI gains.
+date: '2026-07-18'
+updatedAt: '2026-07-18'
+intent: industry_analysis
+difficulty: intermediate
 readingTime: 5
 ---
 

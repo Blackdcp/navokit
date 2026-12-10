@@ -1,10 +1,10 @@
 ---
-title: "Test-Time Compute Scaling: Beyond Pre-Training and the New Inference-Time Search Paradigm"
-description: "Why pre-training scaling laws are plateauing, and how trading inference-time FLOPs via Monte Carlo Tree Search, process verifiers, and adaptive thinking budgets delivers 10x reasoning power."
-date: "2026-09-08"
-updatedAt: "2026-09-08T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Test-Time Compute Scaling: Beyond Pre-Training and the New Inference-Time Search Paradigm'
+description: 'Pre-training scaling is slowing down. See how MCTS, process verifiers, and adaptive thinking budgets trade test-time FLOPs for deeper reasoning.'
+date: '2026-09-08'
+updatedAt: '2026-09-08T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

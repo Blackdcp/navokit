@@ -1,10 +1,10 @@
 ---
-title: "The Mirage of Emergent Abilities: Why LLMs Progress Smoothly and Benchmarks Create Illusions"
-description: "A mathematical and empirical post-mortem on 'emergence' in scaling laws: How non-linear discrete metrics created a false illusion of phase changes, and why AI development is continuous."
-date: "2026-09-07"
-updatedAt: "2026-09-07T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'The Mirage of Emergent Abilities: Why LLMs Progress Smoothly and Benchmarks Create Illusions'
+description: 'An empirical post-mortem on LLM ''emergence'': how discontinuous metrics created an illusion of phase shifts when capability growth is smooth.'
+date: '2026-09-07'
+updatedAt: '2026-09-07T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

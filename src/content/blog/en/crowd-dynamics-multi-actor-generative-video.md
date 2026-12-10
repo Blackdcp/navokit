@@ -1,10 +1,10 @@
 ---
-title: "Crowd Dynamics in AI Video: Orchestrating Multi-Actor Scenes Without Latent Glitches and Morphing"
-description: "Why generative video models fail when rendering multiple moving actors, and how spatial-temporal cross-attention conditioning prevents limb fusion and identity bleeding."
-date: "2026-09-23"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'Crowd Dynamics in AI Video: Orchestrating Multi-Actor Scenes Without Latent Glitches and Morphing'
+description: 'Why generative video breaks with multiple moving actors, and how spatial-temporal cross-attention prevents limb fusion and identity bleed.'
+date: '2026-09-23'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 In modern generative video workflows, prompting a single subject—a lone cyberpunk detective walking through a neon-lit alley or an espresso machine pouring coffee—yields breathtaking, hyper-photorealistic fidelity.

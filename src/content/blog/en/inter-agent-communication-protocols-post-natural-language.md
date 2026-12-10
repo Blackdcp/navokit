@@ -1,10 +1,10 @@
 ---
-title: "Inter-Agent Communication Protocols: Why Natural Language Is the Wrong Abstraction for Agent Swarms"
-description: "Why multi-agent swarms chatting in English suffer catastrophic token bloat and context drift, and how binary, typed intermediate representations (AILP) deliver 10x deterministic throughput."
-date: "2026-09-01"
-updatedAt: "2026-09-01T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Inter-Agent Communication Protocols: Why Natural Language Is the Wrong Abstraction for Agent Swarms'
+description: Multi-agent swarms chatting in English suffer token bloat and drift. See how typed binary intermediate protocols (AILP) boost throughput.
+date: '2026-09-01'
+updatedAt: '2026-09-01T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

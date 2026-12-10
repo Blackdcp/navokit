@@ -1,10 +1,10 @@
 ---
-title: "Open-Weight vs Open-Source: The Legal Architecture of Modern AI"
-description: "A rigorous dissection of the compliance models, structural implications, and legal realities distinguishing true open-source from open-weight licenses in enterprise AI deployments."
-date: "2026-08-01"
-updatedAt: "2026-08-01T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Open-Weight vs Open-Source: The Legal Architecture of Modern AI'
+description: 'A clear breakdown of compliance models, distribution rules, and legal differences between true open-source and open-weight AI licenses.'
+date: '2026-08-01'
+updatedAt: '2026-08-01T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

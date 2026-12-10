@@ -1,10 +1,10 @@
 ---
-title: "The Micro-Contrarian Hook: Writing High-Authority B2B Copy on X Without Cringe"
-description: "Why generic hustle-culture platitudes trigger instant unfollows, and how the Counter-Consensus Tension Framework engineers viral organic reach for technical founders."
-date: "2026-09-13"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'The Micro-Contrarian Hook: Writing High-Authority B2B Copy on X Without Cringe'
+description: Generic hustle platitudes earn instant unfollows. Use the Counter-Consensus Tension Framework to write sharp B2B hooks for technical founders.
+date: '2026-09-13'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 If you are a founder, developer, or enterprise executive trying to build an audience on X (formerly Twitter) or LinkedIn, you face a dangerous trap:

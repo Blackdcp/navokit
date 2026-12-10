@@ -1,10 +1,10 @@
 ---
-title: "Slow-Motion Physics in AI Video: How to Prompt Fluid Dynamics and Particle Explosions"
-description: "Why high-speed generative video clips turn into muddy pixel mush, and how the Navier-Stokes Particle Prompting (NSPP) matrix controls viscosity, surface tension, and 1000fps cinematic motion."
-date: "2026-09-09"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'Slow-Motion Physics in AI Video: How to Prompt Fluid Dynamics and Particle Explosions'
+description: 'High-speed AI video clips often turn muddy. Use Navier-Stokes Particle Prompting to control viscosity, surface tension, and slow-mo motion.'
+date: '2026-09-09'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 Creating slow-motion footage in generative video diffusion models is one of the most punishing stress tests in digital cinematography.

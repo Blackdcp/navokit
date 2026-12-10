@@ -1,10 +1,10 @@
 ---
-title: "Self-Rewarding Models & Synthetic Data Collapse: The Mathematical Escape Velocity of Recursive Training"
-description: "Why training AI models on self-generated synthetic data triggers catastrophic autophagous collapse, and the mathematical entropy conditions required to achieve recursive self-improvement."
-date: "2026-09-24"
-updatedAt: "2026-09-24T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Self-Rewarding Models & Synthetic Data Collapse: The Mathematical Escape Velocity of Recursive Training'
+description: Training models recursively on synthetic outputs risks model collapse. Explore the entropy and verification rules needed for safe improvement.
+date: '2026-09-24'
+updatedAt: '2026-09-24T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

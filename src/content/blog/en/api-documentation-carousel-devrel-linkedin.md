@@ -1,10 +1,10 @@
 ---
-title: "API Documentation Carousel: The Developer Advocate's Secret Weapon for Viral LinkedIn & X Reach"
-description: "Why pasting raw code blocks into social feeds kills developer engagement, and how visual API carousels and card decks drive 6.4x higher dwell time and repository stars."
-date: "2026-09-18"
-intent: "tool_guide"
-difficulty: "intermediate"
-updatedAt: "2026-10-09"
+title: 'API Documentation Carousel: The Developer Advocate''s Secret Weapon for Viral LinkedIn & X Reach'
+description: Raw code blocks hurt developer engagement in social feeds. See how visual API carousels and card decks lift dwell time and repository stars.
+date: '2026-09-18'
+intent: tool_guide
+difficulty: intermediate
+updatedAt: '2026-10-09'
 ---
 
 If you are a Developer Relations (DevRel) engineer, open-source maintainer, or technical founder trying to promote an API or SDK on social media, you have likely experienced this agonizing scenario:

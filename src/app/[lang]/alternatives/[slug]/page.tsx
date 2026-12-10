@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? `${product.name} 替代品与同类工具推荐（${alternatives.length} 款）| NavoKit`
     : `${product.name} Alternatives & Similar Tools (${alternatives.length} Options) | NavoKit`;
   const description = zh
-    ? `浏览与 ${product.name} 同属相关分类的 ${alternatives.length} 款替代工具，按平台、定价模式与适用场景对比选择。`
+    ? `浏览与 ${product.name} 同属相关分类的 ${alternatives.length} 款高关注替代工具，按支持平台、定价模式、适用场景与官方来源逐一对比选择。`
     : `Compare ${alternatives.length} verified alternatives to ${product.name} across platforms, pricing models, and use cases on NavoKit.`;
   const path = `/alternatives/${slug}`;
   return {

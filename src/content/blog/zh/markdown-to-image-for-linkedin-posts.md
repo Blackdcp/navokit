@@ -1,6 +1,6 @@
 ---
 title: Markdown 转图片用于 LinkedIn 帖子：制作清晰内容卡片
-description: 学习如何把 Markdown 笔记、AI 回复、清单和框架转成适合 LinkedIn 发布的图片卡片。
+description: 面向创作者与开发者的实战指南：把 Markdown 技术笔记、AI 洞察与方法框架转为适合 LinkedIn 信息流阅读的 2x 高清图片卡片，提升停留与互动。
 date: '2026-07-01'
 updatedAt: '2026-07-01'
 workflowId: content-export
@@ -12,9 +12,7 @@ relatedTools:
 intent: how_to
 difficulty: beginner
 readingTime: 5
-tldr: >-
-  在 LinkedIn 发图文卡片时，单张内容建议控制在 100 字以内：1 个清晰标题 + 3~5 条短要点或简洁三列表格。直接由 Markdown
-  导出高对比度 PNG，既省去在设计软件里反复对齐文本框的时间，也能快速合并为风格统一的 LinkedIn PDF 轮播文档。
+tldr: 在 LinkedIn 发图文卡片时，单张内容建议控制在 100 字以内：1 个清晰标题 + 3~5 条短要点或简洁三列表格。直接由 Markdown 导出高对比度 PNG，既省去在设计软件里反复对齐文本框的时间，也能快速合并为风格统一的 LinkedIn PDF 轮播文档。
 sources:
   - title: LinkedIn 帮助中心：在 LinkedIn 分享文档
     url: 'https://www.linkedin.com/help/linkedin/answer/a568001'

@@ -1,23 +1,30 @@
 ---
-title: "Cheaper Memory Can Still Make an Agent More Expensive"
-description: "Lower token prices or smaller state do not guarantee a cheaper agent if work fails. How to evaluate memory costs across inference speed, preparation lifetime, and task correctness using MemT-1.0 benchmarks and MemOS."
-date: "2026-11-05"
-updatedAt: "2026-11-06T00:00:00Z"
-intent: "industry_analysis"
-difficulty: "intermediate"
+title: Cheaper Memory Can Still Make an Agent More Expensive
+description: 'Lower token prices do not cut agent spend when tasks fail. Evaluate memory costs across latency, lifetime, and correctness with MemT-1.0.'
+date: '2026-11-05'
+updatedAt: '2026-11-06T00:00:00Z'
+intent: industry_analysis
+difficulty: intermediate
 readingTime: 5
-topicIds: ["teams-agents"]
-tags: ["AI Agents", "Memory Architecture", "MemOS", "MemT-1.0", "Agent Economics"]
-author: "Black"
+topicIds:
+  - teams-agents
+tags:
+  - AI Agents
+  - Memory Architecture
+  - MemOS
+  - MemT-1.0
+  - Agent Economics
+author: Black
 sources:
-  - url: "https://arxiv.org/abs/2610.26825"
-    title: "MemT-1.0: Memory-Native Language Model (arXiv:2610.26825)"
-  - url: "https://memos-docs.openmem.net/memos_cloud/mem_operations/update_memory/"
-    title: "MemOS Cloud — Direct Memory Updates"
-  - url: "https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/"
-    title: "MemOS Cloud — Natural Language Feedback"
-  - url: "https://memos-docs.openmem.net/memos_cloud/features/async_mode/"
-    title: "MemOS Cloud — Asynchronous Processing"
+  - url: 'https://arxiv.org/abs/2610.26825'
+    title: 'MemT-1.0: Memory-Native Language Model (arXiv:2610.26825)'
+  - url: 'https://memos-docs.openmem.net/memos_cloud/mem_operations/update_memory/'
+    title: MemOS Cloud — Direct Memory Updates
+  - url: 'https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/'
+    title: MemOS Cloud — Natural Language Feedback
+  - url: 'https://memos-docs.openmem.net/memos_cloud/features/async_mode/'
+    title: MemOS Cloud — Asynchronous Processing
+noindex: true
 ---
 
 ### TL;DR

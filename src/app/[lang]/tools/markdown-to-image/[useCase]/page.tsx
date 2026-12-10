@@ -5,7 +5,7 @@ import { getDictionary } from "@/lib/dictionaries";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { getMarkdownUseCase, getMarkdownUseCaseHref, getMarkdownUseCases } from "@/lib/markdownUseCases";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
-import { localizedCanonical, SITE_URL } from "@/lib/site";
+import { clampMetaDescription, localizedCanonical, SITE_URL } from "@/lib/site";
 import type { ToolPageContentData } from "@/types/toolPageContent";
 
 type Props = { params: Promise<{ lang: "en" | "zh"; useCase: string }> };
@@ -21,14 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = getMarkdownUseCase(useCase);
   if (!entry) notFound();
   const copy = entry[lang];
+  const description = clampMetaDescription(copy.metaDescription, 158);
   const path = `/tools/markdown-to-image/${useCase}`;
   return {
     title: copy.metaTitle,
-    description: copy.metaDescription,
+    description,
     alternates: localizedCanonical(lang, path),
     openGraph: {
       title: copy.metaTitle,
-      description: copy.metaDescription,
+      description,
       url: `${SITE_URL}/${lang}${path}`,
       type: "website",
       images: [
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: copy.metaTitle,
-      description: copy.metaDescription,
+      description,
       images: [`/og/tool/${useCase}`],
     },
   };

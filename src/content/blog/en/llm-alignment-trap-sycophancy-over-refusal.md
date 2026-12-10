@@ -1,10 +1,10 @@
 ---
-title: "The Alignment Trap: Why RLHF Creates Sycophantic and Over-Refusing LLMs"
-description: "How Reinforcement Learning from Human Feedback (RLHF) optimizes for user flattery instead of factual truth, and how Constitutional DPO eliminates sycophancy in production models."
-date: "2026-09-03"
-updatedAt: "2026-09-03T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'The Alignment Trap: Why RLHF Creates Sycophantic and Over-Refusing LLMs'
+description: 'How RLHF rewards user flattery over factual accuracy, and how Constitutional DPO reduces sycophancy and over-refusal in production models.'
+date: '2026-09-03'
+updatedAt: '2026-09-03T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

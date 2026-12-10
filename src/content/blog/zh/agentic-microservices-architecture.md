@@ -1,10 +1,10 @@
 ---
-title: "智能体微服务：2026年后的现代架构演进"
-description: "探讨刚性的 JSON 接口如何在自主系统的重压下走向崩溃，以及语义契约协议为何成为下一代架构基石。"
-date: "2026-08-10"
-updatedAt: "2026-08-10T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 智能体微服务：2026年后的现代架构演进
+description: 深入解析刚性 JSON 接口为何在自主 AI Agent 系统压力下频繁崩溃，以及语义契约协议如何重塑下一代智能体微服务架构基石。
+date: '2026-08-10'
+updatedAt: '2026-08-10T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

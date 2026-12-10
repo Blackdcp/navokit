@@ -1,14 +1,20 @@
 ---
-title: "The 30/70 Rule: How to Survive AI Content Fatigue (and Actually Get Engagement)"
-description: "People are tired of 'delve' and 'testament to'. Here is the 30/70 rule for AI content creation, a De-AI checklist, and a complete text-image-video workflow to stand out."
-date: "2026-07-20"
-workflowId: "social-media"
-toolIds: ["ai-social-booster", "markdown-to-image", "free-ai-video-generator"]
-relatedTools: ["ai-social-booster", "markdown-to-image", "free-ai-video-generator"]
-intent: "framework"
-difficulty: "intermediate"
+title: 'The 30/70 Rule: How to Survive AI Content Fatigue (and Actually Get Engagement)'
+description: 'Readers spot ''delve'' and AI clichés fast. Use the 30/70 rule, a De-AI checklist, and a text-image-video workflow to publish authentic content.'
+date: '2026-07-20'
+workflowId: social-media
+toolIds:
+  - ai-social-booster
+  - markdown-to-image
+  - free-ai-video-generator
+relatedTools:
+  - ai-social-booster
+  - markdown-to-image
+  - free-ai-video-generator
+intent: framework
+difficulty: intermediate
 readingTime: 5
-updatedAt: "2026-10-09"
+updatedAt: '2026-10-09'
 ---
 
 This week, a developer named Simon Willison built an "LLM cliché highlighter." Its only job is to scan text and highlight words like *delve, tapestry, testament to*, and *realm*. 

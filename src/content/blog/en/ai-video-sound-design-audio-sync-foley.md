@@ -1,10 +1,10 @@
 ---
-title: "Sound Design & Audio-Visual Synchronization in AI Video: Foley, Ambient Soundscapes & Lip Drift Mitigation"
-description: "Why silent AI video destroys cinematic immersion, and how to synchronize sub-frame Foley sound effects, speech visemes, and spatial acoustic physics without timing drift."
-date: "2026-09-26"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'Sound Design & Audio-Visual Synchronization in AI Video: Foley, Ambient Soundscapes & Lip Drift Mitigation'
+description: 'Silent AI clips break immersion. Learn how to synchronize sub-frame Foley sound effects, speech visemes, and spatial acoustics without drift.'
+date: '2026-09-26'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 In cinema, there is a legendary engineering axiom attributed to George Lucas:  

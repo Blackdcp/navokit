@@ -1,10 +1,10 @@
 ---
-title: "From Git Diff to Release Changelog Card: Visualizing Pull Requests for Non-Technical Stakeholders"
-description: "Why pasting raw commit logs alienates product managers and executives, and how to translate pull requests into high-impact visual changelog cards using the DVTM framework."
-date: "2026-10-04"
-intent: "tool_guide"
-difficulty: "intermediate"
-updatedAt: "2026-10-09"
+title: 'From Git Diff to Release Changelog Card: Visualizing Pull Requests for Non-Technical Stakeholders'
+description: Raw commit logs alienate non-engineers. Learn how to translate pull requests into scannable visual changelog cards with the DVTM framework.
+date: '2026-10-04'
+intent: tool_guide
+difficulty: intermediate
+updatedAt: '2026-10-09'
 ---
 
 In every software organization, there exists a massive, chronic communication chasm between engineering teams and non-technical stakeholders:

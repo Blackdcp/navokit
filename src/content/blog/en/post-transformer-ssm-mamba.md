@@ -1,10 +1,10 @@
 ---
-title: "The Post-Transformer Horizon: Why Attention is a Dead End and SSMs are the Future"
-description: "A deep dive into State Space Models, Mamba's hardware-aware architecture, and why the O(N^2) attention bottleneck is forcing the industry to rethink sequence modeling from the ground up."
-date: "2026-08-13"
-updatedAt: "2026-08-13T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'The Post-Transformer Horizon: Why Attention is a Dead End and SSMs are the Future'
+description: 'Explore State Space Models, Mamba''s hardware-aware scan, and how linear-time architectures challenge the O(N^2) attention bottleneck.'
+date: '2026-08-13'
+updatedAt: '2026-08-13T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

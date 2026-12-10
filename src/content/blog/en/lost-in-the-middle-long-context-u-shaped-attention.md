@@ -1,10 +1,10 @@
 ---
-title: "Long-Context Retrieval Pitfalls: Needle-In-A-Haystack vs. Lost-in-the-Middle and U-Shaped Attention Decay"
-description: "Why 1M+ token context windows fail at enterprise reasoning, the mathematical causes of U-shaped attention dilution, and how to engineer robust retrieval across deep context depths."
-date: "2026-09-27"
-updatedAt: "2026-09-27T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Long-Context Retrieval Pitfalls: Needle-In-A-Haystack vs. Lost-in-the-Middle and U-Shaped Attention Decay'
+description: 'Why 1M-token windows still miss facts in the middle, the mechanics of U-shaped attention dilution, and how to engineer reliable retrieval.'
+date: '2026-09-27'
+updatedAt: '2026-09-27T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

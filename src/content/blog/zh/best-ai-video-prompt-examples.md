@@ -1,13 +1,17 @@
 ---
-title: "AI 视频提示词示例：适合短视频和视觉概念"
-description: "学习适合产品镜头、社交短片、电影感场景和视觉测试的 AI 视频提示词结构。"
-date: "2026-06-29"
-updatedAt: "2026-07-01"
-workflowId: "ai-video"
-toolIds: ["free-ai-video-generator"]
-relatedTools: ["free-ai-video-generator", "ai-social-booster", "markdown-to-image"]
-intent: "examples"
-difficulty: "beginner"
+title: AI 视频提示词示例：适合短视频和视觉概念
+description: 整理适合产品展示镜头、社交短视频、电影感场景与视觉测试的 AI 视频提示词结构与精选范例，同时列出常见避坑写法，助你快速出片。
+date: '2026-06-29'
+updatedAt: '2026-07-01'
+workflowId: ai-video
+toolIds:
+  - free-ai-video-generator
+relatedTools:
+  - free-ai-video-generator
+  - ai-social-booster
+  - markdown-to-image
+intent: examples
+difficulty: beginner
 readingTime: 5
 ---
 

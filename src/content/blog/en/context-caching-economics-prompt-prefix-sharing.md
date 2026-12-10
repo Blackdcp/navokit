@@ -1,10 +1,10 @@
 ---
-title: "The Economics of Context Caching: How Prompt Prefix Sharing Cuts LLM Inference Bills by 75%"
-description: "A deep engineering dive into KV cache reuse, Radix tree prefix matching, and why prompt caching is transforming the unit economics of enterprise AI agent architectures."
-date: "2026-09-19"
-updatedAt: "2026-09-19T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'The Economics of Context Caching: How Prompt Prefix Sharing Cuts LLM Inference Bills by 75%'
+description: 'An engineering breakdown of KV cache reuse, Radix tree prefix matching, and how prompt caching reshapes unit economics for enterprise agents.'
+date: '2026-09-19'
+updatedAt: '2026-09-19T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

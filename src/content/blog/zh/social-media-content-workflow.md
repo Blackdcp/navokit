@@ -1,13 +1,19 @@
 ---
-title: "适合个人创作者的社交媒体内容工作流"
-description: "一套可重复的社交媒体内容工作流：把一个想法变成帖子、图片卡片、短视频和说明文案初稿。"
-date: "2026-07-01"
-updatedAt: "2026-07-01"
-workflowId: "creator-toolkit"
-toolIds: ["ai-social-booster", "markdown-to-image", "free-ai-video-generator"]
-relatedTools: ["ai-social-booster", "markdown-to-image", "free-ai-video-generator"]
-intent: "use_case"
-difficulty: "beginner"
+title: 适合个人创作者的社交媒体内容工作流
+description: 面向个人创作者的一套可重复的社交媒体内容工作流：围绕一个核心观点，高效延伸出长短帖文、高清图片卡片、短视频脚本与说明文案初稿。
+date: '2026-07-01'
+updatedAt: '2026-07-01'
+workflowId: creator-toolkit
+toolIds:
+  - ai-social-booster
+  - markdown-to-image
+  - free-ai-video-generator
+relatedTools:
+  - ai-social-booster
+  - markdown-to-image
+  - free-ai-video-generator
+intent: use_case
+difficulty: beginner
 readingTime: 7
 ---
 

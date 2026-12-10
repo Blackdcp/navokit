@@ -1,10 +1,10 @@
 ---
-title: "Beating Social Anti-Spam Classifiers: How Story-Driven Entropy Unlocks Viral Reach"
-description: "Why standard template-driven social posts trigger shadowbans on X and LinkedIn, and how the Narrative Friction Architecture turns AI outlines into high-converting stories."
-date: "2026-08-30"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'Beating Social Anti-Spam Classifiers: How Story-Driven Entropy Unlocks Viral Reach'
+description: 'Template-driven social posts lose reach on X and LinkedIn. Use Narrative Friction Architecture to turn AI outlines into real, engaging stories.'
+date: '2026-08-30'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 If you have used AI to generate marketing copy or social media announcements recently, you have likely encountered the dread of the **algorithmic shadowban**.

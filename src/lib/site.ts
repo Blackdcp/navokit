@@ -57,3 +57,28 @@ export function localizedCanonical(lang: SupportedLanguage, pathname = "") {
     },
   };
 }
+
+export function clampMetaDescription(text: string, maxLength = 158): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLength) return clean;
+  const slice = clean.slice(0, maxLength);
+  const sentenceEnd = Math.max(
+    slice.lastIndexOf(". "),
+    slice.lastIndexOf("? "),
+    slice.lastIndexOf("! "),
+    slice.lastIndexOf("。"),
+    slice.lastIndexOf("？"),
+    slice.lastIndexOf("！"),
+  );
+  if (sentenceEnd >= Math.floor(maxLength * 0.55)) {
+    return slice.slice(0, sentenceEnd + 1).trim();
+  }
+  const clauseEnd = Math.max(
+    slice.lastIndexOf(" "),
+    slice.lastIndexOf("，"),
+    slice.lastIndexOf("；"),
+    slice.lastIndexOf(","),
+  );
+  const cut = clauseEnd >= Math.floor(maxLength * 0.6) ? slice.slice(0, clauseEnd) : slice.slice(0, maxLength - 1);
+  return `${cut.replace(/[\s,，;；:：\-—]+$/, "")}.`.replace(/([。！？.!?])\.$/, "$1");
+}

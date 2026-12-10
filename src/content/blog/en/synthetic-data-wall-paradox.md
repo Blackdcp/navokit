@@ -1,10 +1,10 @@
 ---
-title: "The Data Wall: How AI Ecosystems Survive the Synthetic Data Paradox"
-description: "An analytical deep-dive into Model Collapse, addressing the mathematical inevitability of degradation when training on recursive synthetic distributions, and the structural strategies required to breach the verification bottleneck."
-date: "2026-07-25"
-updatedAt: "2026-07-25T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'The Data Wall: How AI Ecosystems Survive the Synthetic Data Paradox'
+description: 'An engineering look at Model Collapse: why recursive synthetic training degrades distributions and how verification breaks the data bottleneck.'
+date: '2026-07-25'
+updatedAt: '2026-07-25T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

@@ -1,14 +1,22 @@
 ---
-title: "Hy4 会操作电脑，企业怎样交接操作权？"
-description: "当模型具备视觉与电脑操作能力，企业真正需要的不仅是自动点击，而是人随时能接管、修改并交回继续执行。结合腾讯混元 Hy4 与 PPIO Computer Use 文档，拆解首期选景、控制权交接与协作评估指标。"
-date: "2026-11-05"
-updatedAt: "2026-11-05T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "intermediate"
+title: Hy4 会操作电脑，企业怎样交接操作权？
+description: 当模型具备视觉与电脑操作能力，企业真正需要的不仅是自动点击，而是人随时能接管、修改并交回继续执行。结合腾讯混元 Hy4 与 PPIO Computer Use 文档，拆解首期选景、控制权交接与协作评估指标。
+date: '2026-11-05'
+updatedAt: '2026-11-05T10:00:00Z'
+intent: industry_analysis
+difficulty: intermediate
 readingTime: 4
-topicIds: ["teams-agents", "desktop-browser"]
-tags: ["Computer Use", "腾讯混元 Hy4", "AI Agent", "人机协作", "PPIO"]
-author: "Black"
+topicIds:
+  - teams-agents
+  - desktop-browser
+tags:
+  - Computer Use
+  - 腾讯混元 Hy4
+  - AI Agent
+  - 人机协作
+  - PPIO
+author: Black
+noindex: true
 ---
 
 用户愿意把一项电脑任务交给 Agent，往往还保留着一个期待：发现不对时，自己能够进去改，改完之后工作继续。电脑操作越接近真实业务，这种协作能力就越影响产品是否好用。

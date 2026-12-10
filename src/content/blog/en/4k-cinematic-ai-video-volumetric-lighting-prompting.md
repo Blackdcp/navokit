@@ -1,10 +1,10 @@
 ---
-title: "Lighting Descriptions for AI Video Prompts: A Practical Starting Point"
-description: "Explore lighting descriptions for text-to-video prompts, then review actual outputs. Prompting for a cinematic look does not guarantee 4K resolution or consistent materials."
-date: "2026-09-02"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'Lighting Descriptions for AI Video Prompts: A Practical Starting Point'
+description: Learn practical lighting descriptions for text-to-video prompts and how to inspect outputs when cinematic cues fall short on detail or materials.
+date: '2026-09-02'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 When generating AI video clips in 2026, the primary visual defect is rarely low resolution. High-end diffusion models (Sora, Runway Gen-3, Kling, Luma) render pixels at blistering 4K clarity.

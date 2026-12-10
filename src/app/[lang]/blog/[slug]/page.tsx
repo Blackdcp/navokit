@@ -16,7 +16,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, ChevronDown } from "lucide-react";
 import SiteHeader from "../../../../components/SiteHeader";
 import SiteFooter from "../../../../components/SiteFooter";
 import type { Metadata } from "next";
-import { localizedCanonical, SITE_URL } from "../../../../lib/site";
+import { clampMetaDescription, localizedCanonical, SITE_URL } from "../../../../lib/site";
 import { breadcrumbList, safeJsonLd } from "../../../../lib/schema";
 import { getTopics } from "../../../../lib/catalog";
 import { getPostTopicIds } from "../../../../lib/discovery";
@@ -50,18 +50,21 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
   const { lang, slug } = await params;
   const post = getBlogPostBySlug(lang, slug);
   if (!post) return {};
-  const hasTranslation = Boolean(getBlogPostBySlug(lang === "en" ? "zh" : "en", slug));
+  const altPost = getBlogPostBySlug(lang === "en" ? "zh" : "en", slug);
+  const hasTranslation = Boolean(altPost && !altPost.noindex && !post.noindex);
   const cover = getArticleCover(post.slug, lang);
   const coverUrl = `${SITE_URL}${cover.src.replace(/\.svg$/, ".png")}`;
   const author = post.author ?? { name: "NavoKit", type: "Organization", url: `${SITE_URL}/${lang}/about` };
+  const description = clampMetaDescription(post.description, 158);
   return {
     title: `${post.title} | NavoKit`,
-    description: post.description,
+    description,
     authors: [{ name: author.name, ...(author.url ? { url: author.url } : {}) }],
+    ...(post.noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: hasTranslation ? localizedCanonical(lang, `/blog/${slug}`) : { canonical: `${SITE_URL}/${lang}/blog/${slug}` },
     openGraph: {
       title: post.title,
-      description: post.description,
+      description,
       type: "article",
       url: `${SITE_URL}/${lang}/blog/${slug}`,
       locale: lang === "zh" ? "zh_CN" : "en_US",
@@ -69,7 +72,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
       publishedTime: post.date,
       ...(post.updatedAt ? { modifiedTime: post.updatedAt } : {}),
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [coverUrl] },
+    twitter: { card: "summary_large_image", title: post.title, description, images: [coverUrl] },
   };
 }
 

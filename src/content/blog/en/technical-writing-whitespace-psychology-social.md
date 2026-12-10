@@ -1,10 +1,10 @@
 ---
-title: "The Psychology of Whitespace in Technical Social Media: How Negative Space Slashes Bounce Rates"
-description: "Why high-density technical Markdown posts fail on X and LinkedIn, and how the Cognitive Breath Ratio (CBR) transforms dense engineering insights into viral visual assets."
-date: "2026-08-28"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'The Psychology of Whitespace in Technical Social Media: How Negative Space Slashes Bounce Rates'
+description: Dense Markdown posts lose readers on X and LinkedIn. Apply the Cognitive Breath Ratio to turn technical insights into scannable visual cards.
+date: '2026-08-28'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 When engineers, founders, or DevRel teams share deep technical tutorials on X or LinkedIn, their instinct is almost always the same: **maximize information density per pixel**.

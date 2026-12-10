@@ -41,7 +41,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const alternatives: MetadataRoute.Sitemap = SUPPORTED_LANGUAGES.flatMap(lang => getAlternativeEligibleSlugs().map(slug => ({
     url: `${SITE_URL}${getAlternativesHref(slug, lang)}`, changeFrequency: 'monthly' as const, priority: 0.75, alternates: sitemapAlternates(`/alternatives/${slug}`),
   })));
-  const posts = { en: getBlogPosts('en'), zh: getBlogPosts('zh') };
+  const posts = {
+    en: getBlogPosts('en').filter(post => !post.noindex),
+    zh: getBlogPosts('zh').filter(post => !post.noindex),
+  };
   const slugs = { en: new Set(posts.en.map(post => post.slug)), zh: new Set(posts.zh.map(post => post.slug)) };
   const articles: MetadataRoute.Sitemap = SUPPORTED_LANGUAGES.flatMap(lang => posts[lang].map(post => {
     const path = `/blog/${post.slug}`;

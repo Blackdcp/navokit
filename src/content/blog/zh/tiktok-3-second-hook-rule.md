@@ -1,10 +1,10 @@
 ---
-title: "短视频开场怎么写：清晰表达，再验证效果"
-description: "短视频开场写作思路、草稿核对方式，以及 AI 辅助文案的实际限制。"
-date: "2026-07-24"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 短视频开场怎么写：清晰表达，再验证效果
+description: 拆解短视频生成与运营中的黄金 3 秒开场写作思路、草稿逐项核对清单，以及借助 AI 辅助生成高留存开场钩子时的真实边界与使用限制。
+date: '2026-07-24'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 短视频的开场应帮助观众理解接下来会看到什么。强烈的表达只有在正文能够支撑时才有意义，没有一种文案公式能够保证流量或完播率。
 

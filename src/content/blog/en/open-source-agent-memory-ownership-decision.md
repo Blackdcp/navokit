@@ -1,23 +1,30 @@
 ---
-title: "Open-Source Agent Memory Is an Ownership Decision"
-description: "Choosing an open-source agent memory system is ultimately an ownership decision. How architecture separation in MemOS helps teams capture device context, handle procedure changes, and maintain custom extensions across upgrades."
-date: "2026-11-05"
-updatedAt: "2026-11-06T00:00:00Z"
-intent: "industry_analysis"
-difficulty: "intermediate"
+title: Open-Source Agent Memory Is an Ownership Decision
+description: 'Choosing open-source agent memory is an ownership call. See how modular architecture handles device context, updates, and custom extensions.'
+date: '2026-11-05'
+updatedAt: '2026-11-06T00:00:00Z'
+intent: industry_analysis
+difficulty: intermediate
 readingTime: 5
-topicIds: ["teams-agents"]
-tags: ["AI Agents", "Memory Architecture", "Open Source", "MemOS", "Agent Engineering"]
-author: "Black"
+topicIds:
+  - teams-agents
+tags:
+  - AI Agents
+  - Memory Architecture
+  - Open Source
+  - MemOS
+  - Agent Engineering
+author: Black
 sources:
-  - url: "https://memos-docs.openmem.net/open_source/modules/mos/overview/"
-    title: "MemOS — Open-Source Architecture Overview"
-  - url: "https://arxiv.org/abs/2505.22101"
-    title: "MemOS — An Operating System for Memory-Augmented Generation (arXiv:2505.22101)"
-  - url: "https://langchain-ai.github.io/langgraph/concepts/memory/"
-    title: "LangGraph — Memory Concepts"
-  - url: "https://github.com/getzep/graphiti"
-    title: "Graphiti — Dynamic Knowledge Graphs for AI Agents"
+  - url: 'https://memos-docs.openmem.net/open_source/modules/mos/overview/'
+    title: MemOS — Open-Source Architecture Overview
+  - url: 'https://arxiv.org/abs/2505.22101'
+    title: 'MemOS — An Operating System for Memory-Augmented Generation (arXiv:2505.22101)'
+  - url: 'https://langchain-ai.github.io/langgraph/concepts/memory/'
+    title: LangGraph — Memory Concepts
+  - url: 'https://github.com/getzep/graphiti'
+    title: Graphiti — Dynamic Knowledge Graphs for AI Agents
+noindex: true
 ---
 
 ### TL;DR

@@ -1,10 +1,10 @@
 ---
-title: "Agent Memory Architecture: Why Vector DBs Aren't Enough and Hierarchical Graphs Are Winning"
-description: "Why flat cosine similarity fails for long-horizon Autonomous Agents, and how the Tri-Layer Cognitive Memory Hierarchy combines semantic knowledge graphs with episodic pruning."
-date: "2026-08-18"
-updatedAt: "2026-08-18T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Agent Memory Architecture: Why Vector DBs Aren''t Enough and Hierarchical Graphs Are Winning'
+description: 'Why flat cosine similarity fails long-horizon AI agents, and how Tri-Layer Cognitive Memory combines knowledge graphs with episodic pruning.'
+date: '2026-08-18'
+updatedAt: '2026-08-18T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

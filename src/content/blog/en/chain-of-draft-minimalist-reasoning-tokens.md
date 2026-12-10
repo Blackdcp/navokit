@@ -1,10 +1,10 @@
 ---
-title: "Chain-of-Draft vs. Chain-of-Thought: Minimizing Test-Time Token Overhead without Reasoning Degradation"
-description: "Why verbose conversational reasoning models waste 80% of test-time compute, and how minimalist Chain-of-Draft (CoD) scratchpads collapse latency while preserving complex reasoning accuracy."
-date: "2026-09-29"
-updatedAt: "2026-09-29T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Chain-of-Draft vs. Chain-of-Thought: Minimizing Test-Time Token Overhead without Reasoning Degradation'
+description: Verbose reasoning traces waste test-time compute. Learn how minimalist Chain-of-Draft scratchpads cut latency while preserving strong accuracy.
+date: '2026-09-29'
+updatedAt: '2026-09-29T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

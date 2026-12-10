@@ -1,20 +1,24 @@
 ---
-title: "Claude Overused Words & Buzzwords List (2026): How to Stop Claude from Sounding Like AI"
-description: "Full list of words Claude overuses ('delve', 'honest take', 'load-bearing', 'tapestry', 'crucial') plus a copy-paste system prompt and Claude Code tip to disable AI flavor text."
-date: "2026-07-15"
-updatedAt: "2026-11-22"
-workflowId: "content-export"
-toolIds: ["markdown-to-image"]
-relatedTools: ["ai-word-checker", "markdown-to-image", "ai-social-booster"]
-intent: "how_to"
-difficulty: "beginner"
+title: 'Claude Overused Words & Buzzwords List (2026): How to Stop Claude from Sounding Like AI'
+description: 'Full list of overused Claude words (''delve'', ''honest take'', ''tapestry'', ''crucial'') plus a copy-paste system prompt and CLAUDE.md fix.'
+date: '2026-07-15'
+updatedAt: '2026-11-22'
+workflowId: content-export
+toolIds:
+  - markdown-to-image
+relatedTools:
+  - ai-word-checker
+  - markdown-to-image
+  - ai-social-booster
+intent: how_to
+difficulty: beginner
 readingTime: 6
-tldr: "Claude most frequently overuses filler words and stock metaphors like 'delve', 'honest take', 'load-bearing', 'tapestry', 'crucial', 'nuanced', and 'it is important to note'. The fastest way to stop Claude (and Claude Code) from outputting AI buzzwords or flavor text is to add a short negative-constraint system prompt banning specific phrases and enforcing plain, direct tone rules."
+tldr: 'Claude most frequently overuses filler words and stock metaphors like ''delve'', ''honest take'', ''load-bearing'', ''tapestry'', ''crucial'', ''nuanced'', and ''it is important to note''. The fastest way to stop Claude (and Claude Code) from outputting AI buzzwords or flavor text is to add a short negative-constraint system prompt banning specific phrases and enforcing plain, direct tone rules.'
 sources:
-  - title: "Anthropic Docs: Prompt Engineering Overview"
-    url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
-  - title: "Anthropic Docs: Giving Claude a Role with a System Prompt"
-    url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts"
+  - title: 'Anthropic Docs: Prompt Engineering Overview'
+    url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview'
+  - title: 'Anthropic Docs: Giving Claude a Role with a System Prompt'
+    url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts'
 ---
 
 If you use Claude for writing, editing, or coding, you have probably noticed a recognizable pattern: large language models develop their own repetitive dialect.

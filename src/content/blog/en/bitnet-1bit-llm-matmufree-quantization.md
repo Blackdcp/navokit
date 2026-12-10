@@ -1,10 +1,10 @@
 ---
-title: "BitNet b1.58 & 1-Bit LLM Architectures: Matrix Multiplication-Free Neural Networks"
-description: "How ternary weights {-1, 0, 1} eliminate floating-point matrix multiplication, slashing inference energy by up to 71x and enabling 70B parameter models on edge silicon."
-date: "2026-09-25"
-updatedAt: "2026-09-25T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'BitNet b1.58 & 1-Bit LLM Architectures: Matrix Multiplication-Free Neural Networks'
+description: 'How ternary weights {-1, 0, 1} replace floating-point matrix multiplies, slashing inference energy up to 71x for 70B models on edge hardware.'
+date: '2026-09-25'
+updatedAt: '2026-09-25T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

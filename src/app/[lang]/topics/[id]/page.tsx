@@ -25,7 +25,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   const topic = getTopic(lang, id);
   if (!topic) notFound();
   const title = `${topic.name} | NavoKit`;
-  const description = topic.description;
+  const description = lang === "zh"
+    ? `${topic.description}在 NavoKit 查看该场景精选产品、适用条件、对比参考与相关技术指南。`
+    : topic.description;
   return { title, description, alternates: localizedCanonical(lang, `/topics/${id}`), ...siteSocialMetadata(lang, `/topics/${id}`, title, description) };
 }
 

@@ -1,21 +1,17 @@
 ---
 title: 搜索引擎的凛冬：内容创作者如何在生成式引擎优化 (GEO) 时代求生
-description: AI 搜索引擎正在无情吞噬自然流量。硬核解析 GEO 引用三角法则，带你突围零点击搜索时代。
+description: AI 搜索引擎正加速分流传统自然流量。本文硬核拆解 GEO 生成式引擎优化的引用三角法则与实操步骤，帮助独立站在零点击搜索时代赢得引用。
 date: '2026-07-27'
 updatedAt: '2026-07-27T10:00:00Z'
 intent: industry_analysis
 difficulty: advanced
 readingTime: 8
-tldr: >-
-  GEO（生成式引擎优化）并非依赖某个神奇标签，而是建立在扎实的技术 SEO 之上：提供可抓取的 SSR
-  HTML、结论前置（Answer-First）摘要块、结构化对比表、可验证的一手来源引用，以及清晰的发布者实体 Schema，让搜索引擎和 AI
-  系统都能准确抽取并引用你的内容。
+tldr: GEO（生成式引擎优化）并非依赖某个神奇标签，而是建立在扎实的技术 SEO 之上：提供可抓取的 SSR HTML、结论前置（Answer-First）摘要块、结构化对比表、可验证的一手来源引用，以及清晰的发布者实体 Schema，让搜索引擎和 AI 系统都能准确抽取并引用你的内容。
 sources:
   - title: Google 搜索中心：AI 功能与你的网站
     url: 'https://developers.google.com/search/docs/appearance/ai-features'
   - title: Google 搜索中心：结构化数据通用指南
-    url: >-
-      https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+    url: 'https://developers.google.com/search/docs/appearance/structured-data/sd-policies'
   - title: IndexNow 协议官方文档
     url: 'https://www.indexnow.org/documentation'
 relatedTools:

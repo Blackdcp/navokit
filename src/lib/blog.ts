@@ -21,6 +21,7 @@ export interface BlogPost {
   title: string;
   description: string;
   tldr?: string;
+  noindex?: boolean;
   date: string;
   updatedAt?: string;
   author?: BlogAuthor;
@@ -129,6 +130,7 @@ export function getBlogPosts(lang: 'en' | 'zh'): BlogPost[] {
         title: data.title || '',
         description: data.description || '',
         tldr: typeof data.tldr === "string" && data.tldr.trim() ? data.tldr.trim() : undefined,
+        noindex: data.noindex === true,
         date: data.date || '',
         updatedAt: typeof data.updatedAt === "string" ? data.updatedAt : undefined,
         author: normalizeAuthor(data.author),

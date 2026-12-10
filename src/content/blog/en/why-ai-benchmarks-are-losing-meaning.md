@@ -1,10 +1,10 @@
 ---
-title: "When 90% is Meaningless: Why AI Benchmarks Are Losing Their Value"
-description: "Meituan LongCat just released LoHoSearch, a new search agent benchmark where the best frontier models score a dismal 34%. This exposes a critical flaw in how we evaluate AI today: our tests are saturating faster than the models are actually improving."
-date: "2026-07-19"
-updatedAt: "2026-07-19"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'When 90% is Meaningless: Why AI Benchmarks Are Losing Their Value'
+description: Frontier models scored just 34% on LoHoSearch while standard tests saturate. Why legacy AI benchmarks fail to reflect real agent capability.
+date: '2026-07-19'
+updatedAt: '2026-07-19'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 6
 ---
 

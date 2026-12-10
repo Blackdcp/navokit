@@ -1,10 +1,10 @@
 ---
-title: "数据投毒即服务 (DPaaS)：生成式 AI 时代的网络安全新梦魇"
-description: "精准的 RAG 污染和对抗性数据污染正在企业级 AI 系统中制造灾难性的漏洞，本文深度解析其原理与防御策略。"
-date: "2026-08-08"
-updatedAt: "2026-08-08T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 数据投毒即服务 (DPaaS)：生成式 AI 时代的网络安全新梦魇
+description: 精准的 RAG 知识库投毒与对抗性数据污染正在给企业级 AI 系统埋下隐蔽安全隐患，本文系统拆解攻击触发路径、风险评估与工程防御策略。
+date: '2026-08-08'
+updatedAt: '2026-08-08T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

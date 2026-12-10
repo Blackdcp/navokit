@@ -1,10 +1,10 @@
 ---
-title: "Process Supervision vs. Outcome Supervision: The Mathematical Proof Behind Step-by-Step AI Reasoning"
-description: "Why training reward models on final answers creates hallucinated proofs, and how Process Reward Models (PRMs) unlock rigorous, verifiable self-correction in frontier reasoning systems."
-date: "2026-09-15"
-updatedAt: "2026-09-15T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Process Supervision vs. Outcome Supervision: The Mathematical Proof Behind Step-by-Step AI Reasoning'
+description: Outcome-only reward models can praise flawed reasoning steps. See how Process Reward Models (PRMs) enable verifiable step-by-step checks.
+date: '2026-09-15'
+updatedAt: '2026-09-15T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

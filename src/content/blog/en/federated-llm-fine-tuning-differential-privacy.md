@@ -1,10 +1,10 @@
 ---
-title: "Federated LLM Fine-Tuning with Differential Privacy: Training on Enterprise Data without Data Leakage"
-description: "Why federated learning alone fails to protect proprietary LLM training data, and how DP-FedLoRA mathematically guarantees data privacy across multi-enterprise consortia."
-date: "2026-10-05"
-updatedAt: "2026-10-05T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Federated LLM Fine-Tuning with Differential Privacy: Training on Enterprise Data without Data Leakage'
+description: 'Why federated learning alone leaks training data, and how DP-FedLoRA provides mathematical privacy guarantees across enterprise consortia.'
+date: '2026-10-05'
+updatedAt: '2026-10-05T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

@@ -1,10 +1,10 @@
 ---
-title: "放长线，钓大鱼：2026年LinkedIn爆款AI帖文背后的心理学"
-description: "深度剖析认知触发机制：如何将B2B信息流中被动刷屏的看客，转化为高参与度的潜在客户。"
-date: "2026-07-31"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 放长线，钓大鱼：2026年LinkedIn爆款AI帖文背后的心理学
+description: 深度剖析 B2B 专业信息流的认知触发机制与传播心理学，教你把 LinkedIn 上被动刷屏的决策者转化为高互动评论读者与高意向潜在客户。
+date: '2026-07-31'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 # 放长线，钓大鱼：2026年LinkedIn爆款AI帖文背后的心理学

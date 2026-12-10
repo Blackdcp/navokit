@@ -1,10 +1,10 @@
 ---
-title: "AI 视频提示词的光线描述：从一个清晰镜头开始"
-description: "尝试在文生视频提示词中描述光线，并检查实际输出。电影感描述不保证 4K 分辨率或材质一致性。"
-date: "2026-09-02"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: AI 视频提示词的光线描述：从一个清晰镜头开始
+description: 学习在文生视频提示词中精准描述体积光与镜头光线，并掌握实际输出核验方法，避免误以为电影感提示词就能保证 4K 分辨率与材质稳定。
+date: '2026-09-02'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 在 2026 年生成 AI 视频时，最困扰创作者的画质硬伤从来不是分辨率不够。顶尖视频扩散模型（Runway Gen-3、Sora、Kling 可灵、Luma）已经能轻松渲染出 4K 级别的像素细节。

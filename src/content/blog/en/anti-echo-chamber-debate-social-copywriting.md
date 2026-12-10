@@ -1,10 +1,10 @@
 ---
-title: "The Anti-Echo-Chamber Copywriting Formula: How High-Discourse Topics Exploit Recommendation Algorithms"
-description: "Why lukewarm consensus posts die in social feeds, and how engineering constructive controversy through the Bipolar Discourse Funnel unleashes algorithmic distribution loops."
-date: "2026-09-20"
-intent: "tool_guide"
-difficulty: "intermediate"
-updatedAt: "2026-10-09"
+title: 'The Anti-Echo-Chamber Copywriting Formula: How High-Discourse Topics Exploit Recommendation Algorithms'
+description: Lukewarm consensus posts die in social feeds. Learn how constructive framing via the Bipolar Discourse Funnel earns stronger organic debate.
+date: '2026-09-20'
+intent: tool_guide
+difficulty: intermediate
+updatedAt: '2026-10-09'
 ---
 
 Look through your LinkedIn or X feed today. You will encounter dozens of well-meaning, thoroughly researched posts that read something like this:

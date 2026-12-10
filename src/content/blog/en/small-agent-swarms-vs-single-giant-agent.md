@@ -1,10 +1,10 @@
 ---
-title: "Small Agent Swarms vs. A Single Giant Agent: Communication Latency, Token Overhead, and Convergence Limits"
-description: "Why orchestrating dozens of specialized micro-agents often collapses under $O(N^2)$ message inflation and consensus drift, and when a single giant model with deep test-time compute wins."
-date: "2026-09-21"
-updatedAt: "2026-09-21T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Small Agent Swarms vs. A Single Giant Agent: Communication Latency, Token Overhead, and Convergence Limits'
+description: Multi-agent swarms often break under O(N^2) message bloat and context drift. Learn when a single strong reasoning model beats a swarm.
+date: '2026-09-21'
+updatedAt: '2026-09-21T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

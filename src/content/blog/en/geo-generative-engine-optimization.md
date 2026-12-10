@@ -1,28 +1,17 @@
 ---
-title: >-
-  The Search Engine Backlash: Surviving the Transition to Generative Engine
-  Optimization (GEO)
-description: >-
-  AI search engines are cannibalizing traffic. Here is the hardcore
-  practitioner's guide to the GEO Citation Triangle and survival in the era of
-  zero-click generative search.
+title: 'The Search Engine Backlash: Surviving the Transition to Generative Engine Optimization (GEO)'
+description: AI search engines are reshaping organic discovery. Learn the GEO Citation Triangle to earn visibility and citations in zero-click AI answers.
 date: '2026-07-27'
 updatedAt: '2026-07-27T10:00:00Z'
 intent: industry_analysis
 difficulty: advanced
 readingTime: 8
-tldr: >-
-  Generative Engine Optimization (GEO) builds on sound technical SEO rather than
-  secret AI tags: provide crawlable server-rendered HTML, clear Answer-First
-  summaries, structured comparison tables, verifiable primary sources, and
-  consistent publisher entity markup so both search engines and AI systems can
-  accurately extract and cite your pages.
+tldr: 'Generative Engine Optimization (GEO) builds on sound technical SEO rather than secret AI tags: provide crawlable server-rendered HTML, clear Answer-First summaries, structured comparison tables, verifiable primary sources, and consistent publisher entity markup so both search engines and AI systems can accurately extract and cite your pages.'
 sources:
   - title: 'Google Search Central: AI Features and Your Website'
     url: 'https://developers.google.com/search/docs/appearance/ai-features'
   - title: 'Google Search Central: General Structured Data Guidelines'
-    url: >-
-      https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+    url: 'https://developers.google.com/search/docs/appearance/structured-data/sd-policies'
   - title: IndexNow Protocol Documentation
     url: 'https://www.indexnow.org/documentation'
 relatedTools:

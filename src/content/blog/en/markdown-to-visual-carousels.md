@@ -1,20 +1,11 @@
 ---
-title: >-
-  From Markdown to High-Converting Visual Carousels: The Growth Blueprint for
-  Technical Founders
-description: >-
-  Why text-heavy code posts are algorithmic suicide on X and LinkedIn, and how
-  the 4-Slide Micro-Narrative Loop turns Markdown snippets into high-converting
-  visual assets.
+title: 'From Markdown to High-Converting Visual Carousels: The Growth Blueprint for Technical Founders'
+description: Dense text posts underperform on X and LinkedIn. Use the 4-Slide Micro-Narrative Loop to turn Markdown snippets into readable visual cards.
 date: '2026-08-21'
 intent: tool_guide
 difficulty: advanced
 updatedAt: '2026-10-09'
-tldr: >-
-  To turn a Markdown outline into a multi-slide carousel, split the document by
-  H2 sections so each slide holds one idea (40–80 words), export each section as
-  a uniform 2x PNG card, and combine the PNGs into a single PDF for LinkedIn or
-  upload sequentially as multi-image posts on X.
+tldr: 'To turn a Markdown outline into a multi-slide carousel, split the document by H2 sections so each slide holds one idea (40–80 words), export each section as a uniform 2x PNG card, and combine the PNGs into a single PDF for LinkedIn or upload sequentially as multi-image posts on X.'
 sources:
   - title: 'LinkedIn Help: Share Documents on LinkedIn'
     url: 'https://www.linkedin.com/help/linkedin/answer/a568001'

@@ -1,14 +1,22 @@
 ---
-title: "Figma 让原型跑起来，谁为交互结果负责？"
-description: "代码原型让评审更像真实使用，但也容易让人误把“运行顺畅”当成方案成立。结合 Figma 工作流示例与 PPIO 沙箱的固定预览环境，解析两轮评审分工、停止投入条件与决策归因。"
-date: "2026-11-05"
-updatedAt: "2026-11-05T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "intermediate"
+title: Figma 让原型跑起来，谁为交互结果负责？
+description: 代码原型让评审更像真实使用，但也容易让人误把“运行顺畅”当成方案成立。结合 Figma 工作流示例与 PPIO 沙箱的固定预览环境，解析两轮评审分工、停止投入条件与决策归因。
+date: '2026-11-05'
+updatedAt: '2026-11-05T10:00:00Z'
+intent: industry_analysis
+difficulty: intermediate
 readingTime: 4
-topicIds: ["teams-agents", "creator-essentials"]
-tags: ["Figma", "AI 原型", "产品评审", "PPIO 沙箱", "AI Agent"]
-author: "Black"
+topicIds:
+  - teams-agents
+  - creator-essentials
+tags:
+  - Figma
+  - AI 原型
+  - 产品评审
+  - PPIO 沙箱
+  - AI Agent
+author: Black
+noindex: true
 ---
 
 当原型可以搜索、提交和显示结果，产品评审会更像一次真实使用。它也带来一种新风险：大家很容易因为页面运行顺畅，就跳过更重要的问题——用户是否因此更容易完成任务？

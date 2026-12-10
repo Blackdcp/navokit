@@ -1,10 +1,10 @@
 ---
-title: "Speculative Decoding in Practice: How Draft Models Are 3x-ing LLM Inference Speed"
-description: "Breaking the memory-bandwidth bottleneck in autoregressive LLMs: A deep architectural dive into speculative decoding, verification trees (Medusa), and loss-free inference acceleration."
-date: "2026-08-22"
-updatedAt: "2026-08-22T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Speculative Decoding in Practice: How Draft Models Are 3x-ing LLM Inference Speed'
+description: 'Break the memory-bandwidth bottleneck in autoregressive LLMs with speculative decoding, Medusa verification trees, and lossless acceleration.'
+date: '2026-08-22'
+updatedAt: '2026-08-22T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

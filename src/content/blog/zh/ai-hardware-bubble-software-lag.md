@@ -1,10 +1,10 @@
 ---
-title: "AI 硬件泡沫：囤积 H100 是失败者的游戏，软件优化的滞后才是致命伤"
-description: "整个行业对原始算力的病态狂热，掩盖了算法效率的严重滞后。真正的护城河在于底层软件优化，而不是硅片库存。"
-date: "2026-07-30"
-updatedAt: "2026-07-30T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: AI 硬件泡沫：囤积 H100 是失败者的游戏，软件优化的滞后才是致命伤
+description: 整个行业对原始 GPU 算力的狂热正掩盖算法效率的滞后。深入拆解为何真正的 AI 护城河在于底层软件与推理优化，而不只是堆叠芯片库存。
+date: '2026-07-30'
+updatedAt: '2026-07-30T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

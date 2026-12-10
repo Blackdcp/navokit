@@ -1,14 +1,21 @@
 ---
-title: "GitHub 超四成 PR 由 Agent 起稿，谁来给 AI 代码挑错？"
-description: "2026年9月 GitHub 上超40%的 PR 由编码 Agent 起稿。从 Octoverse 数据与 Code Review Max 多模型聚合审查，解析多模型协作如何进入代码评审，以及 PPIO Fusion 的模型服务实践。"
-date: "2026-10-30"
-updatedAt: "2026-10-30T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "intermediate"
+title: GitHub 超四成 PR 由 Agent 起稿，谁来给 AI 代码挑错？
+description: 2026年9月 GitHub 上超40%的 PR 由编码 Agent 起稿。从 Octoverse 数据与 Code Review Max 多模型聚合审查，解析多模型协作如何进入代码评审，以及 PPIO Fusion 的模型服务实践。
+date: '2026-10-30'
+updatedAt: '2026-10-30T10:00:00Z'
+intent: industry_analysis
+difficulty: intermediate
 readingTime: 4
-topicIds: ["teams-agents"]
-tags: ["GitHub", "AI 编程", "代码评审", "多模型协作", "PPIO Fusion"]
-author: "Black"
+topicIds:
+  - teams-agents
+tags:
+  - GitHub
+  - AI 编程
+  - 代码评审
+  - 多模型协作
+  - PPIO Fusion
+author: Black
+noindex: true
 ---
 
 2026年9月，GitHub 上超过40%的 PR（拉取请求）由编码 Agent 提供初稿，3月这一比例还是17%。这项来自 Octoverse 报告的统计，以 GitHub 能检测到的编码 Agent 为范围。

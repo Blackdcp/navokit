@@ -1,13 +1,17 @@
 ---
-title: "Instagram 文案生成器工作流：用 AI 起草更好的 Caption"
-description: "用一套 Instagram 文案生成器工作流，把一个想法整理成开头、正文和发布前检查清单。"
-date: "2026-07-01"
-updatedAt: "2026-07-01"
-workflowId: "social-drafting"
-toolIds: ["ai-social-booster"]
-relatedTools: ["ai-social-booster", "markdown-to-image", "free-ai-video-generator"]
-intent: "how_to"
-difficulty: "beginner"
+title: Instagram 文案生成器工作流：用 AI 起草更好的 Caption
+description: 用一套可落地的 Instagram 文案生成器工作流，把一个核心想法快速拆解成吸睛开头、结构化正文、标签搭配与发布前事实语气检查清单。
+date: '2026-07-01'
+updatedAt: '2026-07-01'
+workflowId: social-drafting
+toolIds:
+  - ai-social-booster
+relatedTools:
+  - ai-social-booster
+  - markdown-to-image
+  - free-ai-video-generator
+intent: how_to
+difficulty: beginner
 readingTime: 5
 ---
 

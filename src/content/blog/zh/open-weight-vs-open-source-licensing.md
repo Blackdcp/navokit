@@ -1,10 +1,10 @@
 ---
-title: "开放权重与开源：解构现代AI的许可协议架构"
-description: "深度剖析开放权重与真正开源协议在企业AI部署中的合规模型、结构性影响及法律现实。"
-date: "2026-08-01"
-updatedAt: "2026-08-01T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 开放权重与开源：解构现代AI的许可协议架构
+description: 全面拆解开放权重（Open-Weight）与真正开源协议在企业级 AI 部署中的合规边界、二次分发限制、商用风险与法律现实差异。
+date: '2026-08-01'
+updatedAt: '2026-08-01T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

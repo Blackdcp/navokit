@@ -1,10 +1,10 @@
 ---
-title: "Compound AI Systems: Why the Future of Enterprise AI Is Modular Pipelines, Not Bigger Base Models"
-description: "Why monolithic LLMs are hitting economic and cognitive walls, and how the 4-Pillar Compound System Reliability Index proves that modular architectures deliver 10x higher enterprise reliability."
-date: "2026-08-24"
-updatedAt: "2026-08-24T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Compound AI Systems: Why the Future of Enterprise AI Is Modular Pipelines, Not Bigger Base Models'
+description: Monolithic LLMs hit cost and reliability walls. See how the 4-Pillar Compound System Reliability Index guides modular enterprise AI pipelines.
+date: '2026-08-24'
+updatedAt: '2026-08-24T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

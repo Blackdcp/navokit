@@ -1,10 +1,10 @@
 ---
-title: "The 0% Success Rate: Why Enterprise AI Projects Are Failing in 2026"
-description: "A practitioner with over 300 industry engagements recently dropped a bombshell on Hacker News: every single enterprise AI project they observed in the last 18 months failed. Here is a deep dive into why the AI mania is eviscerating corporate decision-making, and what we can learn from it."
-date: "2026-07-20"
-updatedAt: "2026-07-20"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'The 0% Success Rate: Why Enterprise AI Projects Are Failing in 2026'
+description: 'Why so many enterprise AI pilots stall before production, how hype distorts executive decisions, and practical lessons for shipping real ROI.'
+date: '2026-07-20'
+updatedAt: '2026-07-20'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 7
 ---
 

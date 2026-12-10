@@ -1,10 +1,10 @@
 ---
-title: "Beyond RAG: Why Agentic Workflows Are Decimating Simple Vector Search in Enterprise AI"
-description: "Naive RAG hit a performance ceiling. Discover how state-of-the-art architectures are replacing basic semantic retrieval with autonomous, multi-step agentic reasoning."
-date: "2026-07-23"
-updatedAt: "2026-07-23T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Beyond RAG: Why Agentic Workflows Are Decimating Simple Vector Search in Enterprise AI'
+description: 'Naive RAG has hit a ceiling. Learn how modern architectures replace single-shot semantic retrieval with autonomous, multi-step agentic reasoning.'
+date: '2026-07-23'
+updatedAt: '2026-07-23T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

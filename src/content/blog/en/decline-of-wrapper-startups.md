@@ -1,10 +1,10 @@
 ---
-title: "The Decline of the Wrapper Startup: Why Generic API Wrappers Are Dying in 2026"
-description: "Zero defensibility, margin compression, and the shift towards workflow-centric data flywheels are wiping out the first wave of generative AI startups. Here is the post-mortem."
-date: "2026-08-04"
-updatedAt: "2026-08-04T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'The Decline of the Wrapper Startup: Why Generic API Wrappers Are Dying in 2026'
+description: Thin wrappers face zero defensibility and shrinking margins. A post-mortem on why first-wave AI startups lost to workflow data flywheels.
+date: '2026-08-04'
+updatedAt: '2026-08-04T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

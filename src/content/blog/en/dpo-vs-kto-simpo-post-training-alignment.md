@@ -1,10 +1,10 @@
 ---
-title: "DPO vs. KTO vs. SimPO: The Mathematical Evolution of Reward-Model-Free Post-Training Alignment"
-description: "A mathematical and engineering deep dive into the death of complex RLHF: comparing Direct Preference Optimization, Kahneman-Tversky Optimization, and Reference-Free SimPO in modern LLM alignment."
-date: "2026-09-22"
-updatedAt: "2026-09-22T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'DPO vs. KTO vs. SimPO: The Mathematical Evolution of Reward-Model-Free Post-Training Alignment'
+description: 'An engineering comparison of post-RLHF alignment methods: Direct Preference Optimization (DPO), KTO, and reference-free SimPO for modern LLMs.'
+date: '2026-09-22'
+updatedAt: '2026-09-22T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

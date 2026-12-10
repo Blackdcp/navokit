@@ -9,7 +9,7 @@ import { getCatalogProduct, getCatalogProducts, getPricingLabel, getProductCateg
 import { getCategoryHref } from "@/lib/categoryRoutes";
 import { getComparisonHref, getComparisonsForCategory } from "@/lib/comparisons";
 import { breadcrumbList, safeJsonLd } from "@/lib/schema";
-import { localizedCanonical, siteSocialMetadata, SITE_URL } from "@/lib/site";
+import { clampMetaDescription, localizedCanonical, siteSocialMetadata, SITE_URL } from "@/lib/site";
 import type { Locale } from "@/types/catalog";
 import "@/components/catalog/catalog.css";
 import "@/components/catalog/category-pages.css";
@@ -29,9 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) notFound();
   const zh = lang === "zh";
   const title = zh ? `${category.name}产品与工具 | NavoKit` : `${category.name} products & tools | NavoKit`;
-  const description = zh
-    ? `${category.description}浏览 NavoKit 收录的${category.name}产品，比较用途、平台与使用条件，并查看官方来源。`
-    : `${category.description} Explore ${category.name.toLowerCase()} products listed on NavoKit, compare platforms and requirements, and follow their official sources.`;
+  const description = clampMetaDescription(
+    zh
+      ? `${category.description}浏览 NavoKit 收录的${category.name}产品，比较用途、平台与使用条件，并查看官方来源。`
+      : `${category.description} Browse ${category.name.toLowerCase()} tools on NavoKit, compare platforms and pricing, and check official sources.`,
+    158,
+  );
   return {
     title,
     description,

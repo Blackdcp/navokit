@@ -1,10 +1,10 @@
 ---
-title: "AI Video Aspect Ratio Mastering: Re-framing Horizontal Cinematic Footage to 9:16 Shorts without Distortion"
-description: "Why center-cropping widescreen video ruins cinematic storytelling on mobile, and how generative video outpainting with dynamic focal anchoring expands horizontal clips into pristine 9:16 vertical shorts."
-date: "2026-10-02"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'AI Video Aspect Ratio Mastering: Re-framing Horizontal Cinematic Footage to 9:16 Shorts without Distortion'
+description: 'Center-cropping widescreen clips breaks mobile framing. Learn how generative video outpainting with focal anchoring builds clean 9:16 shorts.'
+date: '2026-10-02'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 Over 84% of all video content consumed globally today is viewed on handheld smartphones held vertically.

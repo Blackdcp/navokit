@@ -1,26 +1,34 @@
 ---
-title: "Why AI Agents Need to Know When a Memory Is Out of Date"
-description: "An agent can recall an old project date accurately and still be wrong. How thread memory, memory metadata, and correction APIs decide which version a later task uses."
-date: "2026-10-29"
-updatedAt: "2026-10-29T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "intermediate"
+title: Why AI Agents Need to Know When a Memory Is Out of Date
+description: 'An agent can recall an old date accurately and still be wrong. See how thread memory, metadata, and correction APIs govern which version runs.'
+date: '2026-10-29'
+updatedAt: '2026-10-29T10:00:00Z'
+intent: industry_analysis
+difficulty: intermediate
 readingTime: 4
-topicIds: ["teams-agents", "creator-essentials"]
-tags: ["AI Agents", "Memory Architecture", "LangGraph", "MemOS", "Agent Engineering"]
+topicIds:
+  - teams-agents
+  - creator-essentials
+tags:
+  - AI Agents
+  - Memory Architecture
+  - LangGraph
+  - MemOS
+  - Agent Engineering
 author:
-  name: "T Salon Editorial"
-  type: "Organization"
-  url: "https://www.tsalon.tech/en/about/"
+  name: T Salon Editorial
+  type: Organization
+  url: 'https://www.tsalon.tech/en/about/'
 sources:
-  - url: "https://www.tsalon.tech/en/articles/agent-memory-out-of-date/"
-    title: "T Salon (Original Publication)"
-  - url: "https://langchain-ai.github.io/langgraph/concepts/memory/"
-    title: "LangGraph — Memory concepts"
-  - url: "https://arxiv.org/abs/2505.22101"
-    title: "MemOS — Memory-Augmented Generation (arXiv:2505.22101)"
-  - url: "https://memos-docs.openmem.net/"
-    title: "MemOS Cloud documentation"
+  - url: 'https://www.tsalon.tech/en/articles/agent-memory-out-of-date/'
+    title: T Salon (Original Publication)
+  - url: 'https://langchain-ai.github.io/langgraph/concepts/memory/'
+    title: LangGraph — Memory concepts
+  - url: 'https://arxiv.org/abs/2505.22101'
+    title: 'MemOS — Memory-Augmented Generation (arXiv:2505.22101)'
+  - url: 'https://memos-docs.openmem.net/'
+    title: MemOS Cloud documentation
+noindex: true
 ---
 
 > [!NOTE]

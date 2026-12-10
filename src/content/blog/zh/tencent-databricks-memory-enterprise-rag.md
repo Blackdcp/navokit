@@ -1,14 +1,21 @@
 ---
-title: "腾讯、Databricks 都在补记忆，企业的 RAG 要重做吗？"
-description: "腾讯发布 Hy-Memory 2.0、Databricks 推出 Agent Memory，让“记忆”成为大模型落地的新焦点。已有知识库的企业不必推倒重来，解析客户跨会话历史与产品手册的边界，以及如何借助 MemOS 在现有 RAG 旁接入记忆。"
-date: "2026-11-03"
-updatedAt: "2026-11-03T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "intermediate"
+title: 腾讯、Databricks 都在补记忆，企业的 RAG 要重做吗？
+description: 腾讯发布 Hy-Memory 2.0、Databricks 推出 Agent Memory，让“记忆”成为大模型落地的新焦点。已有知识库的企业不必推倒重来，解析客户跨会话历史与产品手册的边界，以及如何借助 MemOS 在现有 RAG 旁接入记忆。
+date: '2026-11-03'
+updatedAt: '2026-11-03T10:00:00Z'
+intent: industry_analysis
+difficulty: intermediate
 readingTime: 5
-topicIds: ["teams-agents"]
-tags: ["RAG", "Agent 记忆", "Hy-Memory 2.0", "Databricks", "MemOS"]
-author: "Black"
+topicIds:
+  - teams-agents
+tags:
+  - RAG
+  - Agent 记忆
+  - Hy-Memory 2.0
+  - Databricks
+  - MemOS
+author: Black
+noindex: true
 ---
 
 知识库刚上线，下一笔预算又要花在“记忆”上？

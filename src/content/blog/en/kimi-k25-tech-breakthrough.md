@@ -1,10 +1,10 @@
 ---
-title: "Breaking the 10-Year Bottleneck: How Kimi K2.5 Rebuilt the Foundations of LLMs"
-description: "At GTC 2026, Moonshot AI CEO Yang Zhilin revealed how Kimi K2.5 replaced the decade-old Adam optimizer with MuonClip, and introduced Linear Attention to conquer the million-token context limit."
-date: "2026-07-17"
-updatedAt: "2026-07-17"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Breaking the 10-Year Bottleneck: How Kimi K2.5 Rebuilt the Foundations of LLMs'
+description: 'At GTC 2026, Moonshot AI detailed how Kimi K2.5 replaced Adam with MuonClip and used Linear Attention to tackle million-token context limits.'
+date: '2026-07-17'
+updatedAt: '2026-07-17'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 6
 ---
 

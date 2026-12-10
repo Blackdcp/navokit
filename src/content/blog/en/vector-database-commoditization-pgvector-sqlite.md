@@ -1,23 +1,12 @@
 ---
-title: >-
-  The Vector Database Commoditization: Why pgvector and SQLite Are Swallowing
-  Dedicated Vector Engines
-description: >-
-  Why standalone vector startups are fighting an unwinnable commoditization
-  battle against PostgreSQL (pgvector) and embedded SQLite (sqlite-vec), and the
-  architectural death of the two-database paradigm.
+title: 'The Vector Database Commoditization: Why pgvector and SQLite Are Swallowing Dedicated Vector Engines'
+description: Why standalone vector databases face fierce pressure from PostgreSQL pgvector and embedded SQLite sqlite-vec in unified data stacks.
 date: '2026-09-10'
 updatedAt: '2026-09-10T10:00:00Z'
 intent: industry_analysis
 difficulty: advanced
 readingTime: 9
-tldr: >-
-  Dedicated standalone vector databases face commoditization because most
-  production RAG workloads fit comfortably inside PostgreSQL (pgvector) or
-  embedded SQLite (sqlite-vec), gaining ACID transactions, relational JOIN
-  filtering, and simpler operations. Standalone vector engines remain justified
-  mainly at massive multi-billion-vector scale with strict low-latency SLA
-  separation from transactional OLTP loads.
+tldr: 'Dedicated standalone vector databases face commoditization because most production RAG workloads fit comfortably inside PostgreSQL (pgvector) or embedded SQLite (sqlite-vec), gaining ACID transactions, relational JOIN filtering, and simpler operations. Standalone vector engines remain justified mainly at massive multi-billion-vector scale with strict low-latency SLA separation from transactional OLTP loads.'
 sources:
   - title: 'pgvector: Open-source Vector Similarity Search for Postgres'
     url: 'https://github.com/pgvector/pgvector'

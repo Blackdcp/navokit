@@ -1,23 +1,30 @@
 ---
-title: "MemOS 异步写入如何验收？从 task_id 查到下一次回答"
-description: "用户更正预算或偏好后，好的体验是下一轮立即生效而无需等待后台精加工。解析如何将会话级约束与 MemOS 异步写入结合，通过 task_id 追踪长期记忆落盘，并保持更新顺序与范围隔离。"
-date: "2026-11-05"
-updatedAt: "2026-11-05T10:00:00Z"
-intent: "how_to"
-difficulty: "intermediate"
+title: MemOS 异步写入如何验收？从 task_id 查到下一次回答
+description: 用户更正预算或偏好后，好的体验是下一轮立即生效而无需等待后台精加工。解析如何将会话级约束与 MemOS 异步写入结合，通过 task_id 追踪长期记忆落盘，并保持更新顺序与范围隔离。
+date: '2026-11-05'
+updatedAt: '2026-11-05T10:00:00Z'
+intent: how_to
+difficulty: intermediate
 readingTime: 4
-topicIds: ["teams-agents"]
-tags: ["MemOS", "AI Agent", "记忆架构", "异步处理", "工程实践"]
-author: "Black"
+topicIds:
+  - teams-agents
+tags:
+  - MemOS
+  - AI Agent
+  - 记忆架构
+  - 异步处理
+  - 工程实践
+author: Black
 sources:
-  - url: "https://memos-docs.openmem.net/memos_cloud/features/async_mode/"
-    title: "MemOS Cloud — 异步模式"
-  - url: "https://memos-docs.openmem.net/api_docs/message/get_status/"
-    title: "MemOS Cloud — 任务状态查询 API"
-  - url: "https://memos-docs.openmem.net/memos_cloud/introduction/isolation_filters/"
-    title: "MemOS Cloud — 隔离与过滤"
-  - url: "https://memos-docs.openmem.net/memos_cloud/mem_operations/search_memory/"
-    title: "MemOS Cloud — 记忆检索 API"
+  - url: 'https://memos-docs.openmem.net/memos_cloud/features/async_mode/'
+    title: MemOS Cloud — 异步模式
+  - url: 'https://memos-docs.openmem.net/api_docs/message/get_status/'
+    title: MemOS Cloud — 任务状态查询 API
+  - url: 'https://memos-docs.openmem.net/memos_cloud/introduction/isolation_filters/'
+    title: MemOS Cloud — 隔离与过滤
+  - url: 'https://memos-docs.openmem.net/memos_cloud/mem_operations/search_memory/'
+    title: MemOS Cloud — 记忆检索 API
+noindex: true
 ---
 
 ### TL;DR

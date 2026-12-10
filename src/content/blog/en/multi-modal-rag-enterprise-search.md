@@ -1,10 +1,10 @@
 ---
-title: "Multi-Modal RAG: Architecting the Next Frontier of Enterprise Search"
-description: "A deep-dive into the engineering complexities and architectural patterns of deploying Multi-Modal Retrieval-Augmented Generation for true cross-modal enterprise search."
-date: "2026-08-03"
-updatedAt: "2026-08-03T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Multi-Modal RAG: Architecting the Next Frontier of Enterprise Search'
+description: 'Engineering patterns and trade-offs for building Multi-Modal RAG pipelines that retrieve across text, tables, charts, and enterprise files.'
+date: '2026-08-03'
+updatedAt: '2026-08-03T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

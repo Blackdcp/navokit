@@ -1,10 +1,10 @@
 ---
-title: "Stateful Serverless GPUs: Solving the 30-Second Cold Start Crisis in Generative Model Inference"
-description: "Why traditional serverless architectures fail GPU workloads, and how GPUDirect storage, memory snapshotting, and tensor pooling compress 70B model cold starts to sub-250ms."
-date: "2026-10-01"
-updatedAt: "2026-10-01T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Stateful Serverless GPUs: Solving the 30-Second Cold Start Crisis in Generative Model Inference'
+description: 'Standard serverless patterns stall on GPU weights. Learn how GPUDirect storage, memory snapshots, and tensor pooling cut 70B cold starts.'
+date: '2026-10-01'
+updatedAt: '2026-10-01T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

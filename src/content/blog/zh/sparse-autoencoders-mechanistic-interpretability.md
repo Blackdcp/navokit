@@ -1,10 +1,10 @@
 ---
-title: "破解神经网络黑盒：稀疏自编码器 (SAE) 与机械可解释性的黎明"
-description: "研究人员如何利用稀疏自编码器解开密集的神经激活，最终绘制出大语言模型隐藏的认知图谱。"
-date: "2026-08-06"
-updatedAt: "2026-08-06T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 破解神经网络黑盒：稀疏自编码器 (SAE) 与机械可解释性的黎明
+description: 详解研究人员如何借助稀疏自编码器（SAE）拆解大语言模型内部密集的神经元激活特征，逐步绘制出可解释、可干预的隐藏认知图谱。
+date: '2026-08-06'
+updatedAt: '2026-08-06T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

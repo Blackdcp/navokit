@@ -1,10 +1,10 @@
 ---
-title: "The Death of Text-Heavy Documentation: Why Developers Are Pivoting to Visual Snippets"
-description: "Explore the shift from walls of text to visual code communication. Learn how cognitive load is driving developers toward aesthetic snippets and discover the Instant-Grasp Code Visualization Loop."
-date: "2026-08-02"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'The Death of Text-Heavy Documentation: Why Developers Are Pivoting to Visual Snippets'
+description: 'Explore why developers favor visual code cards over dense prose, and use the Instant-Grasp Code Visualization Loop to boost reader clarity.'
+date: '2026-08-02'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 We've all been there. It's 2 AM, your build is failing, and you're desperately hunting down a configuration flag on GitHub. You land on a repository, hoping for a quick implementation detail. Instead, you're greeted by a 10,000-word `README.md` that reads less like a quick-start guide and more like a dense academic dissertation. You scroll endlessly past setup philosophies, historic design decisions, and walls of monospaced text, your eyes glazing over. 

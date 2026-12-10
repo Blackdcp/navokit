@@ -1,10 +1,10 @@
 ---
-title: "The Contrarian Launch Post Formula: Generating High-Engagement B2B Release Notes on X and Threads"
-description: "Why traditional 'We are thrilled to announce v2.0' posts get buried by recommendation algorithms, and how framing updates through the Feature-to-Friction Pivot drives viral B2B signups."
-date: "2026-09-30"
-intent: "tool_guide"
-difficulty: "intermediate"
-updatedAt: "2026-10-29"
+title: 'The Contrarian Launch Post Formula: Generating High-Engagement B2B Release Notes on X and Threads'
+description: Generic 'thrilled to announce v2.0' posts get buried in feeds. Frame releases with the Feature-to-Friction Pivot to drive real B2B signups.
+date: '2026-09-30'
+intent: tool_guide
+difficulty: intermediate
+updatedAt: '2026-10-29'
 ---
 
 Every single day on X (Twitter), LinkedIn, and Threads, hundreds of well-funded B2B software companies, developer tooling startups, and open-source teams publish product announcements that look exactly like this:

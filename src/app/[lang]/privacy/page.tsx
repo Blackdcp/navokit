@@ -6,7 +6,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
   const { lang } = await params;
   return {
     title: lang === "zh" ? "隐私政策 | NavoKit" : "Privacy Policy | NavoKit",
-    description: lang === "zh" ? "了解 NavoKit 如何处理产品推荐、访问统计、浏览器存储与站内工具相关的数据。" : "How NavoKit handles product submissions, site analytics, browser controls, and data used by its utilities.",
+    description: lang === "zh" ? "了解 NavoKit 如何处理产品推荐信息、访问统计、浏览器本地存储与站内免费工具的数据隐私保护原则，当前不接入第三方弹窗广告。" : "How NavoKit handles product submissions, site analytics, browser controls, and data used by its utilities.",
     alternates: localizedCanonical(lang, "/privacy"),
   };
 }

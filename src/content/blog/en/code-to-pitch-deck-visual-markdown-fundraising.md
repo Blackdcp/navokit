@@ -1,10 +1,10 @@
 ---
-title: "From Code to Pitch Deck: How Technical Founders Use Visual Markdown to Raise Pre-Seed Rounds"
-description: "Why traditional bloated PowerPoint decks fail developer-led fundraising, and how the 5-Card Technical Narrative Loop turns Markdown architecture specs into term-sheet magnets."
-date: "2026-09-11"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'From Code to Pitch Deck: How Technical Founders Use Visual Markdown to Raise Pre-Seed Rounds'
+description: Bloated slide decks slow developer fundraising. Use the 5-Card Technical Narrative Loop to turn Markdown architecture specs into clear pitches.
+date: '2026-09-11'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 Technical founders trying to raise early-stage capital frequently suffer from a fatal communication mismatch:

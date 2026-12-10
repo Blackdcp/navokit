@@ -1,21 +1,12 @@
 ---
-title: >-
-  The Jevons Paradox of AI Compute: Why Cheaper Inference Means Exponential
-  Demand
-description: >-
-  Why cheaper AI inference tokens expand total compute demand instead of
-  shrinking it: Jevons Paradox, elastic agentic workloads, and infrastructure
-  economics explained.
+title: 'The Jevons Paradox of AI Compute: Why Cheaper Inference Means Exponential Demand'
+description: 'Why cheaper AI inference tokens expand total compute demand rather than shrinking it: Jevons Paradox, elastic agents, and cloud economics.'
 date: '2026-08-11'
 updatedAt: '2026-08-11T10:00:00Z'
 intent: industry_analysis
 difficulty: advanced
 readingTime: 8
-tldr: >-
-  Under the Jevons Paradox in AI compute, falling per-token inference costs
-  rarely reduce total compute spending—instead, cheaper intelligence unlocks
-  elastic workloads like multi-step coding agents, test-time reasoning search,
-  and continuous background automation that consume far more total tokens.
+tldr: 'Under the Jevons Paradox in AI compute, falling per-token inference costs rarely reduce total compute spending—instead, cheaper intelligence unlocks elastic workloads like multi-step coding agents, test-time reasoning search, and continuous background automation that consume far more total tokens.'
 sources:
   - title: 'Wikipedia: Jevons Paradox (Historical Economics Reference)'
     url: 'https://en.wikipedia.org/wiki/Jevons_paradox'

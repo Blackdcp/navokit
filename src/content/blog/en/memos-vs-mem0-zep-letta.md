@@ -1,14 +1,22 @@
 ---
-title: "MemOS vs. Mem0, Zep, and Letta: Choosing Memory for an Existing AI Product"
-description: "A comparative look at integrating MemOS, Mem0, Zep, and Letta into existing AI workflows, focusing on direct updates, graph relationships, runtime control, and operational ownership."
-date: "2026-10-30"
-updatedAt: "2026-10-30T10:00:00Z"
-intent: "comparison"
-difficulty: "intermediate"
+title: 'MemOS vs. Mem0, Zep, and Letta: Choosing Memory for an Existing AI Product'
+description: 'Compare MemOS, Mem0, Zep, and Letta for AI agent workflows across direct memory updates, graph context, runtime control, and ownership.'
+date: '2026-10-30'
+updatedAt: '2026-10-30T10:00:00Z'
+intent: comparison
+difficulty: intermediate
 readingTime: 7
-topicIds: ["teams-agents"]
-tags: ["AI Agents", "Memory Architecture", "MemOS", "Mem0", "Zep", "Letta"]
-author: "Black"
+topicIds:
+  - teams-agents
+tags:
+  - AI Agents
+  - Memory Architecture
+  - MemOS
+  - Mem0
+  - Zep
+  - Letta
+author: Black
+noindex: true
 ---
 
 ### TL;DR

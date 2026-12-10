@@ -1,6 +1,6 @@
 ---
 title: 如何用 AI 起草社交媒体文案
-description: 从一个真实想法开始，用 AI 生成多版社交媒体文案初稿，并在发布前检查事实、语气、平台适配和最终表达。
+description: 从一个真实想法出发，用 AI 快速起草多版社交媒体文案初稿，并在发布前逐项核对事实依据、自然语气、平台适配规则与最终可读表达。
 date: '2026-06-23'
 updatedAt: '2026-07-01'
 workflowId: social-drafting
@@ -13,9 +13,7 @@ relatedTools:
 intent: how_to
 difficulty: beginner
 readingTime: 7
-tldr: >-
-  用 AI 写社媒文案的正确姿势不是直接一键发布，而是用它快速产出开头思路、不同切入角度与结构草稿，再替换进你的真实案例与数据；同时把核心要点做成
-  Markdown 视觉卡片配图，效果通常远胜纯文字长文。
+tldr: 用 AI 写社媒文案的正确姿势不是直接一键发布，而是用它快速产出开头思路、不同切入角度与结构草稿，再替换进你的真实案例与数据；同时把核心要点做成 Markdown 视觉卡片配图，效果通常远胜纯文字长文。
 sources:
   - title: X 帮助中心：如何发帖
     url: 'https://help.x.com/en/using-x/how-to-post'

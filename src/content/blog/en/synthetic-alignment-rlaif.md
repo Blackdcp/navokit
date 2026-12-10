@@ -1,10 +1,10 @@
 ---
-title: "Synthetic Alignment: How Models Are Secretly Teaching Themselves Human Values via RLAIF"
-description: "A deep dive into Reinforcement Learning from AI Feedback (RLAIF), Constitutional AI, and the mechanics of automated preference modeling replacing human annotators."
-date: "2026-08-15"
-updatedAt: "2026-08-15T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Synthetic Alignment: How Models Are Secretly Teaching Themselves Human Values via RLAIF'
+description: 'Explore Reinforcement Learning from AI Feedback (RLAIF), Constitutional AI, and how automated preference modeling scales model alignment.'
+date: '2026-08-15'
+updatedAt: '2026-08-15T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

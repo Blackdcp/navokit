@@ -1,10 +1,10 @@
 ---
-title: "KV Cache Compression in Practice: How StreamingLLM and SnapKV Slash GPU VRAM by 80%"
-description: "Why the Key-Value (KV) cache is the true hardware scalability bottleneck in long-context inference, and how Attention Sinks and voting-based pruning achieve 5x concurrency."
-date: "2026-08-29"
-updatedAt: "2026-08-29T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'KV Cache Compression in Practice: How StreamingLLM and SnapKV Slash GPU VRAM by 80%'
+description: 'Why the KV cache bottlenecks long-context LLM serving, and how Attention Sinks and SnapKV voting-based pruning unlock up to 5x concurrency.'
+date: '2026-08-29'
+updatedAt: '2026-08-29T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

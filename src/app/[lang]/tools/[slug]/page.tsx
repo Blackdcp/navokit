@@ -11,7 +11,7 @@ import { productMedia } from "@/lib/productMedia";
 import { getCategoryHref } from "@/lib/categoryRoutes";
 import { getCatalogProduct, getCatalogProducts, getPricingLabel, getProductCategories, getProductKindLabel, getTopics, type Locale } from "@/lib/catalog";
 import { getAlternativeEligibleSlugs, getAlternativesHref, getComparisonHref, getComparisonsForProduct } from "@/lib/comparisons";
-import { SITE_URL, localizedCanonical } from "@/lib/site";
+import { clampMetaDescription, SITE_URL, localizedCanonical } from "@/lib/site";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
 import "@/components/catalog/catalog.css";
 import "@/components/catalog/compare-pages.css";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   const product = getCatalogProduct(lang, slug);
   if (!product || product.internalPath) notFound();
   const title = `${product.name} — ${product.tagline} | NavoKit`;
-  const description = product.description;
+  const description = clampMetaDescription(product.description, 158);
   const image = productMedia[slug]?.image;
   return { title, description, alternates: localizedCanonical(lang, `/tools/${slug}`), openGraph: { title, description, url: `${SITE_URL}/${lang}/tools/${slug}`, type: "website", ...(image ? { images: [{ url: image, alt: productMedia[slug]?.imageAlt?.[lang] ?? product.name }] } : {}) }, twitter: { title, description, card: "summary_large_image", ...(image ? { images: [image] } : {}) } };
 }

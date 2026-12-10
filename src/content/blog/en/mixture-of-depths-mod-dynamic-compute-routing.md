@@ -1,10 +1,10 @@
 ---
-title: "Mixture-of-Depths (MoD): How Dynamic Compute Routing Skips 50% of FLOPs Without Quality Loss"
-description: "Why allocating uniform compute across every token is a computational waste, and how Google DeepMind's Mixture-of-Depths router dynamically bypasses Transformer layers to double inference throughput."
-date: "2026-09-12"
-updatedAt: "2026-09-12T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Mixture-of-Depths (MoD): How Dynamic Compute Routing Skips 50% of FLOPs Without Quality Loss'
+description: Spending uniform compute on every token wastes FLOPs. See how Mixture-of-Depths dynamically skips Transformer layers to speed up inference.
+date: '2026-09-12'
+updatedAt: '2026-09-12T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

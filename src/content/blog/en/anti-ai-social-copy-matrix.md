@@ -1,10 +1,10 @@
 ---
-title: "The Anti-AI Social Matrix: 5 Algorithmic Patterns to Bypass Platform Content Penalties"
-description: "How social feed classifiers detect and suppress generic LLM copy, and how to use the Burstiness-Entropy Copywriting Matrix to produce authentic, high-reach posts."
-date: "2026-08-23"
-intent: "tool_guide"
-difficulty: "advanced"
-updatedAt: "2026-10-09"
+title: 'The Anti-AI Social Matrix: 5 Algorithmic Patterns to Bypass Platform Content Penalties'
+description: 'Learn how social feeds detect generic LLM copy and how the Burstiness-Entropy Copywriting Matrix helps you write authentic, high-reach posts.'
+date: '2026-08-23'
+intent: tool_guide
+difficulty: advanced
+updatedAt: '2026-10-09'
 ---
 
 Have you noticed your AI-generated posts on LinkedIn, X, or Threads hitting an invisible algorithmic ceiling?

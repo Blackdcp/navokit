@@ -12,7 +12,7 @@ import "@/components/catalog/catalog.css";
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "场景专题：从正在做的事开始 | NavoKit" : "Collections: start with what you want to do | NavoKit";
-  const description = lang === "zh" ? "从视频创作、桌面与浏览器、团队 Agent 协作和轻量创作出发，探索相关新产品与内容。" : "Explore emerging products through video creation, desktop and browser workflows, team collaboration with agents, and everyday creative tasks.";
+  const description = lang === "zh" ? "从视频创作、桌面与浏览器、团队 Agent 协作和轻量创作四大真实工作场景出发，系统探索相关新产品与内容、对比工具差异并找到高效方案。" : "Explore emerging products through video creation, desktop and browser workflows, team collaboration with agents, and everyday creative tasks.";
   return { title, description, alternates: localizedCanonical(lang, "/topics"), ...siteSocialMetadata(lang, "/topics", title, description) };
 }
 

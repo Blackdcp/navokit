@@ -1,13 +1,16 @@
 ---
-title: "The AI Video Prompt Formula: Subject + Motion + Style + Camera"
-description: "Most AI video prompts fail because they are too vague. This 4-part framework breaks down how to write prompts that produce cinematic results, with copy-paste templates for every format."
-date: "2026-07-16"
-updatedAt: "2026-07-16"
-workflowId: "video-creation"
-toolIds: ["free-ai-video-generator"]
-relatedTools: ["free-ai-video-generator", "ai-social-booster"]
-intent: "how_to"
-difficulty: "beginner"
+title: 'The AI Video Prompt Formula: Subject + Motion + Style + Camera'
+description: 'Most AI video prompts fail because they are vague. Use this 4-part framework and copy-paste templates to direct clean, cinematic short videos.'
+date: '2026-07-16'
+updatedAt: '2026-07-16'
+workflowId: video-creation
+toolIds:
+  - free-ai-video-generator
+relatedTools:
+  - free-ai-video-generator
+  - ai-social-booster
+intent: how_to
+difficulty: beginner
 readingTime: 6
 ---
 

@@ -1,10 +1,10 @@
 ---
-title: "The AI Hardware Bubble: Are we over-indexing on H100s while software optimization lags?"
-description: "Industry obsession with raw compute is masking a severe lag in algorithmic efficiency. Here is why the real moat lies in software optimization, not silicon stockpiles."
-date: "2026-07-30"
-updatedAt: "2026-07-30T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'The AI Hardware Bubble: Are we over-indexing on H100s while software optimization lags?'
+description: 'Obsession with raw compute masks a severe lag in algorithmic efficiency. Why the real AI moat lies in software optimization, not just GPUs.'
+date: '2026-07-30'
+updatedAt: '2026-07-30T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 8
 ---
 

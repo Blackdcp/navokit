@@ -1,10 +1,10 @@
 ---
-title: "Model Context Protocol (MCP) Architecture: How Anthropic Is Standardizing Agent-Tool Integration"
-description: "Why bespoke function-calling integrations are technical debt, and how the Model Context Protocol (MCP) establishes a standardized client-host-server architecture for production AI agents."
-date: "2026-08-25"
-updatedAt: "2026-08-25T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'Model Context Protocol (MCP) Architecture: How Anthropic Is Standardizing Agent-Tool Integration'
+description: Custom function-calling glue creates technical debt. Learn how Model Context Protocol (MCP) standardizes client-host-server agent tooling.
+date: '2026-08-25'
+updatedAt: '2026-08-25T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 

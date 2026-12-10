@@ -53,7 +53,7 @@ function edition(lang: SupportedLanguage) {
     `## ${zh ? "中文 · 专题" : "English · Collections"}`, "",
     ...getTopics(lang).map(topic => link(topic.name, `/${lang}/topics/${topic.id}`, topic.description)), "",
     `## ${zh ? "中文 · 文章归档" : "English · Article archive"}`, "",
-    ...getBlogPosts(lang).map(post => link(post.title, `/${lang}/blog/${post.slug}`, `${zh ? "发布于" : "Published"} ${post.date}.`)), "",
+    ...getBlogPosts(lang).filter(post => !post.noindex).map(post => link(post.title, `/${lang}/blog/${post.slug}`, `${zh ? "发布于" : "Published"} ${post.date}.`)), "",
   ];
 }
 

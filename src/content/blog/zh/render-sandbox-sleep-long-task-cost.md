@@ -1,14 +1,21 @@
 ---
-title: "Render 让沙箱按需休眠，长任务怎样算成本？"
-description: "Agent 等待人工确认的一小时里，计算、内存与存储并非以同样节奏消耗。结合 Render 沙箱公测与 PPIO 沙箱的挂起恢复机制，拆解长任务的三只计费时钟、恢复代价分界点与任务级成本比较方法。"
-date: "2026-11-05"
-updatedAt: "2026-11-05T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "intermediate"
+title: Render 让沙箱按需休眠，长任务怎样算成本？
+description: Agent 等待人工确认的一小时里，计算、内存与存储并非以同样节奏消耗。结合 Render 沙箱公测与 PPIO 沙箱的挂起恢复机制，拆解长任务的三只计费时钟、恢复代价分界点与任务级成本比较方法。
+date: '2026-11-05'
+updatedAt: '2026-11-05T10:00:00Z'
+intent: industry_analysis
+difficulty: intermediate
 readingTime: 4
-topicIds: ["teams-agents"]
-tags: ["AI 沙箱", "Render", "PPIO 沙箱", "Agent 成本", "长任务"]
-author: "Black"
+topicIds:
+  - teams-agents
+tags:
+  - AI 沙箱
+  - Render
+  - PPIO 沙箱
+  - Agent 成本
+  - 长任务
+author: Black
+noindex: true
 ---
 
 Agent 用五分钟生成初稿，花一小时等待确认，再用两分钟修改。对用户，这是一次持续了一个多小时的任务；对基础设施，里面却混合了计算、等待和保存状态三种工作。它们正在被更细地定价。

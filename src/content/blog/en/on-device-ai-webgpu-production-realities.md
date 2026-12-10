@@ -1,10 +1,10 @@
 ---
-title: "On-Device AI and WebGPU in Production: The Engineering Reality of Running Models in the Browser"
-description: "A hard-nosed architectural breakdown of WebGPU, ONNX Runtime Web, and WebAssembly: Memory leaks, thermal throttling, shader compilation latency, and zero-cost client inference."
-date: "2026-09-05"
-updatedAt: "2026-09-05T10:00:00Z"
-intent: "industry_analysis"
-difficulty: "advanced"
+title: 'On-Device AI and WebGPU in Production: The Engineering Reality of Running Models in the Browser'
+description: 'Real-world engineering teardown of WebGPU, ONNX Runtime Web, and Wasm: memory leaks, thermal throttling, shader warmups, and client inference.'
+date: '2026-09-05'
+updatedAt: '2026-09-05T10:00:00Z'
+intent: industry_analysis
+difficulty: advanced
 readingTime: 9
 ---
 
