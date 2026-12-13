@@ -4,6 +4,7 @@ import "../globals.css";
 import { getDictionary } from "../../lib/dictionaries";
 import { Analytics } from '@vercel/analytics/react';
 import GoogleAnalytics from "../../components/GoogleAnalytics";
+import MicrosoftClarity from "../../components/MicrosoftClarity";
 import { BRAND_ICONS, isSupportedLanguage, localizedCanonical, SITE_URL, SUPPORTED_LANGUAGES } from "../../lib/site";
 import { safeJsonLd, siteEntities } from "../../lib/schema";
 
@@ -57,6 +58,7 @@ export default async function RootLayout({
 }) {
   const { lang } = await params;
   const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
+  const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || "zsayyr320s";
 
   if (!isSupportedLanguage(lang)) {
     notFound();
@@ -69,6 +71,7 @@ export default async function RootLayout({
         {children}
         <Analytics />
         <GoogleAnalytics measurementId={gaMeasurementId} />
+        <MicrosoftClarity projectId={clarityProjectId} />
       </body>
     </html>
   );
