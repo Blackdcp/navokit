@@ -9,7 +9,7 @@ import { getCatalogProduct, getPricingLabel, getProductCategories, getProductHre
 import { getCategoryHref } from "@/lib/categoryRoutes";
 import { getAlternativeEligibleSlugs, getAlternativesHref, getComparison, getComparisonHref, getComparisons } from "@/lib/comparisons";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
-import { clampMetaDescription, localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
+import { clampMetaDescription, clampMetaTitle, localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
 import type { Locale } from "@/types/catalog";
 import "@/components/catalog/catalog.css";
 import "@/components/catalog/category-pages.css";
@@ -31,9 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const right = getCatalogProduct(lang, entry.rightSlug);
   if (!left || !right) notFound();
   const zh = lang === "zh";
-  const title = zh
-    ? `${left.name} vs ${right.name} 对比：平台、价格与适用场景 | NavoKit`
-    : `${left.name} vs ${right.name}: Platforms, Pricing & Key Differences | NavoKit`;
+  const title = clampMetaTitle(
+    zh
+      ? `${left.name} vs ${right.name} 对比：平台与价格`
+      : `${left.name} vs ${right.name}: Pricing & Platforms`,
+    " | NavoKit",
+    68,
+  );
   const description = clampMetaDescription(entry[lang].verdict, 158);
   const path = `/compare/${pair}`;
   return {

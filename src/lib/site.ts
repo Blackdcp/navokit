@@ -82,3 +82,24 @@ export function clampMetaDescription(text: string, maxLength = 158): string {
   const cut = clauseEnd >= Math.floor(maxLength * 0.6) ? slice.slice(0, clauseEnd) : slice.slice(0, maxLength - 1);
   return `${cut.replace(/[\s,，;；:：\-—]+$/, "")}.`.replace(/([。！？.!?])\.$/, "$1");
 }
+
+export function clampMetaTitle(rawTitle: string, suffix = " | NavoKit", maxLength = 68): string {
+  const clean = rawTitle.replace(/\s+/g, " ").trim();
+  const base = suffix && clean.endsWith(suffix) ? clean.slice(0, -suffix.length).trim() : clean;
+  if (`${base}${suffix}`.length <= maxLength) return `${base}${suffix}`;
+  const budget = Math.max(24, maxLength - suffix.length);
+
+  // Prefer natural title break before colon/em-dash/parenthetical if reasonably descriptive
+  for (const sep of [" — ", ": ", " - ", " (", "（"]) {
+    const idx = base.indexOf(sep);
+    if (idx >= 24 && idx <= budget) {
+      return `${base.slice(0, idx).replace(/[\s,:;—–\-]+$/, "")}${suffix}`;
+    }
+  }
+
+  const slice = base.slice(0, budget);
+  const breakAt = Math.max(slice.lastIndexOf(" "), slice.lastIndexOf("，"), slice.lastIndexOf("、"), slice.lastIndexOf("："));
+  const trimmed = (breakAt >= Math.floor(budget * 0.55) ? slice.slice(0, breakAt) : slice)
+    .replace(/[\s,:;—–\-(&/|+]+$/, "");
+  return `${trimmed}${suffix}`;
+}

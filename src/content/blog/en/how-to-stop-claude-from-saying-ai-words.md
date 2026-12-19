@@ -1,8 +1,8 @@
 ---
-title: 'Claude Overused Words & Buzzwords List (2026): How to Stop Claude from Sounding Like AI'
-description: 'Full list of overused Claude words (''delve'', ''honest take'', ''tapestry'', ''crucial'') plus a copy-paste system prompt and CLAUDE.md fix.'
+title: 'Claudisms & Claude Buzzwords List (2026): Stop AI Clichés'
+description: 'Full list of Claudisms and words Claude overuses (delve, honest take, tapestry, load-bearing) plus a copy-paste system prompt & Claude Code flavor-text fix.'
 date: '2026-07-15'
-updatedAt: '2026-11-22'
+updatedAt: '2026-12-19'
 workflowId: content-export
 toolIds:
   - markdown-to-image
@@ -13,33 +13,35 @@ relatedTools:
 intent: how_to
 difficulty: beginner
 readingTime: 6
-tldr: 'Claude most frequently overuses filler words and stock metaphors like ''delve'', ''honest take'', ''load-bearing'', ''tapestry'', ''crucial'', ''nuanced'', and ''it is important to note''. The fastest way to stop Claude (and Claude Code) from outputting AI buzzwords or flavor text is to add a short negative-constraint system prompt banning specific phrases and enforcing plain, direct tone rules.'
+tldr: 'Claude most frequently overuses recognizable "Claudisms" and stock metaphors like ''delve'', ''honest take'', ''load-bearing'', ''tapestry'', ''crucial'', ''nuanced'', and ''it is important to note''. The fastest way to stop Claude—and disable flavor text in Claude Code—is to add a short negative-constraint system prompt or CLAUDE.md rule block banning specific phrases and enforcing plain, direct prose.'
 sources:
   - title: 'Anthropic Docs: Prompt Engineering Overview'
     url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview'
   - title: 'Anthropic Docs: Giving Claude a Role with a System Prompt'
     url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts'
+  - title: 'Open-Source Bilingual AI Buzzword Dataset & CLI Linter (GitHub)'
+    url: 'https://github.com/Blackdcp/ai-buzzword-list'
 ---
 
-If you use Claude for writing, editing, or coding, you have probably noticed a recognizable pattern: large language models develop their own repetitive dialect.
+If you use Claude for writing, editing, or coding, you have probably noticed a recognizable dialect—often called **"Claudisms"** or **Claude sayings**.
 
-Whether Claude opens with *"Here's my honest take"*, describes an architectural detail as a *"load-bearing seam"*, or invites you to *"delve into the nuanced tapestry"*, these overused buzzwords immediately signal AI-generated prose. They pad your sentences with filler and dilute direct technical or editorial writing.
+Whether Claude opens with *"Here's my honest take"*, describes an architectural detail as a *"load-bearing seam"*, or invites you to *"delve into the nuanced tapestry"*, these overused buzzwords and weird AI phrases immediately signal machine-generated prose. They pad your sentences with filler and dilute direct technical or editorial writing.
 
-Below is the complete list of **words Claude overuses**, plain-English replacements, a **copy-paste negative-constraint system prompt**, and a quick way to **disable flavor text in Claude Code**.
+Below is the complete list of **Claudisms and words Claude overuses**, plain-English replacements, a **copy-paste negative-constraint system prompt**, and the exact `CLAUDE.md` rule to **disable flavor text in Claude Code**.
 
-> **Want to scan a draft right now?** Paste your text into our free, 100% browser-local [AI Buzzword & Cliché Checker](/en/tools/ai-word-checker)—it highlights every overused Claude & ChatGPT phrase in context, lets you replace clichés in one click, and generates a tailored System Prompt or `CLAUDE.md` rule block.
+> **Scan your draft in 3 seconds (Free, 100% Local, Zero Upload):** Paste any Claude or ChatGPT text into the [NavoKit AI Buzzword & Claudisms Checker](/en/tools/ai-word-checker) to highlight every cliché in context, auto-clean in one click, and export a tailored System Prompt or `CLAUDE.md` block. Developers can also grab our open-source JSON list and CLI linter on [GitHub (`Blackdcp/ai-buzzword-list`)](https://github.com/Blackdcp/ai-buzzword-list).
 
-## What Words Does Claude Overuse? (Quick Reference Table)
+## What Words Does Claude Overuse? (Claudisms Quick Reference)
 
-AI models are trained on massive corpora of corporate memos, essays, and overly polite assistant transcripts. Without explicit constraints, Claude defaults to hedging phrases and dramatic metaphors that sound polished but add zero information.
+Why does Claude use weird, overly formal words? LLMs are trained on large corpora of corporate memos, essays, and polite assistant transcripts. Without explicit negative constraints, Claude defaults to hedging clichés and dramatic metaphors that sound polished while adding zero information.
 
-| Category | Claude Overused Words & Buzzwords | Plain Human Replacement |
+| Category | Claudisms & Overused Claude Buzzwords | Plain Human Replacement |
 | --- | --- | --- |
-| **Verbs** | *Delve, unpack, navigate, foster, leverage, elevate, underscore* | *Explore, explain, use, improve, show* |
-| **Adjectives** | *Crucial, pivotal, nuanced, robust, seamless, comprehensive, vibrant* | *Key, clear, reliable, fast, complete* |
+| **Overused Verbs** | *Delve, unpack, navigate, foster, leverage, elevate, underscore, harness* | *Explore, explain, use, improve, show* |
+| **Inflated Adjectives** | *Crucial, pivotal, nuanced, robust, seamless, comprehensive, vibrant, intricate* | *Key, clear, reliable, fast, complete* |
 | **Stock Metaphors** | *Tapestry, load-bearing seams, double-edged sword, paradigm shift, testament to* | State the concrete mechanism directly |
-| **Conversational Clichés** | *Honest take, to be completely candid, here's the thing, let's break it down* | Delete the opener; start with the answer |
-| **Filler Transitions** | *It's important to note that, undeniably, in conclusion, at the end of the day* | Delete entirely or use *However / So* |
+| **Claude Sayings & Openers** | *Here's my honest take, to be completely candid, here's the thing, let's break it down, you're absolutely right* | Delete the opener; start with the answer |
+| **Filler Transitions** | *It's important to note that, undeniably, in conclusion, at the end of the day, furthermore* | Delete entirely or use *However / So* |
 
 ## Copy-Paste System Prompt: Stop Claude from Using AI Buzzwords
 

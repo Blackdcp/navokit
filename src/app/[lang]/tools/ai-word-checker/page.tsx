@@ -10,11 +10,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   const zh = lang === "zh";
   const title = zh
-    ? "AI 腔调与高频套话检测器 — 免费去 Claude / ChatGPT AI 味 | NavoKit"
-    : "AI Buzzword & Cliché Checker — Spot Claude & ChatGPT Overused Words | NavoKit";
+    ? "AI 腔调与高频套话检测器 — 免费去 Claude AI 味 | NavoKit"
+    : "AI Buzzword & Claudisms Checker — Clean Claude Clichés | NavoKit";
   const description = zh
     ? "免费纯本地检测 Claude 和 ChatGPT 文案里的中英文“AI 味”套话（深入探讨、不可否认、Delve 等），一键替换为人话并生成反套话系统提示词与 CLAUDE.md 配置。"
-    : "Free browser-local tool to spot overused Claude & ChatGPT words ('delve', 'tapestry', 'crucial'), suggest plain edits, and export anti-buzzword prompts.";
+    : "Free browser-local tool to spot Claudisms & Claude/ChatGPT overused words (delve, tapestry, honest take), clean drafts, and export CLAUDE.md prompts.";
   return {
     title,
     description,
@@ -49,7 +49,7 @@ export default async function AiWordCheckerPage({ params }: Props) {
 
   const answerFirst = zh
     ? "想快速去掉 Claude 或 ChatGPT 写出来的“AI 腔调”？直接把中英文草稿粘贴到上方编辑器，工具会在浏览器本地即时标出所有高频套话（如深入探讨、老实说、不可否认、Delve、Honest take、Load-bearing 等），点击任意高亮词即可替换成自然人话，并可一键复制针对本篇命中词自动生成的 Claude Projects 系统提示词或 CLAUDE.md 配置。"
-    : "To remove recognizable AI writing clichés from a Claude or ChatGPT draft without sending your text to a third-party server, paste your text above. NavoKit runs a deterministic browser-local scan against 70+ overused English and Chinese AI words ('delve', 'honest take', 'load-bearing', 'tapestry', 'crucial'), lets you replace each cliché in one click, and builds a tailored anti-buzzword system prompt or CLAUDE.md block.";
+    : "To remove recognizable 'Claudisms' and AI writing clichés from a Claude or ChatGPT draft without uploading your text, paste your draft above. NavoKit runs a deterministic browser-local scan against 77 open-source English and Chinese buzzwords ('delve', 'honest take', 'load-bearing', 'tapestry', 'crucial'), replaces clichés in one click, and exports a custom System Prompt or CLAUDE.md rule block to disable Claude Code flavor text.";
 
   const content: ToolPageContentData = {
     eyebrow: zh ? "使用方式" : "How it works",
@@ -111,7 +111,7 @@ export default async function AiWordCheckerPage({ params }: Props) {
           { title: "粘贴未发布文章进去安全吗？", text: "完全安全。工具纯前端运行，断网也能正常工作，文本绝不离开你的浏览器。" },
         ]
       : [
-          { title: "What words does Claude overuse most often?", text: "Common Claude favorites include 'delve', 'honest take', 'load-bearing', 'tapestry', 'nuanced', 'crucial', 'robust', 'undeniably', and openers like 'Great question!' or 'You're absolutely right'." },
+          { title: "What are 'Claudisms' and what words does Claude overuse?", text: "Claudisms are recognizable Claude sayings and clichés—such as 'delve', 'honest take', 'load-bearing', 'tapestry', 'nuanced', 'crucial', 'robust', 'undeniably', and cheerleading openers like 'Great question!' or 'You're absolutely right'." },
           { title: "How is this different from a probabilistic AI detector?", text: "Probabilistic AI detectors output opaque scores with high false-positive rates. This tool uses a transparent editorial lexicon to show exact overused clichés and plain-English edits." },
           { title: "How do I disable flavor text in Claude Code?", text: "Switch the prompt panel to the CLAUDE.md tab, click Copy prompt, and paste the Output Style block into your project or global CLAUDE.md file." },
           { title: "Is my unpublished draft sent to a server?", text: "No. Everything runs 100% locally in your browser with zero API calls and zero storage." },

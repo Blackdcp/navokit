@@ -16,7 +16,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, ChevronDown } from "lucide-react";
 import SiteHeader from "../../../../components/SiteHeader";
 import SiteFooter from "../../../../components/SiteFooter";
 import type { Metadata } from "next";
-import { clampMetaDescription, localizedCanonical, SITE_URL } from "../../../../lib/site";
+import { clampMetaDescription, clampMetaTitle, localizedCanonical, SITE_URL } from "../../../../lib/site";
 import { breadcrumbList, safeJsonLd } from "../../../../lib/schema";
 import { getTopics } from "../../../../lib/catalog";
 import { getPostTopicIds } from "../../../../lib/discovery";
@@ -56,8 +56,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
   const coverUrl = `${SITE_URL}${cover.src.replace(/\.svg$/, ".png")}`;
   const author = post.author ?? { name: "NavoKit", type: "Organization", url: `${SITE_URL}/${lang}/about` };
   const description = clampMetaDescription(post.description, 158);
+  const title = clampMetaTitle(post.title, " | NavoKit", 68);
   return {
-    title: `${post.title} | NavoKit`,
+    title,
     description,
     authors: [{ name: author.name, ...(author.url ? { url: author.url } : {}) }],
     ...(post.noindex ? { robots: { index: false, follow: true } } : {}),

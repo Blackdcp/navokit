@@ -9,7 +9,7 @@ import { getCatalogProduct, getPricingLabel, getProductCategories, getProductHre
 import { getCategoryHref } from "@/lib/categoryRoutes";
 import { getAlternativeEligibleSlugs, getAlternativesForProduct, getAlternativesHref, getComparisonHref, getComparisonsForProduct } from "@/lib/comparisons";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
-import { localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
+import { clampMetaTitle, localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
 import type { Locale } from "@/types/catalog";
 import "@/components/catalog/catalog.css";
 import "@/components/catalog/category-pages.css";
@@ -29,9 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data || data.alternatives.length < 2) notFound();
   const { product, alternatives } = data;
   const zh = lang === "zh";
-  const title = zh
-    ? `${product.name} 替代品与同类工具推荐（${alternatives.length} 款）| NavoKit`
-    : `${product.name} Alternatives & Similar Tools (${alternatives.length} Options) | NavoKit`;
+  const title = clampMetaTitle(
+    zh
+      ? `${product.name} 替代品与同类工具推荐（${alternatives.length} 款）`
+      : `${product.name} Alternatives (${alternatives.length} Tools)`,
+    " | NavoKit",
+    68,
+  );
   const description = zh
     ? `浏览与 ${product.name} 同属相关分类的 ${alternatives.length} 款高关注替代工具，按支持平台、定价模式、适用场景与官方来源逐一对比选择。`
     : `Compare ${alternatives.length} verified alternatives to ${product.name} across platforms, pricing models, and use cases on NavoKit.`;
