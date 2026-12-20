@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ProductCard from "@/components/catalog/ProductCard";
+import ProductLogo from "@/components/catalog/ProductLogo";
 import { getCatalogProduct, getPricingLabel, getProductCategories, getProductHref, getProductKindLabel } from "@/lib/catalog";
 import { getCategoryHref } from "@/lib/categoryRoutes";
 import { getAlternativeEligibleSlugs, getAlternativesHref, getComparison, getComparisonHref, getComparisons } from "@/lib/comparisons";
@@ -121,7 +122,11 @@ export default async function ComparePage({ params }: Props) {
         </nav>
 
         <header className="cat-page-heading">
-          <span className="cat-eyebrow">{zh ? "产品对比" : "PRODUCT COMPARISON"}</span>
+          <div className="geo-compare-hero-logos" aria-hidden="true">
+            <ProductLogo product={left} size={44} />
+            <span className="geo-vs-pill">vs</span>
+            <ProductLogo product={right} size={44} />
+          </div>
           <h1>{left.name} vs {right.name}</h1>
           <p>{zh ? `基于官方公开资料整理 ${left.name} 与 ${right.name} 的平台覆盖、定价模式与核心适用场景。` : `Side-by-side comparison of ${left.name} and ${right.name} based on verified official product documentation.`}</p>
         </header>

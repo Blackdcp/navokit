@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import ProductLogo from "@/components/catalog/ProductLogo";
 import { getCatalogProduct } from "@/lib/catalog";
 import { getAlternativeEligibleSlugs, getAlternativesHref, getComparisonHref, getComparisons } from "@/lib/comparisons";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
@@ -86,7 +87,6 @@ export default async function CompareIndexPage({ params }: Props) {
         </nav>
 
         <header className="cat-page-heading">
-          <span className="cat-eyebrow">{zh ? "对比与选型" : "COMPARE & DECIDE"}</span>
           <h1>{zh ? "产品对比与同类替代方案" : "Product Comparisons & Alternatives"}</h1>
           <p>
             {zh
@@ -105,8 +105,15 @@ export default async function CompareIndexPage({ params }: Props) {
               const right = getCatalogProduct(lang, pair.rightSlug);
               if (!left || !right) return null;
               return (
-                <Link key={pair.id} href={getComparisonHref(pair.id, lang)} className="geo-decision-card geo-decision-card--link">
-                  <h3><span>{left.name} vs {right.name}</span><ArrowUpRight size={15} aria-hidden="true" /></h3>
+                <Link key={pair.id} href={getComparisonHref(pair.id, lang)} className="geo-decision-card geo-decision-card--link navo-reveal">
+                  <div className="geo-compare-pair-top">
+                    <span className="geo-compare-logos" aria-hidden="true">
+                      <ProductLogo product={left} size={34} />
+                      <ProductLogo product={right} size={34} />
+                    </span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </div>
+                  <h3><span>{left.name} <span className="geo-vs-badge">vs</span> {right.name}</span></h3>
                   <p>{pair[lang].verdict}</p>
                 </Link>
               );

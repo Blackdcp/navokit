@@ -31,7 +31,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: "e
     <SiteInformationPage
       lang={lang}
       label={zh ? "关于 NavoKit" : "About NavoKit"}
-      title={zh ? "发现新东西，找到新可能。" : "New discoveries. New possibilities."}
+      title={zh ? "发现新东西，找到新可能" : "New discoveries. New possibilities."}
       lead={zh ? "NavoKit 是一个独立的科技产品发现与内容网站。我们关注正在出现的新产品、有辨识度的体验，以及能解决具体问题的小工具。" : "NavoKit is an independent site for discovering tech products and ideas. We look for emerging products, distinctive experiences, and focused tools that solve a real problem."}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({ "@context": "https://schema.org", "@type": "AboutPage", ...pageIdentity(`${SITE_URL}/${lang}/about`, lang), name: zh ? "关于 NavoKit" : "About NavoKit", about: { "@id": `${SITE_URL}/#organization` } }) }} />
@@ -40,9 +40,9 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: "e
         <p>{zh ? "导航帮你找到方向，工具让想法得以实现。在这里，从一次好奇出发，了解一种新的做事方式。" : "Navigation gives you a direction. Tools help you act on it. Start with something that catches your eye, and discover a different way of getting things done."}</p>
       </div>
       <div className="information-cards">
-        {cards.map((card, index) => <section className="information-card" key={card.href}>
-          <span>0{index + 1}</span><h2>{card.title}</h2><p>{card.text}</p>
-          <Link href={`/${lang}${card.href}`}>{card.action}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+        {cards.map(card => <section className="information-card" key={card.href}>
+          <h2>{card.title}</h2><p>{card.text}</p>
+          <Link href={`/${lang}${card.href}`}>{card.action}<ArrowUpRight size={15} aria-hidden="true" /></Link>
         </section>)}
       </div>
       <section className="information-section">

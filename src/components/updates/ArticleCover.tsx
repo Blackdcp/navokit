@@ -21,11 +21,6 @@ export default function ArticleCover({ slug, lang, title, className = "", compac
       style={{ "--cover-background": cover.background, "--cover-ink": cover.ink } as CSSProperties}
     >
       <Image className="article-cover__art" src={cover.src} alt={altText} width={1200} height={750} loading={priority ? "eager" : "lazy"} unoptimized />
-      <div className="article-cover__caption" aria-hidden="true">
-        <span>{cover.eyebrow}</span>
-        <strong>{cover.label}</strong>
-      </div>
-      <span className="article-cover__corner" aria-hidden="true">↗</span>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Check, Compass } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SubmissionForm from "@/components/submission/SubmissionForm";
@@ -36,11 +36,9 @@ export default async function SubmitPage({ params }: { params: Promise<{ lang: "
         <Link href={`/${lang}/tools`} className="submission-back"><ArrowLeft size={15} />{zh ? "返回产品库" : "Back to products"}</Link>
         <div className="submission-layout">
           <section className="submission-intro">
-            <span className="submission-kicker">{zh ? "提交产品" : "Submit a product"}</span>
-            <h1>{zh ? <>发现新东西，<br />从你的推荐开始。</> : <>Share a product<br />worth discovering.</>}</h1>
+            <h1>{zh ? <>发现新东西，<br />从你的推荐开始</> : <>Share a product<br />worth discovering</>}</h1>
             <p>{zh ? "一个新发布的工具，一种独特的使用体验，或一个解决具体问题的项目。你可以是创造者，也可以是它的使用者。" : "A newly launched tool, a distinctive experience, or a project that solves a specific problem. You can be its maker or someone who uses it."}</p>
             <div className="submission-expectations">
-              <span className="submission-symbol"><Compass size={23} strokeWidth={1.6} /></span>
               <h2>{zh ? "我们希望了解" : "What we look for"}</h2>
               <ul>{notes.map(note => <li key={note}><Check size={16} /><span>{note}</span></li>)}</ul>
               <p>{zh ? "提交免费。收到后，我们会核对产品信息，再决定是否收录。提交不保证上线时间、流量或收录结果。" : "Submitting is free. We review the information before deciding whether to list a product. Inclusion, timing, and traffic are not guaranteed."}</p>

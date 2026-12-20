@@ -367,7 +367,7 @@ async function auditPages() {
       descriptionIncludes: "Discover emerging tech",
       canonical: expectedUrl("/en"),
       schemas: ["Organization", "WebSite"],
-      visibleText: ["NAVIGATION + TOOLS", "New possibilities", "Pexo", "FLORA", "Sloyd", "Msty Studio", "A few tools of our own", "On the radar"],
+      visibleText: ["New possibilities", "Pexo", "FLORA", "Sloyd", "Msty Studio", "A few tools of our own", "On the radar"],
     },
     {
       path: "/zh",

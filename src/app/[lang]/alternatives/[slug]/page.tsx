@@ -186,7 +186,6 @@ export default async function AlternativesPage({ params }: Props) {
         </nav>
 
         <header className="cat-page-heading">
-          <span className="cat-eyebrow">{zh ? "同类替代方案" : "ALTERNATIVES"}</span>
           <h1>{zh ? `${product.name} 替代品与同类工具` : `${product.name} Alternatives & Similar Tools`}</h1>
           <p>{product.tagline}</p>
         </header>

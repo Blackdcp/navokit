@@ -15,7 +15,7 @@ export default function UpdatesPage({ lang, archive = false, initialTopic = "all
   const entries = archive ? getArticleUpdates(lang) : getUpdates(lang);
   const hasLaunches = entries.some(entry => entry.kind === "launch");
   const topics = getTopics(lang);
-  const title = archive ? (zh ? "指南与观点" : "Guides & perspectives") : (zh ? "发现，持续更新。" : "Keep your discoveries current.");
+  const title = archive ? (zh ? "指南与观点" : "Guides & perspectives") : (zh ? "发现，持续更新" : "Keep your discoveries current");
   const description = archive
     ? (zh ? "AI 技术、创作方法与工作流。按主题查找文章，慢慢读，接着试。" : "AI technology, creative methods, and workflows. Find a subject, take a closer look, and put it into practice.")
     : hasLaunches
@@ -47,11 +47,10 @@ export default function UpdatesPage({ lang, archive = false, initialTopic = "all
       <main className="marketing-container updates-page">
         <header className="updates-hero">
           <div>
-            <span className="updates-eyebrow">{archive ? (zh ? "NAVOKIT 文章档案" : "THE NAVOKIT ARCHIVE") : (zh ? "NAVOKIT 更新动态" : "THE NAVOKIT FEED")}</span>
             <h1>{title}</h1>
             <p>{description}</p>
           </div>
-          <Link className="updates-hero-link" href={`/${lang}/${archive ? "updates" : "tools"}`}>{archive ? (zh ? "查看全部动态" : "See all updates") : (zh ? "探索产品库" : "Explore the directory")}<ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <Link className="updates-hero-link" href={`/${lang}/${archive ? "updates" : "tools"}`}>{archive ? (zh ? "查看全部动态" : "All updates") : (zh ? "浏览产品库" : "Browse products")} →</Link>
         </header>
 
         <div className="updates-layout">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Inter } from "next/font/google";
 import "../globals.css";
 import { getDictionary } from "../../lib/dictionaries";
 import { Analytics } from '@vercel/analytics/react';
@@ -9,6 +10,12 @@ import { BRAND_ICONS, isSupportedLanguage, localizedCanonical, SITE_URL, SUPPORT
 import { safeJsonLd, siteEntities } from "../../lib/schema";
 
 export const dynamicParams = false;
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter-loaded",
+});
 
 export function generateStaticParams() {
   return SUPPORTED_LANGUAGES.map(lang => ({ lang }));
@@ -65,8 +72,8 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang={lang} data-scroll-behavior="smooth">
-      <body className={lang === 'en' ? 'font-en tracking-tight' : 'font-zh tracking-tight'}>
+    <html lang={lang} data-scroll-behavior="smooth" className={inter.variable}>
+      <body className={lang === 'en' ? 'font-en tracking-tight' : 'font-zh'}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(siteEntities()) }} />
         {children}
         <Analytics />

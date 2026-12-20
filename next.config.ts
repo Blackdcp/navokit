@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  images: {
+    minimumCacheTTL: 2678400, // 31 days — lowers Vercel Image Optimization revalidations
+  },
   async redirects() {
     return [
       {

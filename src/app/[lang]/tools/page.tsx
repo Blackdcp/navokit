@@ -43,15 +43,15 @@ export default async function ToolsPage({ params }: { params: Promise<{ lang: Lo
     <SiteHeader lang={lang} />
     <main className="marketing-container cat-page">
       <header className="cat-page-heading">
-        <span className="cat-eyebrow">{zh ? "产品发现" : "PRODUCT DISCOVERY"}</span>
-        <h1>{zh ? "发现下一个值得尝试的产品。" : "Find something worth trying."}</h1>
+        <h1>{zh ? "发现下一个值得尝试的产品" : "Find something worth trying"}</h1>
         <p>{zh ? "关注有新想法、能解决具体问题的产品。按你的用途探索，看看它如何工作，再决定是否试一试。" : "Fresh ideas for specific tasks. Explore what a product does, where it fits, and whether it is right for your next project."}</p>
-        <div className="geo-inline-links">
-          <Link href={`/${lang}/tools/ai-word-checker`} className="geo-pill-link">{zh ? "AI 味/套话检测器 →" : "AI Buzzword Checker →"}</Link>
-          <Link href={`/${lang}/tools/mermaid-to-image`} className="geo-pill-link">{zh ? "Mermaid 流程图转 PNG/SVG →" : "Mermaid to PNG & SVG →"}</Link>
-          <Link href={`/${lang}/tools/markdown-to-image/chatgpt-to-image`} className="geo-pill-link">{zh ? "ChatGPT 回答转图片 →" : "ChatGPT to Image →"}</Link>
-          <Link href={`/${lang}/compare`} className="geo-pill-link">{zh ? "产品对比与替代方案 →" : "Comparisons & alternatives →"}</Link>
-        </div>
+        <nav className="cat-inline-shortcuts" aria-label={zh ? "常用工具与对比" : "Shortcuts"}>
+          <span>{zh ? "直达" : "Shortcuts"}</span>
+          <Link href={`/${lang}/tools/ai-word-checker`}>{zh ? "AI 套话检测器" : "AI Buzzword Checker"}</Link>
+          <Link href={`/${lang}/tools/mermaid-to-image`}>{zh ? "Mermaid 转 PNG/SVG" : "Mermaid to PNG & SVG"}</Link>
+          <Link href={`/${lang}/tools/markdown-to-image/chatgpt-to-image`}>{zh ? "ChatGPT 回答转图片" : "ChatGPT to Image"}</Link>
+          <Link href={`/${lang}/compare`}>{zh ? "产品对比与替代方案" : "Comparisons & alternatives"}</Link>
+        </nav>
       </header>
       <Suspense fallback={<div className="cat-product-grid">{products.map(product => <ProductCard key={product.slug} product={product} lang={lang} />)}</div>}><ProductDirectory products={products} categories={categories} topics={topics} lang={lang} /></Suspense>
       <aside className="cat-submit-strip"><div><h2>{zh ? "有一个值得被看见的产品？" : "Building something worth discovering?"}</h2><p>{zh ? "提交产品信息，让更多人发现你的作品。" : "Tell us about it and help more people find your work."}</p></div><Link href={`/${lang}/submit`} className="cat-button cat-button--primary">{zh ? "提交产品" : "Submit a product"}<span aria-hidden="true">↗</span></Link></aside>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import TopicVisual from "@/components/catalog/TopicVisual";
@@ -29,15 +28,15 @@ export default async function TopicsPage({ params }: { params: Promise<{ lang: L
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
     <SiteHeader lang={lang} />
     <main className="marketing-container cat-page">
-      <header className="cat-page-heading"><span className="cat-eyebrow">{zh ? "场景专题" : "CURATED COLLECTIONS"}</span><h1>{zh ? "从正在做的事开始。" : "Start with what you want to do."}</h1><p>{zh ? "想做一段视频、整理桌面上的想法，或让团队与 Agent 一起工作？沿着具体场景，发现新的产品与方法。" : "Make a video, capture an idea, or bring agents into your team's work. Follow a practical scenario to discover a different way to do it."}</p></header>
+      <header className="cat-page-heading"><h1>{zh ? "从正在做的事开始" : "Start with what you want to do"}</h1><p>{zh ? "想做一段视频、整理桌面上的想法，或让团队与 Agent 一起工作？沿着具体场景，发现新的产品与方法。" : "Make a video, capture an idea, or bring agents into your team's work. Follow a practical scenario to discover a different way to do it."}</p></header>
       <div className="cat-topic-grid">{topics.map(topic => {
         const topicProducts = products.filter(product => product.topicIds.includes(topic.id));
         return <Link className="cat-topic-card" key={topic.id} href={`/${lang}/topics/${topic.id}`}>
           <TopicVisual products={topicProducts} lang={lang} />
           <div className="cat-topic-card-body">
-            <div className="cat-topic-card-top"><span className="cat-eyebrow">{topic.kicker}</span><ArrowUpRight size={20} aria-hidden="true" /></div>
+            <div className="cat-topic-card-top"><span className="cat-eyebrow">{topic.kicker}</span></div>
             <h2>{topic.name}</h2><p>{topic.description}</p>
-            <div className="cat-topic-card-footer"><span>{topicProducts.length} {zh ? "个相关产品" : "related products"}</span><span>{zh ? "进入专题" : "Explore collection"} →</span></div>
+            <div className="cat-topic-card-footer"><span>{topicProducts.length} {zh ? "个相关产品" : "related products"}</span></div>
           </div>
         </Link>;
       })}</div>

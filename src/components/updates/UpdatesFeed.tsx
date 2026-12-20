@@ -118,7 +118,7 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
           {filtered.slice(0, visibleCount).map((entry, index) => {
             const product = entry.kind === "launch" && entry.productIds?.[0] ? getCatalogProduct(lang, entry.productIds[0]) : undefined;
             return (
-            <article key={entry.id} className={`updates-entry updates-entry--${entry.kind}`}>
+            <article key={entry.id} className={`updates-entry updates-entry--${entry.kind} navo-reveal`}>
               {entry.kind === "article" ? (
                 <Link className="updates-entry__cover" href={entry.href} tabIndex={-1} aria-hidden="true">
                   <ArticleCover slug={entry.id.replace(/^article:/, "")} title={entry.title} lang={lang} compact={!archive} priority={archive ? index < 2 : index === 0} />
