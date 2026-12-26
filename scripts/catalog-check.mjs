@@ -26,7 +26,7 @@ function check(condition, message) {
 function loadData(filename) {
   const fullPath = path.resolve(filename);
   const relative = path.relative(root, fullPath).split(path.sep).join("/");
-  if (!/^src\/lib\/(?:catalog\.ts|productMedia\.ts|catalog-expansion\/[\w-]+\.ts)$/.test(relative)) {
+  if (!/^src\/lib\/(?:catalog\.ts|catalogMeta\.ts|productMedia\.ts|catalog-expansion\/[\w-]+\.ts)$/.test(relative)) {
     throw new Error(`Unexpected catalog dependency: ${relative}`);
   }
   if (cache.has(fullPath)) return cache.get(fullPath).exports;

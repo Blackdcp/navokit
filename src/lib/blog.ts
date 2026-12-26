@@ -106,7 +106,14 @@ function normalizeDifficulty(value: unknown): BlogDifficulty | undefined {
   return typeof value === "string" && allowed.includes(value as BlogDifficulty) ? value as BlogDifficulty : undefined;
 }
 
+const postsCache = new Map<'en' | 'zh', BlogPost[]>();
+
 export function getBlogPosts(lang: 'en' | 'zh'): BlogPost[] {
+  if (process.env.NODE_ENV !== 'development') {
+    const cached = postsCache.get(lang);
+    if (cached) return cached;
+  }
+
   const postsDirectory = path.join(process.cwd(), 'src', 'content', 'blog', lang);
   
   if (!fs.existsSync(postsDirectory)) {
@@ -149,18 +156,28 @@ export function getBlogPosts(lang: 'en' | 'zh'): BlogPost[] {
     });
 
   // Sort posts by date descending
-  return allPosts.sort((a, b) => {
+  const sorted = allPosts.sort((a, b) => {
     if (a.date < b.date) {
       return 1;
     } else {
       return -1;
     }
   });
+
+  if (process.env.NODE_ENV !== 'development') {
+    postsCache.set(lang, sorted);
+  }
+  return sorted;
 }
 
 export function getBlogPostBySlug(lang: 'en' | 'zh', slug: string): BlogPost | null {
   const posts = getBlogPosts(lang);
-  const decodedSlug = decodeURIComponent(slug);
+  let decodedSlug = slug;
+  try {
+    decodedSlug = decodeURIComponent(slug);
+  } catch {
+    decodedSlug = slug;
+  }
   return posts.find(post => post.slug === decodedSlug || post.slug === slug) || null;
 }
 
@@ -168,7 +185,7 @@ export function getRelatedBlogPosts(lang: "en" | "zh", post: BlogPost, limit = 3
   const postToolIds = new Set(post.toolIds);
 
   return getBlogPosts(lang)
-    .filter(candidate => candidate.slug !== post.slug)
+    .filter(candidate => !candidate.noindex && candidate.slug !== post.slug)
     .map(candidate => {
       let score = 0;
 
@@ -200,7 +217,7 @@ export function getRelatedBlogPosts(lang: "en" | "zh", post: BlogPost, limit = 3
 
 export function getBlogPostsForTool(lang: "en" | "zh", toolId: string, limit = 4): BlogPost[] {
   return getBlogPosts(lang)
-    .filter(post => post.toolIds.includes(toolId) || post.relatedTools.includes(toolId))
+    .filter(post => !post.noindex && (post.toolIds.includes(toolId) || post.relatedTools.includes(toolId)))
     .map(post => {
       const primaryMatch = post.toolIds.includes(toolId) ? 2 : 0;
       const relatedMatch = post.relatedTools.includes(toolId) ? 1 : 0;

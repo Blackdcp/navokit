@@ -11,7 +11,7 @@ export function ProductVisual({
   eager = false,
   showCaption = false,
 }: {
-  product: CatalogProduct;
+  product: Pick<CatalogProduct, "slug" | "name" | "internalPath">;
   lang: Locale;
   className?: string;
   sizes?: string;
@@ -28,6 +28,7 @@ export function ProductVisual({
       fill
       sizes={sizes}
       loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
     />
   </div>;
 

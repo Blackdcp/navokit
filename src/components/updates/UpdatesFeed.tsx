@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, Rocket, Search, X } from "lucide-react";
 import type { DiscoveryUpdate } from "../../lib/discovery";
-import { getCatalogProduct } from "../../lib/catalog";
 import ProductLogo from "../catalog/ProductLogo";
 import ArticleCover from "./ArticleCover";
 import TopicFilter from "./TopicFilter";
@@ -23,37 +22,66 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
   const searchParams = useSearchParams();
   const filtersRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const queryTimerRef = useRef<number | null>(null);
+  const settleTimerRef = useRef<number | null>(null);
+  const isComposingRef = useRef(false);
   const entryLinks = useRef<(HTMLAnchorElement | null)[]>([]);
   const nextEntryFocus = useRef<number | null>(null);
-  const { query, kind, topic } = readFeedFilters(searchParams, topics, archive);
+  const { query: urlQuery, kind, topic } = readFeedFilters(searchParams, topics, archive);
+  const [queryDraft, setQueryDraft] = useState<{ syncedUrl: string; pendingUrl: string | null; value: string }>({
+    syncedUrl: urlQuery,
+    pendingUrl: null,
+    value: urlQuery,
+  });
+  const inputQuery =
+    queryDraft.syncedUrl === urlQuery || queryDraft.pendingUrl === urlQuery
+      ? queryDraft.value
+      : urlQuery;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  useEffect(() => () => {
+    if (queryTimerRef.current !== null) window.clearTimeout(queryTimerRef.current);
+    if (settleTimerRef.current !== null) window.clearTimeout(settleTimerRef.current);
+  }, []);
+
   useEffect(() => {
     if (nextEntryFocus.current === null) return;
     entryLinks.current[nextEntryFocus.current]?.focus();
     nextEntryFocus.current = null;
   }, [visibleCount]);
+
+  const tabCounts = useMemo(() => {
+    let launch = 0;
+    let article = 0;
+    for (const entry of entries) {
+      if (entry.kind === "launch") launch += 1;
+      else article += 1;
+    }
+    return { all: entries.length, launch, article };
+  }, [entries]);
+
   const matchingEntries = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase();
+    const needle = inputQuery.trim().toLocaleLowerCase();
     return entries.filter(entry => {
       const topicNames = topics.filter(item => entry.topicIds.includes(item.id)).map(item => item.name).join(" ");
       return (kind === "all" || entry.kind === kind)
         && (!needle || `${entry.title} ${entry.description} ${entry.label} ${entry.sourceLabel} ${topicNames}`.toLocaleLowerCase().includes(needle));
     });
-  }, [entries, kind, query, topics]);
+  }, [entries, kind, inputQuery, topics]);
   const filtered = useMemo(() => topic === "all" ? matchingEntries : matchingEntries.filter(entry => entry.topicIds.includes(topic)), [matchingEntries, topic]);
   const topicOptions = useMemo(() => [
     { id: "all", name: zh ? "所有专题" : "All topics", count: matchingEntries.length },
     ...topics.map(item => ({ ...item, count: matchingEntries.filter(entry => entry.topicIds.includes(item.id)).length })),
   ], [matchingEntries, topics, zh]);
   const selectedTopic = topics.find(item => item.id === topic);
-  const hasFilters = query.trim().length > 0 || kind !== "all" || topic !== "all";
+  const hasFilters = inputQuery.trim().length > 0 || kind !== "all" || topic !== "all";
   const tabs: { value: FeedKind; name: string }[] = [
     { value: "all", name: zh ? "全部动态" : "All updates" },
     { value: "launch", name: zh ? "产品发布" : "Product launches" },
     { value: "article", name: zh ? "文章" : "Articles" },
   ];
 
-  function updateFilters(changes: Partial<FeedFilters>) {
+  const updateFilters = useCallback((changes: Partial<FeedFilters>) => {
     const url = new URL(window.location.href);
     const next = { ...readFeedFilters(url.searchParams, topics, archive), ...changes };
     nextEntryFocus.current = null;
@@ -61,9 +89,49 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
     // Native history integrates with Next's router without remounting this
     // input or issuing a server navigation for every typed character.
     window.history.replaceState(null, "", getFeedFilterUrl(url.href, next));
+  }, [archive, topics]);
+
+  const scheduleQuerySync = useCallback((nextQuery: string) => {
+    if (queryTimerRef.current !== null) window.clearTimeout(queryTimerRef.current);
+    queryTimerRef.current = window.setTimeout(() => {
+      queryTimerRef.current = null;
+      setQueryDraft(prev => ({ ...prev, pendingUrl: nextQuery }));
+      updateFilters({ query: nextQuery });
+      if (settleTimerRef.current !== null) window.clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = window.setTimeout(() => {
+        settleTimerRef.current = null;
+        setQueryDraft(prev =>
+          prev.pendingUrl === nextQuery ? { syncedUrl: nextQuery, pendingUrl: null, value: prev.value } : prev,
+        );
+      }, 100);
+    }, 250);
+  }, [updateFilters]);
+
+  function handleQueryChange(nextQuery: string) {
+    setQueryDraft(prev => {
+      const keepPending = prev.syncedUrl === urlQuery || prev.pendingUrl === urlQuery;
+      return {
+        syncedUrl: keepPending ? prev.syncedUrl : urlQuery,
+        pendingUrl: keepPending ? prev.pendingUrl : null,
+        value: nextQuery,
+      };
+    });
+    setVisibleCount(PAGE_SIZE);
+    if (!isComposingRef.current) {
+      scheduleQuerySync(nextQuery);
+    }
   }
 
   function resetFilters() {
+    if (queryTimerRef.current !== null) {
+      window.clearTimeout(queryTimerRef.current);
+      queryTimerRef.current = null;
+    }
+    if (settleTimerRef.current !== null) {
+      window.clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = null;
+    }
+    setQueryDraft({ syncedUrl: "", pendingUrl: null, value: "" });
     updateFilters({ query: "", kind: "all", topic: "all" });
     searchRef.current?.focus({ preventScroll: true });
   }
@@ -74,6 +142,15 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
   }
 
   function clearQuery() {
+    if (queryTimerRef.current !== null) {
+      window.clearTimeout(queryTimerRef.current);
+      queryTimerRef.current = null;
+    }
+    if (settleTimerRef.current !== null) {
+      window.clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = null;
+    }
+    setQueryDraft({ syncedUrl: "", pendingUrl: null, value: "" });
     updateFilters({ query: "" });
     searchRef.current?.focus({ preventScroll: true });
   }
@@ -90,7 +167,7 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
           <div className="updates-tabs" role="group" aria-label={zh ? "动态类型" : "Update type"}>
             {tabs.map(tab => (
               <button key={tab.value} type="button" aria-pressed={kind === tab.value} onClick={() => updateFilters({ kind: tab.value })}>
-                {tab.name}<span>{tab.value === "all" ? entries.length : entries.filter(entry => entry.kind === tab.value).length}</span>
+                {tab.name}<span>{tabCounts[tab.value]}</span>
               </button>
             ))}
           </div>
@@ -99,13 +176,24 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
           <label className="updates-search">
             <Search size={18} aria-hidden="true" />
             <span className="sr-only">{zh ? "搜索内容" : "Search content"}</span>
-            <input ref={searchRef} type="search" value={query} placeholder={zh ? "搜索产品、文章或主题" : "Search products, articles, or topics"} onChange={event => updateFilters({ query: event.target.value })} />
+            <input
+              ref={searchRef}
+              type="search"
+              value={inputQuery}
+              placeholder={zh ? "搜索产品、文章或主题" : "Search products, articles, or topics"}
+              onCompositionStart={() => { isComposingRef.current = true; }}
+              onCompositionEnd={event => {
+                isComposingRef.current = false;
+                scheduleQuerySync(event.currentTarget.value);
+              }}
+              onChange={event => handleQueryChange(event.target.value)}
+            />
           </label>
           <TopicFilter lang={lang} value={topic} options={topicOptions} onChange={nextTopic => updateFilters({ topic: nextTopic })} />
         </div>
-        {(selectedTopic || query.trim()) && <div className="updates-active-filters" role="group" aria-label={zh ? "当前筛选" : "Active filters"}>
+        {(selectedTopic || inputQuery.trim()) && <div className="updates-active-filters" role="group" aria-label={zh ? "当前筛选" : "Active filters"}>
           {selectedTopic && <button type="button" onClick={clearTopic} aria-label={zh ? `清除专题筛选：${selectedTopic.name}` : `Remove topic filter: ${selectedTopic.name}`}><span>{selectedTopic.name}</span><X size={14} aria-hidden="true" /></button>}
-          {query.trim() && <button type="button" onClick={clearQuery} aria-label={zh ? `清除搜索：${query}` : `Clear search: ${query}`}><Search size={13} aria-hidden="true" /><span>{query}</span><X size={14} aria-hidden="true" /></button>}
+          {inputQuery.trim() && <button type="button" onClick={clearQuery} aria-label={zh ? `清除搜索：${inputQuery}` : `Clear search: ${inputQuery}`}><Search size={13} aria-hidden="true" /><span>{inputQuery}</span><X size={14} aria-hidden="true" /></button>}
         </div>}
         <div className="updates-results-meta">
           <span role="status" aria-live="polite">{zh ? `${filtered.length} 条内容 · 按日期排序` : `${filtered.length} ${filtered.length === 1 ? "entry" : "entries"} · Newest first`}</span>
@@ -115,9 +203,7 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
 
       {filtered.length > 0 ? (
         <div className="updates-list">
-          {filtered.slice(0, visibleCount).map((entry, index) => {
-            const product = entry.kind === "launch" && entry.productIds?.[0] ? getCatalogProduct(lang, entry.productIds[0]) : undefined;
-            return (
+          {filtered.slice(0, visibleCount).map((entry, index) => (
             <article key={entry.id} className={`updates-entry updates-entry--${entry.kind} navo-reveal`}>
               {entry.kind === "article" ? (
                 <Link className="updates-entry__cover" href={entry.href} tabIndex={-1} aria-hidden="true">
@@ -125,7 +211,7 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
                 </Link>
               ) : (
                 <div className="updates-entry__marker" aria-hidden="true">
-                  {product ? <ProductLogo product={product} size={48} /> : <Rocket size={19} />}
+                  {entry.launchProduct ? <ProductLogo product={entry.launchProduct} size={48} /> : <Rocket size={19} />}
                 </div>
               )}
               <div className="updates-entry__body">
@@ -148,7 +234,7 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
                 </div>
               </div>
             </article>
-          );})}
+          ))}
         </div>
       ) : (
         <div className="updates-empty">

@@ -86,8 +86,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
   const topicIds = getPostTopicIds(post);
   const postTopics = getTopics(lang).filter(topic => topicIds.includes(topic.id));
   const relatedPosts = [...getRelatedBlogPosts(lang, post), ...getBlogPosts(lang).filter(candidate =>
-    candidate.slug !== post.slug && getPostTopicIds(candidate).some(id => topicIds.includes(id)))
-  ].filter((candidate, index, all) => all.findIndex(item => item.slug === candidate.slug) === index).slice(0, 3);
+    !candidate.noindex && candidate.slug !== post.slug && getPostTopicIds(candidate).some(id => topicIds.includes(id)))
+  ].filter(candidate => !candidate.noindex).filter((candidate, index, all) => all.findIndex(item => item.slug === candidate.slug) === index).slice(0, 3);
   const relatedToolIds = new Set(post.relatedTools);
   const relatedTools = getTools(lang).filter(tool => relatedToolIds.has(tool.id)).slice(0, 3);
   const contextLinks = getBlogContextLinks(post);

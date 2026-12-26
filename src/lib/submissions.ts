@@ -1,4 +1,5 @@
-import { getProductCategories, type ProductCategoryId } from "@/lib/catalog";
+import { getProductCategories } from "@/lib/catalogMeta";
+import type { ProductCategoryId } from "@/types/catalog";
 
 export const SUBMISSION_CATEGORIES = getProductCategories("en").map(category => category.id);
 

@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
-import * as htmlToImage from "html-to-image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Check, ClipboardPaste, Copy, Download, Trash2 } from "lucide-react";
@@ -156,16 +155,21 @@ async function loadWatermarkImage(theme: ExportTheme) {
   if (watermarkImagePromises[theme]) return watermarkImagePromises[theme]!;
   const src = WATERMARK_LOGOS[theme];
 
-  watermarkImagePromises[theme] = fetch(src, { cache: "force-cache" })
+  const promise = fetch(src, { cache: "force-cache" })
     .then(response => {
       if (!response.ok) throw new Error(`Unable to fetch NavoKit watermark logo: ${response.status}`);
       return response.blob();
     })
     .then(blobToDataUrl)
     .then(loadImage)
-    .catch(() => loadImage(src));
+    .catch(() => loadImage(src))
+    .catch(error => {
+      delete watermarkImagePromises[theme];
+      throw error;
+    });
 
-  return watermarkImagePromises[theme]!;
+  watermarkImagePromises[theme] = promise;
+  return promise;
 }
 
 function drawImageContainAt(context: CanvasRenderingContext2D, image: HTMLImageElement, x: number, y: number, width: number, height: number) {
@@ -298,6 +302,7 @@ export default function ChatExporter({
   const [dimensions, setDimensions] = useState<{ w: number; h: number } | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const watermarkLogoRef = useRef<HTMLImageElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   const presetInfo = PRESET_META.find(item => item.id === preset) ?? PRESET_META[0];
   const isDark = presetInfo.dark;
@@ -306,6 +311,10 @@ export default function ChatExporter({
   useEffect(() => {
     loadWatermarkImage(watermarkTheme).catch(() => undefined);
   }, [watermarkTheme]);
+
+  useEffect(() => () => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+  }, []);
 
   useEffect(() => {
     const node = previewRef.current;
@@ -320,18 +329,24 @@ export default function ChatExporter({
     const observer = new ResizeObserver(update);
     observer.observe(node);
     return () => observer.disconnect();
-  }, [scale, preset, ratio, font, size, framed, markdown, author]);
+  }, [scale]);
 
   const showToast = useCallback((message: string) => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
     setToast(message);
-    window.setTimeout(() => setToast(current => (current === message ? "" : current)), 2400);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(current => (current === message ? "" : current));
+    }, 2400);
   }, []);
 
   const renderExportBlob = useCallback(async (): Promise<Blob> => {
     const exportNode = previewRef.current;
     if (!exportNode) throw new Error("Preview not ready.");
     const watermarkLogo = watermarkLogoRef.current;
-    const watermarkImage = await loadWatermarkImage(watermarkTheme);
+    const [htmlToImage, watermarkImage] = await Promise.all([
+      import("html-to-image"),
+      loadWatermarkImage(watermarkTheme),
+    ]);
     await waitForImages(exportNode);
 
     const rootRect = exportNode.getBoundingClientRect();

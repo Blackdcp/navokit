@@ -116,6 +116,7 @@ async function run() {
     "/api/tools/ai-video/submit",
     {
       method: "POST",
+      headers: { origin: baseUrl },
       body: JSON.stringify({ prompt: "short", format: "landscape", duration: "auto" }),
     },
     (response, data) => {
@@ -144,6 +145,7 @@ async function run() {
       "/api/tools/social-booster",
       {
         method: "POST",
+        headers: { origin: baseUrl },
         body: JSON.stringify({
           topic: "A practical workflow for turning rough notes into social media posts.",
           language: "en",
@@ -167,6 +169,7 @@ async function run() {
       "/api/tools/ai-video/submit",
       {
         method: "POST",
+        headers: { origin: baseUrl },
         body: JSON.stringify({
           prompt: "A ceramic mug on a desk, morning sunlight, slow cinematic product shot.",
           format: "landscape",

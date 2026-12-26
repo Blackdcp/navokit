@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import ProductDirectory from "@/components/catalog/ProductDirectory";
+import ProductDirectory, { type DirectoryProduct } from "@/components/catalog/ProductDirectory";
 import ProductCard from "@/components/catalog/ProductCard";
 import { getCatalogProducts, getProductCategories, getProductHref, getTopics, type Locale } from "@/lib/catalog";
 import { localizedCanonical, siteSocialMetadata, SITE_URL } from "@/lib/site";
@@ -31,6 +31,27 @@ export default async function ToolsPage({ params }: { params: Promise<{ lang: Lo
   const products = getCatalogProducts(lang);
   const topics = getTopics(lang);
   const categories = getProductCategories(lang);
+  const categoryNameById = new Map(categories.map(item => [item.id, item.name]));
+  const directoryProducts: DirectoryProduct[] = products.map(product => ({
+    slug: product.slug,
+    name: product.name,
+    tagline: product.tagline,
+    kind: product.kind,
+    pricing: product.pricing,
+    categoryIds: product.categoryIds,
+    topicIds: product.topicIds,
+    platforms: product.platforms,
+    internalPath: product.internalPath,
+    searchText: [
+      product.name,
+      product.slug,
+      product.tagline,
+      product.description,
+      product.bestFor ?? "",
+      ...product.features,
+      ...product.categoryIds.map(id => categoryNameById.get(id) ?? ""),
+    ].join(" ").toLocaleLowerCase(),
+  }));
   const url = `${SITE_URL}/${lang}/tools`;
   const schema = { "@context": "https://schema.org", "@graph": [
     { "@type": "CollectionPage", ...pageIdentity(url, lang), name: zh ? "NavoKit 产品库" : "NavoKit product directory", mainEntity: { "@id": `${url}#products` } },
@@ -53,7 +74,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ lang: Lo
           <Link href={`/${lang}/compare`}>{zh ? "产品对比与替代方案" : "Comparisons & alternatives"}</Link>
         </nav>
       </header>
-      <Suspense fallback={<div className="cat-product-grid">{products.map(product => <ProductCard key={product.slug} product={product} lang={lang} />)}</div>}><ProductDirectory products={products} categories={categories} topics={topics} lang={lang} /></Suspense>
+      <Suspense fallback={<div className="cat-product-grid">{directoryProducts.map(product => <ProductCard key={product.slug} product={product} lang={lang} />)}</div>}><ProductDirectory products={directoryProducts} categories={categories} topics={topics} lang={lang} /></Suspense>
       <aside className="cat-submit-strip"><div><h2>{zh ? "有一个值得被看见的产品？" : "Building something worth discovering?"}</h2><p>{zh ? "提交产品信息，让更多人发现你的作品。" : "Tell us about it and help more people find your work."}</p></div><Link href={`/${lang}/submit`} className="cat-button cat-button--primary">{zh ? "提交产品" : "Submit a product"}<span aria-hidden="true">↗</span></Link></aside>
     </main>
     <SiteFooter lang={lang} />

@@ -37,7 +37,7 @@ export default async function TopicPage({ params }: { params: Promise<{ lang: Lo
   if (!topic) notFound();
   const zh = lang === "zh";
   const products = getCatalogProducts(lang).filter(product => product.topicIds.includes(id));
-  const posts = getBlogPosts(lang).filter(post => getPostTopicIds(post).includes(id)).slice(0, 4);
+  const posts = getBlogPosts(lang).filter(post => !post.noindex && getPostTopicIds(post).includes(id)).slice(0, 4);
   const others = getTopics(lang).filter(item => item.id !== id);
   const url = `${SITE_URL}/${lang}/topics/${id}`;
   const schema = { "@context": "https://schema.org", "@graph": [

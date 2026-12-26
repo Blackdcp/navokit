@@ -1,12 +1,17 @@
 import Link from "next/link";
-import { getPricingLabel, getProductCategories, getProductHref, getProductKindLabel } from "@/lib/catalog";
+import { getPricingLabel, getProductCategories, getProductHref, getProductKindLabel } from "@/lib/catalogMeta";
 import type { CatalogProduct, Locale } from "@/types/catalog";
 import ProductLogo from "./ProductLogo";
 import ProductVisual from "./ProductVisual";
 import { productMedia } from "@/lib/productMedia";
 import "./catalog.css";
 
-export function ProductCard({ product, lang }: { product: CatalogProduct; lang: Locale }) {
+export type ProductCardItem = Pick<
+  CatalogProduct,
+  "slug" | "name" | "tagline" | "kind" | "pricing" | "categoryIds" | "platforms" | "internalPath"
+>;
+
+export function ProductCard({ product, lang }: { product: ProductCardItem; lang: Locale }) {
   const category = getProductCategories(lang).find(item => item.id === product.categoryIds[0]);
   const rightMeta = product.internalPath
     ? (lang === "zh" ? "免费工具" : "Free tool")

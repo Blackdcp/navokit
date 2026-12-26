@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, ClipboardPaste, Copy, RotateCcw, Sparkles, Trash2 } from "lucide-react";
 import SiteFooter from "./SiteFooter";
@@ -65,6 +65,11 @@ export default function AiWordChecker({
   const [activeCategory, setActiveCategory] = useState<BuzzwordCategory | "all">("all");
   const [promptMode, setPromptMode] = useState<"project" | "claudecode">("project");
   const [toast, setToast] = useState("");
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+  }, []);
 
   const allMatches = useMemo(() => scanAiBuzzwords(text), [text]);
   const visibleMatches = useMemo(
@@ -90,8 +95,11 @@ export default function AiWordChecker({
   );
 
   const showToast = useCallback((message: string) => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
     setToast(message);
-    window.setTimeout(() => setToast(current => (current === message ? "" : current)), 2400);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(current => (current === message ? "" : current));
+    }, 2400);
   }, []);
 
   function applySingleReplace(match: BuzzwordMatch) {

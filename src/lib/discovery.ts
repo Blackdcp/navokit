@@ -11,6 +11,7 @@ export interface DiscoveryUpdate {
   href: string;
   topicIds: string[];
   productIds?: string[];
+  launchProduct?: { slug: string; name: string };
   sourceUrl?: string;
   sourceLabel: string;
   dateLabel: string;
@@ -64,23 +65,25 @@ export function getPostTopicIds(post: BlogPost): string[] {
 
 export function getArticleUpdates(lang: "en" | "zh"): DiscoveryUpdate[] {
   const topicNames = new Map(getTopics(lang).map(topic => [topic.id, topic.name]));
-  return getBlogPosts(lang).map(post => {
-    const topicIds = getPostTopicIds(post);
-    const subjects = topicIds.map(id => topicNames.get(id)).filter(Boolean);
-    return {
-      id: `article:${post.slug}`,
-      title: post.title,
-      description: [...subjects, formatReadingTime(post, lang)].join(" · "),
-      date: post.date,
-      kind: "article",
-      label: formatBlogIntent(post.intent, lang),
-      href: `/${lang}/blog/${post.slug}`,
-      topicIds,
-      productIds: [...new Set([...post.toolIds, ...post.relatedTools])],
-      sourceLabel: lang === "zh" ? "NavoKit 文章档案" : "NavoKit article archive",
-      dateLabel: lang === "zh" ? "文章发布" : "Article published",
-    };
-  });
+  return getBlogPosts(lang)
+    .filter(post => !post.noindex)
+    .map(post => {
+      const topicIds = getPostTopicIds(post);
+      const subjects = topicIds.map(id => topicNames.get(id)).filter(Boolean);
+      return {
+        id: `article:${post.slug}`,
+        title: post.title,
+        description: [...subjects, formatReadingTime(post, lang)].join(" · "),
+        date: post.date,
+        kind: "article",
+        label: formatBlogIntent(post.intent, lang),
+        href: `/${lang}/blog/${post.slug}`,
+        topicIds,
+        productIds: [...new Set([...post.toolIds, ...post.relatedTools])],
+        sourceLabel: lang === "zh" ? "NavoKit 文章档案" : "NavoKit article archive",
+        dateLabel: lang === "zh" ? "文章发布" : "Article published",
+      };
+    });
 }
 
 function hasVerifiedLaunchRecord(date?: string, source?: string): boolean {
@@ -111,6 +114,7 @@ export function getUpdates(lang: "en" | "zh"): DiscoveryUpdate[] {
       href: getProductHref(product, lang),
       topicIds: product.topicIds,
       productIds: [product.slug],
+      launchProduct: { slug: product.slug, name: product.name },
       sourceUrl: product.launchSource,
       sourceLabel: "Product Hunt",
       dateLabel: lang === "zh" ? "PH 发布" : "PH launch",

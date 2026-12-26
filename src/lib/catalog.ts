@@ -1,33 +1,12 @@
-import type { CatalogProduct, Locale, ProductCategory, ProductCategoryId, ProductEntry, Topic } from "@/types/catalog";
+import type { CatalogProduct, Locale, ProductEntry, Topic } from "@/types/catalog";
 import { knowledgeProducts } from "./catalog-expansion/knowledge";
 import { creativeProducts } from "./catalog-expansion/creative";
 import { builderProducts } from "./catalog-expansion/builders";
 
 export type { CatalogProduct, Locale, ProductCategory, ProductCategoryId, Topic } from "@/types/catalog";
+export { getPricingLabel, getProductCategories, getProductHref, getProductKindLabel } from "./catalogMeta";
 
 type TopicEntry = Pick<Topic, "id" | "icon" | "accent"> & Record<Locale, Pick<Topic, "name" | "description" | "kicker">>;
-
-const categories: Array<[ProductCategoryId, string, string, string, string]> = [
-  ["assistants", "General assistants", "通用助手", "Conversational help for everyday tasks.", "通过对话处理日常任务。"],
-  ["image-design", "Image generation", "图像生成", "Generate and refine visual ideas.", "生成与调整图像、视觉创意。"],
-  ["video", "Video creation", "视频创作", "Create, edit, and tell stories with video.", "制作、编辑视频，用影像表达想法。"],
-  ["audio", "Audio tools", "音频处理", "Create, transcribe, and work with sound.", "生成、转写与处理音频。"],
-  ["coding", "Development", "编程开发", "Build, understand, and improve software.", "构建、理解与改进软件。"],
-  ["search-research", "Intelligent search", "智能搜索", "Find relevant information and answers.", "查找相关信息与答案。"],
-  ["knowledge-management", "Knowledge management", "知识管理", "Capture, connect, and retrieve your knowledge.", "记录、连接与检索自己的知识。"],
-  ["writing", "Writing assistance", "写作辅助", "Draft, edit, and shape your words.", "起草、编辑与打磨文字。"],
-  ["hardware", "Smart hardware", "智能硬件", "Discover AI experiences beyond the screen.", "探索屏幕之外的智能设备。"],
-  ["companions", "Virtual companions", "虚拟陪伴", "Explore interactive characters and companions.", "探索可交互的虚拟角色与陪伴体验。"],
-  ["agents-automation", "Agent builders", "Agent 构建", "Build agents and connect their workflows.", "构建 Agent，连接任务与工作流。"],
-  ["productivity", "Productivity", "效率工具", "Make everyday work easier to finish.", "让日常工作更容易完成。"],
-  ["3d-generation", "3D generation", "3D 生成", "Create models, scenes, and spatial ideas.", "创作模型、场景与空间内容。"],
-  ["research", "Research assistance", "科研辅助", "Work with papers, evidence, and research data.", "辅助处理论文、证据与研究数据。"],
-  ["other", "Other products", "其他类型", "Explore products that cross familiar categories.", "发现现有分类之外的新产品。"],
-];
-
-export function getProductCategories(lang: Locale): ProductCategory[] {
-  return categories.map(([id, en, zh, enDescription, zhDescription]) => ({ id, name: lang === "zh" ? zh : en, description: lang === "zh" ? zhDescription : enDescription }));
-}
 
 const topics: TopicEntry[] = [
   { id: "video-workflows", icon: "01", accent: "#0B1220",
@@ -288,18 +267,4 @@ export function getTopics(lang: Locale): Topic[] {
 
 export function getTopic(lang: Locale, id: string) {
   return getTopics(lang).find(topic => topic.id === id);
-}
-
-export function getProductHref(product: CatalogProduct, lang: Locale) {
-  return `/${lang}${product.internalPath ?? `/tools/${product.slug}`}`;
-}
-
-export function getProductKindLabel(kind: CatalogProduct["kind"], lang: Locale) {
-  const labels = { app: ["Application", "应用"], api: ["API service", "API 服务"], "open-source": ["Open source", "开源项目"], hardware: ["Hardware", "硬件设备"], utility: ["NavoKit tool", "站内工具"] };
-  return labels[kind][lang === "zh" ? 1 : 0];
-}
-
-export function getPricingLabel(pricing: CatalogProduct["pricing"], lang: Locale) {
-  const labels = { free: ["Free", "免费"], freemium: ["Free + paid options", "免费 / 可选付费"], paid: ["Paid", "付费"], varies: ["See official pricing", "查看官方定价"] };
-  return labels[pricing][lang === "zh" ? 1 : 0];
 }

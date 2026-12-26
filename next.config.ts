@@ -3,10 +3,15 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   devIndicators: false,
   images: {
-    minimumCacheTTL: 2678400, // 31 days — lowers Vercel Image Optimization revalidations
+    unoptimized: true, // Serve pre-compressed static files directly from CDN — $0 Vercel Image Optimization cost
   },
   async redirects() {
     return [
+      {
+        source: '/',
+        destination: '/en',
+        permanent: true,
+      },
       {
         source: '/:lang(en|zh)/tools/ai-video-generator',
         destination: '/:lang/tools/free-ai-video-generator',
@@ -127,6 +132,31 @@ const nextConfig: NextConfig = {
         source: '/editorial-policy',
         destination: '/en/editorial-policy',
         permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+      {
+        source: '/:folder(article-covers|products|images)/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' },
+        ],
+      },
+      {
+        source: '/:file(logo\\.png|logo-inverse\\.png|logo-watermark\\.png|opengraph-image\\.png|twitter-image\\.png)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' },
+        ],
       },
     ];
   },

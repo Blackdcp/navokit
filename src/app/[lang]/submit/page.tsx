@@ -8,8 +8,6 @@ import { getSubmissionEmailConfig } from "@/components/submission/delivery";
 import { localizedCanonical, siteSocialMetadata } from "@/lib/site";
 import "./submission.css";
 
-export const dynamic = "force-dynamic";
-
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "提交产品 · NavoKit" : "Submit a product · NavoKit";

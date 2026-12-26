@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteInformationPage from "@/components/submission/SiteInformationPage";
-import { localizedCanonical, SUPPORT_EMAIL } from "@/lib/site";
+import { localizedCanonical, siteSocialMetadata, SUPPORT_EMAIL } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
   const { lang } = await params;
+  const title = lang === "zh" ? "服务条款 | NavoKit" : "Terms of Service | NavoKit";
+  const description = lang === "zh" ? "了解 NavoKit 产品发现目录、技术文章内容、免费产品提交审核、外部产品链接与浏览器站内工具的完整使用条款与责任范围说明。" : "Terms for NavoKit product discovery, content, product submissions, and site utilities.";
   return {
-    title: lang === "zh" ? "服务条款 | NavoKit" : "Terms of Service | NavoKit",
-    description: lang === "zh" ? "了解 NavoKit 产品发现目录、技术文章内容、免费产品提交审核、外部产品链接与浏览器站内工具的完整使用条款与责任范围说明。" : "Terms for NavoKit product discovery, content, product submissions, and site utilities.",
+    title,
+    description,
     alternates: localizedCanonical(lang, "/terms"),
+    ...siteSocialMetadata(lang, "/terms", title, description),
   };
 }
 

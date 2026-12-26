@@ -13,7 +13,7 @@ export default function SiteFooter({ lang }: { lang: string }) {
       <div className="marketing-container footer-grid">
         <div className="footer-brand">
           <Link href={`/${lang}`} className="brand-logo" aria-label={zh ? "NavoKit 首页" : "NavoKit home"}>
-            <Image src="/logo-inverse.png" alt="NavoKit" width={1672} height={941} sizes="150px" />
+            <Image src="/logo-inverse.png" alt="NavoKit" width={544} height={306} sizes="150px" />
           </Link>
           <p>{zh ? "导航帮你发现，工具帮你实现。" : "Navigation to discover. Tools to make it happen."}</p>
         </div>

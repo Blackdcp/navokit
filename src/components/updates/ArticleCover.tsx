@@ -20,7 +20,7 @@ export default function ArticleCover({ slug, lang, title, className = "", compac
       data-cover-theme={cover.theme}
       style={{ "--cover-background": cover.background, "--cover-ink": cover.ink } as CSSProperties}
     >
-      <Image className="article-cover__art" src={cover.src} alt={altText} width={1200} height={750} loading={priority ? "eager" : "lazy"} unoptimized />
+      <Image className="article-cover__art" src={cover.src} alt={altText} width={1200} height={750} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} unoptimized />
     </div>
   );
 }

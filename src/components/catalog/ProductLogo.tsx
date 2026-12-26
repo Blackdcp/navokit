@@ -9,7 +9,7 @@ export function ProductLogo({
   size = 48,
   className = "",
 }: {
-  product: CatalogProduct;
+  product: Pick<CatalogProduct, "slug" | "name">;
   size?: number;
   className?: string;
 }) {

@@ -373,8 +373,22 @@ function canvasToPngBlob(canvas: HTMLCanvasElement) {
   });
 }
 
+function isMobileSafari() {
+  if (typeof navigator === "undefined") return false;
+  const userAgent = navigator.userAgent;
+  const isAppleMobile = /iPad|iPhone|iPod/.test(userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isSafari = /Safari/.test(userAgent) && !/CriOS|FxiOS|EdgiOS/.test(userAgent);
+  return isAppleMobile && isSafari;
+}
+
 function saveBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
+  if (isMobileSafari()) {
+    const opened = window.open(url, "_blank", "noopener,noreferrer");
+    if (!opened) window.location.href = url;
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    return;
+  }
   const link = document.createElement("a");
   link.download = filename;
   link.href = url;
@@ -411,15 +425,23 @@ export default function MermaidExporter({
   const [exporting, setExporting] = useState(false);
   const [copying, setCopying] = useState(false);
   const renderSeqRef = useRef(0);
+  const toastTimerRef = useRef<number | null>(null);
 
   const preset = DIAGRAM_PRESETS.find(item => item.id === presetId) ?? DIAGRAM_PRESETS[0];
   const activeVisualPreset = DIAGRAM_PRESETS.find(item => item.id === renderedPresetId) ?? preset;
   const PADDING = 40;
   const FOOTER_H = transparent ? 0 : 28;
 
+  useEffect(() => () => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+  }, []);
+
   const showToast = useCallback((message: string) => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
     setToast(message);
-    window.setTimeout(() => setToast(current => (current === message ? "" : current)), 2400);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(current => (current === message ? "" : current));
+    }, 2400);
   }, []);
 
   useEffect(() => {
@@ -440,12 +462,14 @@ export default function MermaidExporter({
 
       void enqueueMermaidRender(async () => {
         if (cancelled || seq !== renderSeqRef.current) return;
+        const id = `nv-mmd-${renderIdBase}-${seq}`;
         try {
           const mermaidModule = await import("mermaid");
           const mermaid = mermaidModule.default;
           mermaid.initialize({
             startOnLoad: false,
             securityLevel: "strict",
+            suppressErrorRendering: true,
             theme: preset.mermaidTheme,
             themeVariables: preset.themeVariables ?? {},
             fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
@@ -453,7 +477,7 @@ export default function MermaidExporter({
             sequence: { useMaxWidth: true },
           });
 
-          const id = `nv-mmd-${renderIdBase}-${seq}`;
+          await mermaid.parse(trimmed);
           const { svg } = await mermaid.render(id, trimmed);
           if (!cancelled && seq === renderSeqRef.current) {
             const metrics = parseSvgMetrics(svg);
@@ -472,9 +496,12 @@ export default function MermaidExporter({
                 : `Syntax error (showing last valid diagram): ${message.split("\n")[0]}`,
             );
           }
+        } finally {
+          document.getElementById(`d${id}`)?.remove();
+          document.getElementById(id)?.remove();
         }
       });
-    }, 120);
+    }, 300);
 
     return () => {
       cancelled = true;

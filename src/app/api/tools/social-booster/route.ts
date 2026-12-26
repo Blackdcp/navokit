@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { createRateLimiter, isJsonContentType, isSameOrigin, readLimitedBody } from '@/lib/requestGuard';
 
 const BASE_URL = 'https://apihub.agnes-ai.com/v1';
+const MAX_BODY_BYTES = 8_000;
+const consumeSocialDraft = createRateLimiter({ max: 15, windowMs: 15 * 60 * 1000 });
 
 export const maxDuration = 60;
+
+function json(body: unknown, status: number, headers: Record<string, string> = {}) {
+  return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
+}
 
 type DraftId = "x" | "linkedin" | "instagram" | "hooks";
 
@@ -62,23 +69,54 @@ function extractJsonObject(value: string) {
 
 export async function POST(req: NextRequest) {
   try {
-    const { topic, language } = await req.json();
+    if (!isSameOrigin(req)) {
+      return json({ error: 'Cross-origin requests are not allowed' }, 403);
+    }
+    if (!isJsonContentType(req)) {
+      return json({ error: 'Content-Type must be application/json' }, 415);
+    }
+
+    const rawBody = await readLimitedBody(req, MAX_BODY_BYTES);
+    if (rawBody === null) {
+      return json({ error: 'Request payload is too large' }, 413);
+    }
+    let body: Record<string, unknown>;
+    try {
+      const parsed: unknown = JSON.parse(rawBody);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return json({ error: 'Invalid request payload' }, 400);
+      }
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return json({ error: 'Invalid JSON payload' }, 400);
+    }
+
+    const { topic, language } = body;
     const outputLanguage = language === 'zh' ? 'Chinese' : 'English';
     const locale = language === 'zh' ? 'zh' : 'en';
     const cleanTopic = typeof topic === 'string' ? topic.trim() : '';
 
     if (!cleanTopic) {
-      return NextResponse.json({ error: 'Topic is required' }, { status: 400 });
+      return json({ error: 'Topic is required' }, 400);
     }
 
     if (cleanTopic.length > 1000) {
-      return NextResponse.json({ error: 'Topic is too long (max 1000 characters)' }, { status: 400 });
+      return json({ error: 'Topic is too long (max 1000 characters)' }, 400);
     }
 
     const AGNES_API_KEY = process.env.AGNES_API_KEY;
     if (!AGNES_API_KEY) {
       console.error("Missing AGNES_API_KEY");
-      return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
+      return json({ error: 'Server configuration error' }, 503);
+    }
+
+    const rate = consumeSocialDraft(req);
+    if (!rate.allowed) {
+      return json(
+        { error: 'Too many requests. Please try again in a few minutes.' },
+        429,
+        { 'Retry-After': String(rate.retryAfter) },
+      );
     }
 
     const prompt = `You are a senior social media editor for a global creator and startup audience.
@@ -122,13 +160,19 @@ Rules:
     });
 
     if (!response.ok) {
-      const errorData = await response.text();
-      console.error('Agnes API Error:', errorData);
-      return NextResponse.json({ error: 'Failed to generate content' }, { status: response.status });
+      const errorData = await response.text().catch(() => '');
+      console.error('Agnes API Error:', response.status, errorData.slice(0, 300));
+      const status = response.status >= 400 && response.status < 600 ? response.status : 502;
+      return json({ error: 'Failed to generate content' }, status);
     }
 
-    const data = await response.json();
-    const content = data.choices[0]?.message?.content || '';
+    const data = await response.json().catch(() => null);
+    const content = typeof data?.choices?.[0]?.message?.content === 'string'
+      ? data.choices[0].message.content
+      : '';
+    if (!content.trim()) {
+      return json({ error: 'Failed to generate content' }, 502);
+    }
     const parsed = extractJsonObject(content);
     const drafts = parsed
       ? draftIds
@@ -136,20 +180,20 @@ Rules:
           .filter(item => item.text)
       : [];
 
-    return NextResponse.json({
+    return json({
       drafts: drafts.length ? drafts : [{ id: "x", text: content.trim() }],
       content: drafts.length
         ? drafts.map(item => `${item.id.toUpperCase()}\n${item.text}`).join("\n\n")
         : content.trim(),
       locale,
-    });
+    }, 200);
 
   } catch (error) {
     console.error('Social Booster API Error:', error);
-    const timedOut = error instanceof Error && error.name === "TimeoutError";
-    return NextResponse.json(
+    const timedOut = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+    return json(
       { error: timedOut ? 'Generation timed out. Please try again.' : 'Internal Server Error' },
-      { status: timedOut ? 504 : 500 },
+      timedOut ? 504 : 500,
     );
   }
 }

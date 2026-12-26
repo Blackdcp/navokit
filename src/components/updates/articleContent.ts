@@ -3,7 +3,7 @@ import type { BlogSource } from "../../lib/blog";
 /** Keep navigation and citation extraction separate from the unchanged Markdown. */
 function proseLines(markdown: string): { text: string; line: number }[] {
   let fence: { marker: string; length: number } | undefined;
-  return markdown.split("\n").flatMap((text, index) => {
+  return markdown.split(/\r?\n/).flatMap((text, index) => {
     const marker = text.match(/^ {0,3}(`{3,}|~{3,})/);
     if (marker) {
       if (!fence) fence = { marker: marker[1][0], length: marker[1].length };

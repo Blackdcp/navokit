@@ -69,7 +69,7 @@ export default function SiteHeader({ lang, alternatePath }: { lang: string; alte
     }}>
       <div className="marketing-container site-header__inner">
         <Link href={`/${lang}`} className="brand-logo" aria-label={zh ? "NavoKit 首页" : "NavoKit home"} onClick={closeMenu}>
-          <Image src="/logo.png" alt="NavoKit" width={1672} height={941} sizes="136px" loading="eager" />
+          <Image src="/logo.png" alt="NavoKit" width={544} height={306} sizes="136px" loading="eager" />
         </Link>
         <nav className="site-header__nav" aria-label={zh ? "主导航" : "Main navigation"}>
           {items.map(([label, href]) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}>{label}</Link>)}

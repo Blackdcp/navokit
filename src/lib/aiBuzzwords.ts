@@ -120,6 +120,14 @@ function escapeRegex(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const COMPILED_RULES = BUZZWORD_RULES.map(rule => ({
+  rule,
+  pattern: rule.lang === "en"
+    // Match both straight apostrophes (') and typographic curly apostrophes (’)
+    ? new RegExp(`\\b${escapeRegex(rule.phrase).replace(/'/g, "['’]")}\\b`, "gi")
+    : new RegExp(escapeRegex(rule.phrase), "g"),
+}));
+
 /**
  * Deterministic lexical scan for overused AI buzzwords and cliché transitions.
  * Runs 100% locally in the browser with zero network calls.
@@ -128,10 +136,8 @@ export function scanAiBuzzwords(text: string): BuzzwordMatch[] {
   if (!text.trim()) return [];
   const rawMatches: BuzzwordMatch[] = [];
 
-  for (const rule of BUZZWORD_RULES) {
-    const pattern = rule.lang === "en"
-      ? new RegExp(`\\b${escapeRegex(rule.phrase)}\\b`, "gi")
-      : new RegExp(escapeRegex(rule.phrase), "g");
+  for (const { rule, pattern } of COMPILED_RULES) {
+    pattern.lastIndex = 0;
     let match: RegExpExecArray | null;
     while ((match = pattern.exec(text)) !== null) {
       rawMatches.push({

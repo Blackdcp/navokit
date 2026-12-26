@@ -16,7 +16,7 @@ export default function GoogleAnalytics({ measurementId }: { measurementId?: str
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${measurementId}', { send_page_view: false });
+          gtag('config', ${JSON.stringify(measurementId)});
         `}
       </Script>
       <GoogleAnalyticsPageView measurementId={measurementId} />

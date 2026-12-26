@@ -40,7 +40,9 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
       <div className="information-cards">
         {cards.map((card, index) => <section className="information-card" key={card.title}>
           <span>0{index + 1}</span><h2>{card.title}</h2><p>{card.text}</p>
-          <Link href={card.href}>{card.action}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+          {card.href.startsWith("mailto:")
+            ? <a href={card.href}>{card.action}<ArrowUpRight size={16} aria-hidden="true" /></a>
+            : <Link href={card.href}>{card.action}<ArrowUpRight size={16} aria-hidden="true" /></Link>}
         </section>)}
       </div>
       <section className="information-contact">

@@ -67,6 +67,7 @@ export const productMedia: Record<string, ProductMedia> = {
       zh: "VoiceWarp 免费在线变声器主界面，展示 22 种声音预设与麦克风实时调节面板。",
     },
     sourceUrl: "https://voicewarp.ai",
+    imageSourceUrl: "https://voicewarp.ai",
     checkedAt: "2026-10-26",
   },
   "shift-calendar-alarm": {
@@ -90,6 +91,7 @@ export const productMedia: Record<string, ProductMedia> = {
       zh: "Yonaris AI 可见度诊断界面，对照 AI 回答与结构化产品事实依据。",
     },
     sourceUrl: "https://yonaris.com/",
+    imageSourceUrl: "https://yonaris.com/",
     checkedAt: "2026-10-19",
   },
   railmystery: {
@@ -101,6 +103,7 @@ export const productMedia: Record<string, ProductMedia> = {
       zh: "RailMystery 官方剧本杀推理解谜大屏终端与手机探员交互界面。",
     },
     sourceUrl: "https://railmystery.onrender.com/presale/",
+    imageSourceUrl: "https://railmystery.onrender.com/presale/",
     checkedAt: "2026-10-16",
   },
   pexo: {

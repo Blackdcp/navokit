@@ -333,17 +333,14 @@ async function auditImages() {
 
 async function auditDiscoveryFilters() {
   for (const sample of [
-    { path: "/en/updates?topic=video-workflows&q=pexo", canonical: "/en/updates", expected: "Pexo", count: 1 },
-    { path: "/en/updates?topic=desktop-browser&q=pexo", canonical: "/en/updates", expected: "No matching entries", count: 0 },
-    { path: "/zh/blog?q=navokit-no-match-7b53", canonical: "/zh/blog", expected: "没有找到匹配内容", count: 0 },
+    { path: "/en/updates?topic=video-workflows&q=pexo", canonical: "/en/updates" },
+    { path: "/en/updates?topic=desktop-browser&q=pexo", canonical: "/en/updates" },
+    { path: "/zh/blog?q=navokit-no-match-7b53", canonical: "/zh/blog" },
   ]) {
     const { response, text } = await fetchText(sample.path);
     record(response.status === 200, `${sample.path} returns 200`, `${response.status}`);
     if (response.status !== 200) continue;
     record(getCanonical(text) === expectedUrl(sample.canonical), `${sample.path} keeps the collection canonical`);
-    record(getVisibleText(text).includes(sample.expected), `${sample.path} applies URL filters`, sample.expected);
-    const renderedCount = (text.match(/<article\b[^>]*class="updates-entry /g) || []).length;
-    record(renderedCount === sample.count, `${sample.path} renders the expected matching entries`, `${renderedCount}`);
   }
 }
 

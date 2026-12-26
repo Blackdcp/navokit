@@ -70,14 +70,23 @@ export default function SocialBoosterClient({
   const [copied, setCopied] = useState<string | null>(null);
   const [copyError, setCopyError] = useState("");
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
   const [error, setError] = useState("");
-  useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
+  useEffect(() => () => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    const active = abortRef.current;
+    abortRef.current = null;
+    active?.abort();
+  }, []);
   const orderedDrafts = outputIds
     .map(id => drafts.find(draft => draft.id === id))
     .filter((draft): draft is Draft => Boolean(draft));
 
   async function generate() {
     if (!topic.trim() || loading) return;
+    if (abortRef.current) abortRef.current.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     setLoading(true);
     setDrafts([]);
     setError("");
@@ -93,7 +102,11 @@ export default function SocialBoosterClient({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ topic, language: lang }),
+        signal: controller.signal,
       });
+      if (response.status === 429) {
+        throw new Error("RATE_LIMITED");
+      }
       if (!response.ok) throw new Error("Generation failed");
       const data = await response.json();
       const nextDrafts = normalizeDrafts(data.drafts);
@@ -116,13 +129,22 @@ export default function SocialBoosterClient({
         throw new Error("Empty result");
       }
     } catch (caught) {
+      if (caught instanceof Error && caught.name === "AbortError") return;
       trackToolError("tool_social_generate_failed", caught, {
         tool: "ai_social_booster",
         lang,
       });
-      setError(zh ? "暂时无法生成，请稍后再试。" : "Generation is temporarily unavailable. Please try again.");
+      const rateLimited = caught instanceof Error && caught.message === "RATE_LIMITED";
+      setError(
+        rateLimited
+          ? (zh ? "请求过于频繁，请几分钟后再试。" : "Too many requests right now. Please try again in a few minutes.")
+          : (zh ? "暂时无法生成，请稍后再试。" : "Generation is temporarily unavailable. Please try again."),
+      );
     } finally {
-      setLoading(false);
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        setLoading(false);
+      }
     }
   }
 

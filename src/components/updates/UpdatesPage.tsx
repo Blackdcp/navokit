@@ -1,20 +1,109 @@
+import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Rocket, Search, SlidersHorizontal } from "lucide-react";
 import SiteHeader from "../SiteHeader";
 import SiteFooter from "../SiteFooter";
-import { getArticleUpdates, getUpdates } from "../../lib/discovery";
+import ProductLogo from "../catalog/ProductLogo";
+import ArticleCover from "./ArticleCover";
+import { getArticleUpdates, getUpdates, type DiscoveryUpdate } from "../../lib/discovery";
 import { getTopics } from "../../lib/catalog";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "../../lib/schema";
 import { SITE_URL } from "../../lib/site";
 import UpdatesFeed from "./UpdatesFeed";
-import { readFeedFilters } from "./feedFilters";
 import "./updates.css";
 
-export default function UpdatesPage({ lang, archive = false, initialTopic = "all", initialQuery = "", initialKind = "all" }: { lang: "en" | "zh"; archive?: boolean; initialTopic?: string; initialQuery?: string; initialKind?: string }) {
+function UpdatesFeedFallback({
+  lang,
+  entries,
+  topics,
+  archive,
+}: {
+  lang: "en" | "zh";
+  entries: DiscoveryUpdate[];
+  topics: { id: string; name: string }[];
+  archive: boolean;
+}) {
+  const zh = lang === "zh";
+  const launchCount = entries.filter(entry => entry.kind === "launch").length;
+  const articleCount = entries.length - launchCount;
+  return (
+    <div className={`updates-feed${archive ? " updates-feed--archive" : ""}`}>
+      <div className="updates-filters">
+        {!archive && (
+          <div className="updates-tabs" role="group" aria-label={zh ? "动态类型" : "Update type"}>
+            <button type="button" aria-pressed="true">{zh ? "全部动态" : "All updates"}<span>{entries.length}</span></button>
+            <button type="button" aria-pressed="false">{zh ? "产品发布" : "Product launches"}<span>{launchCount}</span></button>
+            <button type="button" aria-pressed="false">{zh ? "文章" : "Articles"}<span>{articleCount}</span></button>
+          </div>
+        )}
+        <div className="updates-search-row">
+          <label className="updates-search">
+            <Search size={18} aria-hidden="true" />
+            <span className="sr-only">{zh ? "搜索内容" : "Search content"}</span>
+            <input type="search" readOnly value="" placeholder={zh ? "搜索产品、文章或主题" : "Search products, articles, or topics"} />
+          </label>
+          <div className="updates-topic-filter" data-open="false" data-filtered="false">
+            <button type="button" className="updates-topic-trigger" aria-expanded="false">
+              <SlidersHorizontal size={17} aria-hidden="true" />
+              <span className="updates-topic-trigger-label">{zh ? "所有专题" : "All topics"}</span>
+              <ChevronDown className="updates-topic-chevron" size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div className="updates-results-meta">
+          <span>{zh ? `${entries.length} 条内容 · 按日期排序` : `${entries.length} ${entries.length === 1 ? "entry" : "entries"} · Newest first`}</span>
+        </div>
+      </div>
+      <div className="updates-list">
+        {entries.slice(0, 12).map((entry, index) => (
+          <article key={entry.id} className={`updates-entry updates-entry--${entry.kind}`}>
+            {entry.kind === "article" ? (
+              <Link className="updates-entry__cover" href={entry.href} tabIndex={-1} aria-hidden="true">
+                <ArticleCover slug={entry.id.replace(/^article:/, "")} title={entry.title} lang={lang} compact={!archive} priority={archive ? index < 2 : index === 0} />
+              </Link>
+            ) : (
+              <div className="updates-entry__marker" aria-hidden="true">
+                {entry.launchProduct ? <ProductLogo product={entry.launchProduct} size={48} /> : <Rocket size={19} />}
+              </div>
+            )}
+            <div className="updates-entry__body">
+              <div className="updates-entry__meta">
+                <span className="updates-entry__label">{entry.label}</span>
+                <span>{entry.dateLabel} <time dateTime={entry.date}>{entry.date.slice(0, 10)}</time></span>
+              </div>
+              <h2><Link href={entry.href}>{entry.title}<ArrowUpRight size={19} aria-hidden="true" /></Link></h2>
+              <p>{entry.description}</p>
+              <div className="updates-entry__footer">
+                <div className="updates-entry__topics">
+                  {entry.topicIds.map(id => {
+                    const matched = topics.find(item => item.id === id);
+                    return matched ? <Link key={id} href={`/${lang}/topics/${id}`}>{matched.name}</Link> : null;
+                  })}
+                </div>
+                {entry.sourceUrl ? (
+                  <a className="updates-entry__source" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{zh ? "查看发布来源" : "View launch source"}<ArrowUpRight size={14} aria-hidden="true" /></a>
+                ) : <span className="updates-entry__publisher">{entry.sourceLabel}</span>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      {entries.length > 12 && (
+        <div className="updates-load-more">
+          <p>{zh ? `已显示 12 / ${entries.length} 条` : `Showing 12 of ${entries.length}`}</p>
+          <button type="button" className="button button--secondary">{zh ? "加载更多" : "Load more"}<span aria-hidden="true">↓</span></button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function UpdatesPage({ lang, archive = false }: { lang: "en" | "zh"; archive?: boolean }) {
   const zh = lang === "zh";
   const entries = archive ? getArticleUpdates(lang) : getUpdates(lang);
   const hasLaunches = entries.some(entry => entry.kind === "launch");
   const topics = getTopics(lang);
+  const topicSummaries = topics.map(({ id, name }) => ({ id, name }));
   const title = archive ? (zh ? "指南与观点" : "Guides & perspectives") : (zh ? "发现，持续更新" : "Keep your discoveries current");
   const description = archive
     ? (zh ? "AI 技术、创作方法与工作流。按主题查找文章，慢慢读，接着试。" : "AI technology, creative methods, and workflows. Find a subject, take a closer look, and put it into practice.")
@@ -23,19 +112,11 @@ export default function UpdatesPage({ lang, archive = false, initialTopic = "all
       : (zh ? "浏览 NavoKit 已发布的文章，按日期与专题继续探索。" : "Browse published NavoKit articles and explore more by date and topic.");
   const pathname = archive ? "/blog" : "/updates";
   const url = `${SITE_URL}/${lang}${pathname}`;
-  const initialFilters = readFeedFilters(new URLSearchParams({ q: initialQuery, topic: initialTopic, type: initialKind }), topics, archive);
-  const query = initialFilters.query.trim().toLocaleLowerCase();
-  const schemaEntries = entries.filter(entry => {
-    const topicNames = topics.filter(topic => entry.topicIds.includes(topic.id)).map(topic => topic.name).join(" ");
-    return (initialFilters.kind === "all" || entry.kind === initialFilters.kind)
-      && (initialFilters.topic === "all" || entry.topicIds.includes(initialFilters.topic))
-      && (!query || `${entry.title} ${entry.description} ${entry.label} ${entry.sourceLabel} ${topicNames}`.toLocaleLowerCase().includes(query));
-  });
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "CollectionPage", ...pageIdentity(url, lang), name: title, description, mainEntity: { "@id": `${url}#entries` } },
-      { "@type": "ItemList", "@id": `${url}#entries`, name: title, numberOfItems: schemaEntries.length, itemListElement: schemaEntries.map((entry, index) => ({ "@type": "ListItem", position: index + 1, name: entry.title, url: `${SITE_URL}${entry.href}` })) },
+      { "@type": "ItemList", "@id": `${url}#entries`, name: title, numberOfItems: entries.length, itemListElement: entries.map((entry, index) => ({ "@type": "ListItem", position: index + 1, name: entry.title, url: `${SITE_URL}${entry.href}` })) },
       breadcrumbList([{ name: "NavoKit", url: `${SITE_URL}/${lang}` }, { name: zh ? (archive ? "文章" : "更新动态") : (archive ? "Articles" : "Updates"), url: `${SITE_URL}/${lang}${pathname}` }]),
     ],
   };
@@ -54,7 +135,9 @@ export default function UpdatesPage({ lang, archive = false, initialTopic = "all
         </header>
 
         <div className="updates-layout">
-          <UpdatesFeed key={`${lang}:${archive ? "archive" : "feed"}`} lang={lang} entries={entries} topics={topics.map(({ id, name }) => ({ id, name }))} archive={archive} />
+          <Suspense fallback={<UpdatesFeedFallback lang={lang} entries={entries} topics={topicSummaries} archive={archive} />}>
+            <UpdatesFeed key={`${lang}:${archive ? "archive" : "feed"}`} lang={lang} entries={entries} topics={topicSummaries} archive={archive} />
+          </Suspense>
           <aside className="updates-sidebar">
             <section className="updates-sidebar-card">
               <h2>{zh ? "沿着兴趣，继续探索" : "Follow your curiosity"}</h2>

@@ -241,7 +241,6 @@ export async function GET(
             justifyContent: "space-between",
             alignItems: "center",
             position: "relative",
-            zIndex: 1,
           }}
         >
           <img src={logoSrc} alt="NavoKit" width={194} height={50} />
@@ -268,7 +267,6 @@ export async function GET(
             alignItems: "stretch",
             marginTop: 48,
             position: "relative",
-            zIndex: 1,
           }}
         >
           <div

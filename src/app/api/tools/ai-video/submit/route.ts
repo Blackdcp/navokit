@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
+import { createRateLimiter, isJsonContentType, isSameOrigin, readLimitedBody } from "@/lib/requestGuard";
 
 export const maxDuration = 150;
 
 const AGNES_ENDPOINT = "https://apihub.agnes-ai.com/v1/videos";
 const MODEL = "agnes-video-v2.0";
 const TASK_START_TIMEOUT_MS = 120_000;
+const MAX_BODY_BYTES = 8_000;
+const consumeVideoSubmit = createRateLimiter({ max: 6, windowMs: 15 * 60 * 1000 });
+
+function json(body: unknown, status: number, headers: Record<string, string> = {}) {
+  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
+}
 
 const formats = {
   landscape: { width: 1152, height: 768 },
@@ -75,26 +82,57 @@ function isTimeoutError(error: unknown) {
 
 export async function POST(request: Request) {
   try {
-    const apiKey = process.env.AGNES_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "Video generation is temporarily unavailable." },
-        { status: 503 },
-      );
+    if (!isSameOrigin(request)) {
+      return json({ error: "Cross-origin requests are not allowed." }, 403);
     }
-    const body = await request.json();
+    if (!isJsonContentType(request)) {
+      return json({ error: "Content-Type must be application/json." }, 415);
+    }
+
+    const rawBody = await readLimitedBody(request, MAX_BODY_BYTES);
+    if (rawBody === null) {
+      return json({ error: "Request payload is too large." }, 413);
+    }
+    let body: Record<string, unknown>;
+    try {
+      const parsed: unknown = JSON.parse(rawBody);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return json({ error: "Invalid request payload." }, 400);
+      }
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return json({ error: "Invalid JSON payload." }, 400);
+    }
+
     const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
     const format = body.format;
     const duration = chooseDuration(prompt, body.duration);
 
     if (prompt.length < 10 || prompt.length > 1200) {
-      return NextResponse.json(
+      return json(
         { error: "Prompt must be between 10 and 1,200 characters." },
-        { status: 400 },
+        400,
       );
     }
     if (!isFormat(format) || !duration) {
-      return NextResponse.json({ error: "Invalid video settings." }, { status: 400 });
+      return json({ error: "Invalid video settings." }, 400);
+    }
+
+    const apiKey = process.env.AGNES_API_KEY;
+    if (!apiKey) {
+      return json(
+        { error: "Video generation is temporarily unavailable." },
+        503,
+      );
+    }
+
+    const rate = consumeVideoSubmit(request);
+    if (!rate.allowed) {
+      return json(
+        { error: "Too many video requests right now. Please try again in a few minutes." },
+        429,
+        { "Retry-After": String(rate.retryAfter) },
+      );
     }
 
     const response = await fetch(AGNES_ENDPOINT, {
@@ -120,25 +158,25 @@ export async function POST(request: Request) {
         status: response.status,
         providerError: data?.error?.message ?? data?.error ?? null,
       });
-      return NextResponse.json(
+      return json(
         { error: errorMessage(response.status) },
-        { status: response.status >= 400 && response.status < 600 ? response.status : 502 },
+        response.status >= 400 && response.status < 600 ? response.status : 502,
       );
     }
 
-    return NextResponse.json({
+    return json({
       videoId: data.video_id,
       status: data.status ?? "queued",
       progress: Number(data.progress) || 0,
       seconds: data.seconds ?? null,
       size: data.size ?? null,
-    });
+    }, 200);
   } catch (error) {
     const timedOut = isTimeoutError(error);
     console.error("Agnes video submit exception", error);
-    return NextResponse.json(
+    return json(
       { error: timedOut ? "The video queue is taking too long to start. Your prompt is still here — please try again in a few minutes." : "Unable to start video generation." },
-      { status: timedOut ? 504 : 500 },
+      timedOut ? 504 : 500,
     );
   }
 }

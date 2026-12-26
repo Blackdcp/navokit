@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
   return { title, description, alternates: localizedCanonical(lang, "/updates"), ...siteSocialMetadata(lang, "/updates", title, description) };
 }
 
-export default async function UpdatesRoute({ params, searchParams }: { params: Promise<{ lang: "en" | "zh" }>; searchParams: Promise<{ topic?: string | string[]; q?: string | string[]; type?: string | string[] }> }) {
-  const [{ lang }, filters] = await Promise.all([params, searchParams]);
-  return <UpdatesPage lang={lang} initialTopic={typeof filters.topic === "string" ? filters.topic : "all"} initialQuery={typeof filters.q === "string" ? filters.q : ""} initialKind={typeof filters.type === "string" ? filters.type : "all"} />;
+export default async function UpdatesRoute({ params }: { params: Promise<{ lang: "en" | "zh" }> }) {
+  const { lang } = await params;
+  return <UpdatesPage lang={lang} />;
 }

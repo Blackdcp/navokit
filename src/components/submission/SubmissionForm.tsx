@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, Copy, Mail, Send } from "lucide-react";
 import { SUPPORT_EMAIL } from "@/lib/site";
 import {
@@ -26,6 +26,13 @@ export default function SubmissionForm({ lang, emailConfigured }: { lang: "en" |
   const [prepared, setPrepared] = useState<ProductSubmission | null>(null);
   const [copyMessage, setCopyMessage] = useState("");
   const feedback = useRef<HTMLDivElement>(null);
+  const submitAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => () => {
+    const active = submitAbortRef.current;
+    submitAbortRef.current = null;
+    active?.abort();
+  }, []);
   const fieldMessages: Record<SubmissionField, string> = zh ? {
     name: "请填写产品名称，最多 80 个字符。",
     url: "请填写完整的 http:// 或 https:// 公开网址，不要包含登录信息。",
@@ -77,7 +84,9 @@ export default function SubmissionForm({ lang, emailConfigured }: { lang: "en" |
     }
 
     setPending(true);
+    submitAbortRef.current?.abort();
     const controller = new AbortController();
+    submitAbortRef.current = controller;
     const timer = setTimeout(() => controller.abort(), 25_000);
     try {
       const response = await fetch("/api/submissions", {
@@ -100,12 +109,16 @@ export default function SubmissionForm({ lang, emailConfigured }: { lang: "en" |
           : (zh ? "暂时无法确认提交成功。你的信息仍在下方，可以通过邮件提交。" : "We could not confirm your submission. Your details are below so you can send them by email."));
       }
     } catch {
+      if (submitAbortRef.current !== controller) return;
       setPrepared(validation.data);
       setMessage(zh ? "未能确认发送结果。请保留这些信息；你也可以通过邮件联系我们。" : "We could not confirm delivery. Keep these details; you can also contact us by email.");
     } finally {
       clearTimeout(timer);
-      setPending(false);
-      focusFeedback();
+      if (submitAbortRef.current === controller) {
+        submitAbortRef.current = null;
+        setPending(false);
+        focusFeedback();
+      }
     }
   }
 

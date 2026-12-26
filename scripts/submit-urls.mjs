@@ -1,5 +1,4 @@
 import { google } from 'googleapis';
-import fs from 'fs';
 
 // Get the files from the command line argument (passed as a single space-separated string from tj-actions/changed-files)
 const changedFilesStr = process.argv[2];
@@ -47,7 +46,7 @@ try {
 }
 
 const auth = new google.auth.GoogleAuth({
-  credentials: JSON.parse(process.env.GCP_SA_KEY),
+  credentials,
   scopes: ['https://www.googleapis.com/auth/indexing'],
 });
 

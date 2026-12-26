@@ -26,6 +26,9 @@ const videoErrorsZh: Record<string, string> = {
   "Video generation failed. Try a different prompt.": "视频生成失败，请换一个提示词重试。",
   "Video generation failed.": "视频生成失败，请稍后重试。",
   "Status check timed out.": "查询视频进度超时，请稍后重试。",
+  "Too many video requests right now. Please try again in a few minutes.": "请求过于频繁，请过几分钟后再试。",
+  "Too many status requests. Please wait a moment.": "进度查询过于频繁，请稍候重试。",
+  "Video completed without a playable output URL. Please try again.": "视频已结束处理但未返回可播放地址，请重新尝试。",
 };
 
 function videoErrorMessage(error: unknown, zh: boolean, fallback: string) {
@@ -47,6 +50,8 @@ export default function AiVideoClient({ lang, content }: { lang: "en" | "zh"; co
   const [details, setDetails] = useState<{ seconds?: string; size?: string }>({});
   const [error, setError] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const abortController = useRef<AbortController | null>(null);
+  const runId = useRef(0);
   const polls = useRef(0);
   const examples = zh
     ? ["一只红狐走过积雪森林，雪花轻落，低机位跟拍，写实电影风格。", "黑色岩石上的香水瓶，薄雾缓慢流动，产品慢镜头，戏剧化灯光。"]
@@ -54,9 +59,22 @@ export default function AiVideoClient({ lang, content }: { lang: "en" | "zh"; co
   const isWorking = status === "submitting" || status === "polling";
   const canGenerate = prompt.trim().length >= 10 && !isWorking;
 
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  function cancelPending() {
+    runId.current += 1;
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+    if (abortController.current) {
+      abortController.current.abort();
+      abortController.current = null;
+    }
+  }
 
-  async function poll(videoId: string) {
+  useEffect(() => () => { cancelPending(); }, []);
+
+  async function poll(videoId: string, activeRunId: number) {
+    if (activeRunId !== runId.current) return;
     polls.current += 1;
     if (polls.current > 90) {
       setStatus("error");
@@ -70,13 +88,22 @@ export default function AiVideoClient({ lang, content }: { lang: "en" | "zh"; co
       });
       return;
     }
+    const controller = new AbortController();
+    abortController.current = controller;
     try {
-      const response = await fetch(`/api/tools/ai-video/status?video_id=${encodeURIComponent(videoId)}`, { cache: "no-store" });
+      const response = await fetch(`/api/tools/ai-video/status?video_id=${encodeURIComponent(videoId)}`, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
       const data = await response.json();
+      if (activeRunId !== runId.current) return;
       if (!response.ok || data.status === "failed") throw new Error(data.error || "Video generation failed.");
       setProgress(data.progress || 0);
       setDetails({ seconds: data.seconds, size: data.size });
-      if (data.status === "completed" && data.videoUrl) {
+      if (data.status === "completed") {
+        if (!data.videoUrl) {
+          throw new Error("Video completed without a playable output URL. Please try again.");
+        }
         setVideoUrl(data.videoUrl);
         setStatus("success");
         trackToolEvent("tool_ai_video_generation_succeeded", {
@@ -89,8 +116,9 @@ export default function AiVideoClient({ lang, content }: { lang: "en" | "zh"; co
         });
         return;
       }
-      timer.current = setTimeout(() => poll(videoId), 8000);
+      timer.current = setTimeout(() => { void poll(videoId, activeRunId); }, 8000);
     } catch (caught) {
+      if (activeRunId !== runId.current || (caught instanceof Error && caught.name === "AbortError")) return;
       setStatus("error");
       setError(videoErrorMessage(caught, zh, "Unable to check video status."));
       trackToolError("tool_ai_video_generation_failed", caught, {
@@ -105,6 +133,10 @@ export default function AiVideoClient({ lang, content }: { lang: "en" | "zh"; co
 
   async function generate() {
     if (prompt.trim().length < 10 || isWorking) return;
+    cancelPending();
+    const activeRunId = runId.current;
+    const controller = new AbortController();
+    abortController.current = controller;
     setStatus("submitting");
     setProgress(0);
     setError("");
@@ -122,8 +154,10 @@ export default function AiVideoClient({ lang, content }: { lang: "en" | "zh"; co
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt, format, duration }),
+        signal: controller.signal,
       });
       const data = await response.json();
+      if (activeRunId !== runId.current) return;
       if (!response.ok) throw new Error(data.error || "Unable to start video generation.");
       setDetails({ seconds: data.seconds, size: data.size });
       setStatus("polling");
@@ -134,8 +168,9 @@ export default function AiVideoClient({ lang, content }: { lang: "en" | "zh"; co
         duration,
         progress: Number(data.progress) || 0,
       });
-      await poll(data.videoId);
+      await poll(data.videoId, activeRunId);
     } catch (caught) {
+      if (activeRunId !== runId.current || (caught instanceof Error && caught.name === "AbortError")) return;
       setStatus("error");
       setError(videoErrorMessage(caught, zh, "Unable to start video generation."));
       trackToolError("tool_ai_video_submit_failed", caught, {
@@ -148,6 +183,7 @@ export default function AiVideoClient({ lang, content }: { lang: "en" | "zh"; co
   }
 
   function reset() {
+    cancelPending();
     setStatus("idle");
     setProgress(0);
     setVideoUrl("");
