@@ -1,4 +1,5 @@
 ---
+metaDescription: "Kimi K2.5 的技术路线涉及大模型训练、长文本处理和任务协作三个环节。结合杨植麟在 GTC 2026 的分享，了解 MuonClip 与 Adam 的优化思路有何不同，Kimi Linear 如何控制注意力计算开销，以及 Agent Swarm 怎样并行分配任务。"
 title: "打破十年枷锁：Kimi K2.5 是如何重构大模型三大底层组件的？"
 description: "在 GTC 2026 上，月之暗面 CEO 杨植麟披露了 Kimi K2.5 的硬核技术路线：用 MuonClip 替代霸榜十年的 Adam 优化器，并用线性注意力机制彻底解决百万 Token 的算力瓶颈。"
 date: "2026-07-17"

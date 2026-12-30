@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? "AI 腔调与高频套话检测器 — 免费去 Claude AI 味 | NavoKit"
     : "AI Buzzword & Claudisms Checker — Clean Claude Clichés | NavoKit";
   const description = zh
-    ? "免费纯本地检测 Claude 和 ChatGPT 文案里的中英文“AI 味”套话（深入探讨、不可否认、Delve 等），一键替换为人话并生成反套话系统提示词与 CLAUDE.md 配置。"
+    ? "用 NavoKit 在浏览器本地检查 Claude 和 ChatGPT 草稿中的中英文套话。查看“深入探讨”“不可否认”和 delve 等高频表达的高亮位置，逐条选择替换建议，或根据本次命中词生成系统提示词与 CLAUDE.md 写作规则。"
     : "Free browser-local tool to spot Claudisms & Claude/ChatGPT overused words (delve, tapestry, honest take), clean drafts, and export CLAUDE.md prompts.";
   return {
     title,

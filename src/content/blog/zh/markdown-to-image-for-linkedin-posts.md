@@ -1,4 +1,5 @@
 ---
+metaDescription: "把 Markdown 技术笔记整理成 LinkedIn 图文帖时，先选一个能用一句话说清的观点，再用三到五条短要点或一张简洁表格展开。文中给出卡片结构和配文示例，演示如何导出高清 PNG，并在手机上检查字号、对比度和换行。"
 title: Markdown 转图片用于 LinkedIn 帖子：制作清晰内容卡片
 description: 面向创作者与开发者的实战指南：把 Markdown 技术笔记、AI 洞察与方法框架转为适合 LinkedIn 信息流阅读的 2x 高清图片卡片，提升停留与互动。
 date: '2026-07-01'

@@ -1,4 +1,5 @@
 ---
+metaDescription: "在 AI 视频中，角色换了姿势，衣服的材质和颜色却要保持一致。了解 IP-Adapter 怎样从图像提取人物与风格特征，ControlNet 如何借助深度图、线稿或骨骼图约束空间结构，再根据人物动画和建筑镜头的不同需求选择控制方式。"
 title: "帧级统治力：用 IP-Adapter 和 ControlNet 驯服 AI 视频生成"
 description: "告别“抽卡式”玄学炼丹。深入解析双重约束视频流 (Dual-Constraint Video Pipeline) 如何在 AI 视频生成中强制实现帧间一致性与结构锁定。"
 date: "2026-07-29"

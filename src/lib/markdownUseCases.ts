@@ -34,7 +34,7 @@ export const MARKDOWN_USE_CASES: MarkdownUseCase[] = [
     guideSlug: "how-to-export-chatgpt-responses-as-images",
     en: {
       metaTitle: "ChatGPT to Image — Export ChatGPT Responses as Clean PNG | NavoKit",
-      metaDescription: "Convert ChatGPT responses into clean, high-resolution PNG image cards directly in your browser. Free, no login, preserves headings, lists, tables, and code blocks.",
+      metaDescription: "Export ChatGPT responses as high-resolution PNG cards in your browser. Keep headings, lists, tables, and code blocks intact without signing in.",
       badge: "ChatGPT Export",
       heroTitle: "ChatGPT to Image Converter",
       heroSubtitle: "Paste any ChatGPT answer in Markdown and export a clean, high-DPI PNG card ready for X, LinkedIn, Slack, or documentation—free and rendered locally in your browser.",
@@ -81,7 +81,7 @@ Here is a practical launch sequence for an indie software release:
     },
     zh: {
       metaTitle: "ChatGPT 对话转图片 — 免费把 ChatGPT 回答导出为高清 PNG | NavoKit",
-      metaDescription: "免登录将 ChatGPT 的 Markdown 回答一键转为排版整洁的高清 PNG 图片卡片。纯本地浏览器渲染，完整保留标题、列表、表格和代码块。",
+      metaDescription: "把 ChatGPT 回答复制到编辑器，保留 Markdown 标题、列表、表格与代码块，直接导出高清 PNG 图片卡片。无须逐屏拼接长截图，可在浏览器本地调整字体、配色和画幅，预览后复制图片，或下载到电脑用于文档与演示。",
       badge: "ChatGPT 导出",
       heroTitle: "ChatGPT 回答转图片工具",
       heroSubtitle: "点击 ChatGPT 自带的复制按钮，把 Markdown 原文粘贴到这里，即可在浏览器本地一键生成适合发朋友圈、小红书、X、LinkedIn 或团队群的高清 PNG 卡片。",
@@ -180,7 +180,7 @@ Start with **browser-local execution** whenever the task can run client-side—i
     },
     zh: {
       metaTitle: "Claude 回答转图片 — 免费把 Claude 输出与 Markdown 导出为 PNG | NavoKit",
-      metaDescription: "将 Claude 的结构化回答、对比表格和 Markdown Artifact 一键转换为高清 PNG 卡片。纯浏览器本地渲染，免费免登录。",
+      metaDescription: "将 Claude 回答、大纲或 Markdown Artifact 中的文字粘贴到编辑器，在浏览器本地排版为高清 PNG 图片卡片。预览标题层级、对比表格和代码块的显示效果，按需要调整字体与画幅，再复制到团队讨论或项目文档中。",
       badge: "Claude 导出",
       heroTitle: "Claude 回答与表格转图片",
       heroSubtitle: "将 Claude 输出的深度分析、Markdown 对比表格与 Artifact 文本转成排版干净的高清 PNG 卡片，纯本地渲染，不丢格式。",
@@ -278,7 +278,7 @@ Start with **browser-local execution** whenever the task can run client-side—i
     },
     zh: {
       metaTitle: "Obsidian 笔记转图片 — 免费把 Obsidian Markdown 导出为 PNG 卡片 | NavoKit",
-      metaDescription: "无需安装 Obsidian 社区插件，在浏览器本地把 Obsidian Markdown 笔记一键转为高清 PNG 知识卡片。隐私安全、免费免登录。",
+      metaDescription: "无需安装 Obsidian 社区插件。将笔记中的 Markdown 正文复制到浏览器，预览标题、引用、列表与代码块，选择适合阅读的卡片宽度和配色，再导出高清 PNG 知识卡片。你可以只分享选中的段落，无需上传整个笔记库。",
       badge: "Obsidian 笔记",
       heroTitle: "Obsidian 笔记转高清图片",
       heroSubtitle: "无需折腾第三方插件，把 Obsidian 里的卡片笔记、读书摘录与复盘清单直接导出为干净的 2x PNG 卡片，延续本地优先的隐私原则。",
@@ -377,7 +377,7 @@ Start with **browser-local execution** whenever the task can run client-side—i
     },
     zh: {
       metaTitle: "Markdown 转 LinkedIn 配图卡片 — 一键生成清爽职场图文 | NavoKit",
-      metaDescription: "无需打开 Canva 或 Figma，把 Markdown 清单、方法论和对比表格一键导出为适合 LinkedIn 帖子与轮播图的高清 PNG 卡片。",
+      metaDescription: "把 Markdown 清单、方法框架和对比表格排成适合 LinkedIn 帖子与轮播展示的高清 PNG 图片。按主题拆分长文，逐张调整标题、字体和画幅，在浏览器本地预览每页的留白与可读性，再下载卡片用于发布。",
       badge: "LinkedIn 配图",
       heroTitle: "Markdown 转 LinkedIn 图文卡片",
       heroSubtitle: "跳过繁琐的排版软件。把你的结构化观点、复盘清单或 B2B 对比表格直接转成高对比度、移动端清晰易读的 LinkedIn 配图。",
@@ -479,7 +479,7 @@ Start with **browser-local execution** whenever the task can run client-side—i
     },
     zh: {
       metaTitle: "GitHub README 与更新日志转图片卡片 — 开发者免费导出 PNG | NavoKit",
-      metaDescription: "把 GitHub README 亮点、Release 更新日志和 GFM 表格一键转为高清 PNG 卡片，适合开源项目发布、技术社区分享与文档配图。",
+      metaDescription: "把 GitHub README 的项目亮点、安装命令、Release 更新日志或 GFM 表格转成高清 PNG 卡片。粘贴 Markdown 片段，选择适合代码的字体和深浅色主题，检查换行后复制图片，用于项目发布帖、文档与技术分享。",
       badge: "开发者视觉",
       heroTitle: "GitHub README 与更新日志转图片",
       heroSubtitle: "把项目的 Release Notes、CLI 快速上手命令和 GFM 功能对比表直接转成清爽的 2x PNG 卡片，发 X、技术群或周报再也不用硬截 GitHub 页面。",
@@ -580,7 +580,7 @@ npm run build && npm run seo:audit
     },
     zh: {
       metaTitle: "Markdown 转 X (Twitter) 图文卡片 — 长文与代码片段导出 PNG | NavoKit",
-      metaDescription: "把 Markdown 笔记、清单、对比表格和代码片段一键转为适合 X (Twitter) 信息流的高清 PNG 卡片。免登录、纯本地渲染。",
+      metaDescription: "把 Markdown 笔记、清单、对比表格或代码片段转成适合 X（Twitter）帖子和串文的高清 PNG 图片卡片。按每条帖子的主题选择内容，在浏览器本地调整画幅、字号与配色，预览文字折行后直接复制图片或下载。",
       badge: "X / Twitter 配图",
       heroTitle: "Markdown 转 X (Twitter) 图文卡片",
       heroSubtitle: "告别丑陋的备忘录截图。把观点清单、表格与代码片段一键转成排版克制、信息流一眼就能看清的 2x PNG 卡片。",

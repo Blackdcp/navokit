@@ -22,7 +22,7 @@ export async function generateMetadata({
     : 'AI 社交媒体文案生成器 - 快速生成社交媒体文案初稿 | NavoKit'
   const description = lang === 'en' 
     ? 'Turn one idea into editable drafts for X, LinkedIn, Instagram, and hooks, then review and personalize before publishing.'
-    : '输入一个想法，生成 X 短帖、LinkedIn 帖子、Instagram 文案和开场句，发布前可继续修改。'
+    : '输入一个想法，用 NavoKit 起草 X 短帖、LinkedIn 帖子、Instagram 文案和开场句。你可以在输入中补充目标读者、语气和实际场景，对照不同平台的草稿，复制合适的版本，再核对事实并加入自己的例子。'
 
   return {
     title,

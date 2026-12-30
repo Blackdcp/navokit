@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   const { lang } = await params;
   const title = lang === "zh" ? "产品库：发现新锐 AI 产品与实用工具 | NavoKit" : "Discover emerging AI products & useful tools | NavoKit";
   const description = lang === "zh"
-    ? "发现值得探索的新锐 AI 产品与免费实用工具。按 15 类用途与工作场景浏览对比，查看适用平台、定价模式、使用条件与官方来源。"
+    ? "在 NavoKit 发现新锐 AI 产品与免费实用工具。按写作、编程、图像、视频和知识管理等 15 类用途浏览产品，从功能简介了解适用场景，比较支持平台、定价模式与使用条件。打开产品详情，还能查看资料核对日期并访问官方来源。"
     : "Discover emerging AI products and focused tools. Browse 15 categories, explore practical use cases, and check requirements and official sources.";
   return {
     title,

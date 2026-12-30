@@ -1,4 +1,5 @@
 ---
+metaDescription: "Claude 写作总爱用“深入探讨”和“老实说”？这份中英文 AI 套话清单列出 Delve、Honest take 等常见表达，附适用于 Claude Projects 的系统提示词，以及在 Claude Code 的 CLAUDE.md 中减少寒暄和冗余解释的配置示例。"
 title: "Claude 高频“AI 味”禁用词清单（2026）：如何彻底消除 AI 腔调与套话"
 description: "整理 Claude 最常滥用的中英文 AI 套话清单（深入探讨、不可否认、诚实说、Delve、Honest take），附可一键复制的系统提示词与 Claude Code 去废话配置。"
 date: "2026-07-15"

@@ -11,7 +11,7 @@ import "./submission.css";
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "提交产品 · NavoKit" : "Submit a product · NavoKit";
-  const description = lang === "zh" ? "向 NavoKit 推荐新锐、有独特体验或明确用途的科技产品与开源项目。免费提交，审核后决定是否收录。" : "Recommend an emerging tech product or open-source project with a distinctive experience or a clear use. Free submission, subject to review.";
+  const description = lang === "zh" ? "在 NavoKit 免费提交值得推荐的科技产品或开源项目。无论你是开发者还是使用者，都可以提供官网、演示或代码仓库链接，说明产品能解决什么问题、适合谁，以及目前是否开放使用。我们会核对公开资料，再决定是否收录。" : "Recommend an emerging tech product or open-source project with a distinctive experience or a clear use. Free submission, subject to review.";
   return {
     title,
     description,

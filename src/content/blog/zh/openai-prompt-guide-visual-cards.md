@@ -1,4 +1,5 @@
 ---
+metaDescription: "把 OpenAI 提示词指南里的一条建议做成知识卡片，先选一个具体任务，再并排展示原提示词和改写后的版本。用文中的 Markdown 模板突出关键变化，导出适合手机阅读的 PNG，配上说明文字分享到朋友圈、LinkedIn 或 X。"
 title: "如何将 OpenAI 的提示词指南变成精美的分享卡片"
 description: "别再发干巴巴的文本或丑陋的聊天截图了。教你如何用 Markdown 制作干净、易读的 AI 知识视觉卡片，完美适用于朋友圈、LinkedIn 和 X。"
 date: "2026-07-14"

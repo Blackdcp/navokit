@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     " | NavoKit",
     68,
   );
-  const description = clampMetaDescription(entry[lang].verdict, 158);
+  const description = clampMetaDescription(entry[lang].metaDescription ?? entry[lang].verdict);
   const path = `/compare/${pair}`;
   return {
     title,

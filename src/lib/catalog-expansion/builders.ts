@@ -8,6 +8,7 @@ export const builderProducts: ProductEntry[] = [
     sourceUrls: ["https://www.onlook.com/", "https://docs.onlook.com/", "https://github.com/onlook-dev/onlook"],
     en: {
       name: "Onlook", tagline: "Edit a React interface visually, with code behind every change.",
+      metaDescription: "Use Onlook to edit a React interface on a visual canvas. Adjust elements, reuse components, and review changes in the code behind your design.",
       description: "Onlook brings a design canvas into a real React project. Select and adjust elements, work with reusable components, and ask AI to help change the implementation without separating the design from its code.",
       features: ["Visual editing of React components", "AI-assisted code changes", "An open-source editor to inspect or run yourself"],
       bestFor: "Designers and developers who want to refine an interface in the same codebase.",
@@ -28,6 +29,7 @@ export const builderProducts: ProductEntry[] = [
     sourceUrls: ["https://www.sim.ai/workflows", "https://docs.sim.ai/introduction", "https://www.sim.ai/pricing", "https://www.producthunt.com/products/sim-studio", "https://www.producthunt.com/leaderboard/daily/2026/7/10"],
     en: {
       name: "Sim", tagline: "Connect models, tools, and data on a workflow canvas.",
+      metaDescription: "Build AI agents in Sim, an open-source visual editor. Connect apps and data, then run workflows on a schedule, via webhook or API, or in chat.",
       description: "Sim is an open-source workspace for building AI agents. Its visual builder connects reasoning steps with integrations and data, then runs the workflow from a schedule, webhook, API, or chat.",
       features: ["A visual workflow builder", "Scheduled and event-triggered runs", "Deploy workflows as APIs, chats, or MCP tools"],
       bestFor: "Small teams turning a repeatable process into an inspectable agent workflow.",
@@ -104,6 +106,7 @@ export const builderProducts: ProductEntry[] = [
     sourceUrls: ["https://odyssey.systems/", "https://odyssey.systems/introducing-odyssey-3", "https://experience.odyssey.systems/"],
     en: {
       name: "Odyssey", tagline: "Explore experimental worlds that respond to interaction.",
+      metaDescription: "Explore Odyssey’s experimental world models, see how virtual environments respond to your actions, and find research demos and interactive experiences.",
       description: "Odyssey develops world models that simulate how environments change in response to actions. Its site introduces Odyssey-3, provides research demonstrations, and links to an interactive experience for exploring this emerging format.",
       features: ["Experimental interactive world models", "Action-conditioned environment simulation", "Official demonstrations and an experience portal"],
       bestFor: "Creators and developers curious about interactive simulation beyond fixed video.",
@@ -123,6 +126,7 @@ export const builderProducts: ProductEntry[] = [
     sourceUrls: ["https://www.granola.ai/", "https://www.granola.ai/pricing", "https://www.producthunt.com/products/granola"],
     en: {
       name: "Granola", tagline: "Blend your own meeting notes with a transcript and useful follow-ups.",
+      metaDescription: "Granola combines meeting transcripts with your own notes. Ask questions across meetings, reuse templates, and share selected notes with your team.",
       description: "Granola combines the notes you type with meeting transcription to create an organized record. You can ask questions across meetings, use note templates, and share selected notes with teammates.",
       features: ["Your notes alongside meeting transcription", "Questions within and across meetings", "Templates and shared note folders"],
       bestFor: "People with frequent meetings who want to turn discussions into reusable notes.",

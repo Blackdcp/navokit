@@ -20,6 +20,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   description: string;
+  metaDescription?: string;
   tldr?: string;
   noindex?: boolean;
   date: string;
@@ -136,6 +137,7 @@ export function getBlogPosts(lang: 'en' | 'zh'): BlogPost[] {
         slug,
         title: data.title || '',
         description: data.description || '',
+        metaDescription: typeof data.metaDescription === "string" ? data.metaDescription.trim() || undefined : undefined,
         tldr: typeof data.tldr === "string" && data.tldr.trim() ? data.tldr.trim() : undefined,
         noindex: data.noindex === true,
         date: data.date || '',

@@ -6,6 +6,7 @@ export interface ComparisonFaq {
 }
 
 export interface ComparisonCopy {
+  metaDescription?: string;
   verdict: string;
   chooseAIf: string[];
   chooseBIf: string[];
@@ -28,6 +29,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     rightSlug: "willow-voice",
     categoryId: "audio",
     en: {
+      metaDescription: "Compare Aqua Voice and Willow Voice for dictation on Mac and Windows. See how iPhone support, formatting, and custom vocabulary fit your writing habits.",
       verdict: "Both Aqua Voice and Willow Voice turn speech into clean typed text across macOS and Windows. The main documented difference is mobile coverage: Willow Voice also lists iOS support, while Aqua Voice focuses on desktop dictation across macOS and Windows.",
       chooseAIf: [
         "Your primary workflow is desktop-first dictation on macOS or Windows.",
@@ -64,6 +66,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     rightSlug: "krev",
     categoryId: "image-design",
     en: {
+      metaDescription: "Compare FLORA and KREV for browser-based image and video creation. Explore how a shared canvas and product-focused workflows suit different creative teams.",
       verdict: "Both FLORA and KREV are web-based creative workspaces spanning image generation and video creation. Compare them based on how you structure visual production pipelines, multi-model exploration, and asset iteration inside the browser.",
       chooseAIf: [
         "You prefer an infinite visual canvas to connect image and video generation steps.",
@@ -79,6 +82,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
       ],
     },
     zh: {
+      metaDescription: "对比 FLORA 与 KREV 在浏览器里制作图片和视频的不同方式。了解 FLORA 如何在共享画布上连接参考素材和创意分支，以及 KREV 如何结合商品照片与品牌信息制作广告素材，再根据团队协作方式和项目需求选择。",
       verdict: "FLORA 与 KREV 都是基于网页端运行的视觉创作工具，同时覆盖图像生成与视频创作两个场景。选型时可重点对比两者在画布编排、多模型切换与素材迭代上的交互方式。",
       chooseAIf: [
         "偏好在可视化节点画布上串联图像与视频生成步骤。",
@@ -100,6 +104,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     rightSlug: "hyper3d-rodin",
     categoryId: "3d-generation",
     en: {
+      metaDescription: "Compare Sloyd and Hyper3D Rodin for 3D asset creation, from editing templates for game prototypes to generating models from text or reference images.",
       verdict: "Sloyd and Hyper3D Rodin both run in the browser for AI 3D generation. Compare them by your target pipeline: parametric/game-ready 3D asset workflows versus high-detail generative 3D modeling from prompts or images.",
       chooseAIf: [
         "You need fast, customizable 3D assets for games, prototypes, or interactive scenes.",
@@ -115,6 +120,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
       ],
     },
     zh: {
+      metaDescription: "用 Sloyd 还是 Hyper3D Rodin 制作 3D 资产？从游戏道具原型到基于参考图的建模，比较两款网页工具的模板调整、文字与图片输入、模型完善和导出方式，再结合项目所用的制作软件核对接入条件与官方方案。",
       verdict: "Sloyd 与 Hyper3D Rodin 都是网页端 3D 生成工具。选型关键在于目标管线：需要快速可调参的游戏/原型资产，还是更偏重由文本/参考图直接生成高精度 3D 模型。",
       chooseAIf: [
         "需要为游戏、原型或交互场景快速产出可定制的 3D 资产。",
@@ -136,6 +142,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     rightSlug: "enconvo",
     categoryId: "assistants",
     en: {
+      metaDescription: "Compare Msty Studio and Enconvo for desktop AI tasks. Check platform support, pricing, and how each assistant works with documents or selected text.",
       verdict: "Msty Studio and Enconvo are both freemium desktop AI assistants. Msty Studio supports macOS, Windows, Linux, and Web, making it suitable for cross-platform teams, whereas Enconvo is built specifically for macOS.",
       chooseAIf: [
         "You work across macOS, Windows, Linux, or Web and want one consistent assistant environment.",
@@ -172,6 +179,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     rightSlug: "exa",
     categoryId: "search-research",
     en: {
+      metaDescription: "Compare Scira and Exa for web research. See when to use an interactive search app with citations and when to connect a search API to your own agent.",
       verdict: "Scira and Exa sit in the intelligent search category but serve different users. Scira is an interactive search app (Web and self-hosted) built for direct human querying, while Exa provides search infrastructure via API and MCP for developers and AI agents.",
       chooseAIf: [
         "You want a ready-to-use web interface (or self-hosted deployment) for AI-assisted search.",
@@ -223,6 +231,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
       ],
     },
     zh: {
+      metaDescription: "比较 Undermind 与 Ai2 的 Asta 如何帮助研究者查找论文、追踪引用和整理证据。了解从自然语言研究问题出发，如何判断文献与课题的相关性，何时使用带引用的综述报告，以及选择在线研究工具时需要核对的访问限制。",
       verdict: "Undermind 与 Asta 都是面向科研论文与证据检索的网页端辅助工具。两者均在浏览器运行，选型时可结合各自对深度文献挖掘的支持程度及官网定价方案进行对比。",
       chooseAIf: [
         "希望使用提供免费增值档位（Freemium）的网页端深度文献检索工具。",
@@ -244,6 +253,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     rightSlug: "looki-l1",
     categoryId: "hardware",
     en: {
+      metaDescription: "Compare Omi and Looki L1 for capturing daily moments. Review voice recording, wearable video, companion apps, and device requirements before choosing.",
       verdict: "Omi and Looki L1 are both paid smart hardware devices paired with mobile apps. Omi lists broader companion platform support (iOS, Android, macOS, Web), while Looki L1 lists iOS and Android companion apps.",
       chooseAIf: [
         "You want companion access across iOS, Android, macOS, and Web in addition to the wearable hardware.",
@@ -280,6 +290,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     rightSlug: "tucky",
     categoryId: "knowledge-management",
     en: {
+      metaDescription: "Compare Granola and Tucky for note-taking. Explore searchable meeting transcripts across devices and quick notes that stay at the edge of your Mac screen.",
       verdict: "Granola and Tucky both help capture and organize working knowledge on a freemium model. Granola covers macOS, Windows, iOS, and Android, whereas Tucky is built specifically for macOS.",
       chooseAIf: [
         "You need cross-device access across macOS, Windows, iOS, and Android.",
@@ -316,6 +327,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     rightSlug: "velozity",
     categoryId: "agents-automation",
     en: {
+      metaDescription: "Compare Sim and Velozity for team AI workflows. Check how a self-hosted visual builder and a shared virtual office handle tasks, deployment, and pricing.",
       verdict: "Sim and Velozity both belong to the Agent builders and Productivity categories. Sim offers both Web and self-hosted deployment on a freemium model, while Velozity runs as a Web platform with variable pricing.",
       chooseAIf: [
         "You want the option to self-host your agent workflows in addition to using the web app.",
@@ -352,6 +364,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     rightSlug: "airi",
     categoryId: "companions",
     en: {
+      metaDescription: "Compare Mochi Desktop Pet and AIRI for virtual companionship. Review Mac desktop interactions, custom characters, voice chat, and setup requirements.",
       verdict: "Mochi Desktop Pet and AIRI are both interactive virtual companions. Mochi Desktop Pet is a freemium macOS app combining companionship with light productivity, while AIRI supports both Web and Desktop platforms.",
       chooseAIf: [
         "You use macOS and want a lightweight freemium desktop companion alongside your work.",

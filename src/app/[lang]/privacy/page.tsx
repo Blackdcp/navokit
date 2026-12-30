@@ -5,7 +5,7 @@ import { localizedCanonical, siteSocialMetadata, SUPPORT_EMAIL } from "@/lib/sit
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "隐私政策 | NavoKit" : "Privacy Policy | NavoKit";
-  const description = lang === "zh" ? "了解 NavoKit 如何处理产品推荐信息、访问统计、浏览器本地存储与站内免费工具的数据隐私保护原则，当前不接入第三方弹窗广告。" : "How NavoKit handles product submissions, site analytics, browser controls, and data used by its utilities.";
+  const description = lang === "zh" ? "了解 NavoKit 如何处理产品推荐表单、联系邮件和网站访问统计。查看哪些工具在浏览器本地处理输入，哪些功能需要将提示词发送给外部 AI 服务，以及如何管理 Cookie、本地存储和访问权限，或就隐私问题联系我们。" : "How NavoKit handles product submissions, site analytics, browser controls, and data used by its utilities.";
   return {
     title,
     description,

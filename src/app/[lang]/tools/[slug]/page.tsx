@@ -27,7 +27,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   const product = getCatalogProduct(lang, slug);
   if (!product || product.internalPath) notFound();
   const title = clampMetaTitle(`${product.name} — ${product.tagline}`, " | NavoKit", 68);
-  const description = clampMetaDescription(product.description, 158);
+  const summary = lang === "zh" && product.description.length <= 100
+    ? [product.description, product.bestFor && `适合${product.bestFor}`, product.requirements].join("").replaceAll("；", "。")
+    : product.description;
+  const description = clampMetaDescription(product.metaDescription ?? summary);
   const image = productMedia[slug]?.image;
   return { title, description, alternates: localizedCanonical(lang, `/tools/${slug}`), openGraph: { title, description, url: `${SITE_URL}/${lang}/tools/${slug}`, type: "website", ...(image ? { images: [{ url: image, alt: productMedia[slug]?.imageAlt?.[lang] ?? product.name }] } : {}) }, twitter: { title, description, card: "summary_large_image", ...(image ? { images: [image] } : {}) } };
 }

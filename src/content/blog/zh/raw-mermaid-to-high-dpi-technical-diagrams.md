@@ -1,4 +1,5 @@
 ---
+metaDescription: "把 Mermaid 架构图放进演示文稿、博客或技术文档前，先单独渲染图表，按缩放和清晰度需求选择矢量 SVG 或高清 PNG。再用 Markdown 整理关键节点、数据流和说明文字，检查主题配色与四周留白，方便读者对照图文理解系统。"
 title: 分享技术架构图：单独渲染 Mermaid，再整理清晰的文字说明
 description: 整理适合分享的架构图和文字说明。Mermaid 需要专门的渲染工具，NavoKit 可将配套 Markdown 文字导出为 PNG 卡片。
 date: '2026-09-28'

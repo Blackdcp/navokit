@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
   const cover = getArticleCover(post.slug, lang);
   const coverUrl = `${SITE_URL}${cover.src.replace(/\.svg$/, ".png")}`;
   const author = post.author ?? { name: "NavoKit", type: "Organization", url: `${SITE_URL}/${lang}/about` };
-  const description = clampMetaDescription(post.description, 158);
+  const description = clampMetaDescription(post.metaDescription ?? post.description, 158);
   const title = clampMetaTitle(post.title, " | NavoKit", 68);
   return {
     title,

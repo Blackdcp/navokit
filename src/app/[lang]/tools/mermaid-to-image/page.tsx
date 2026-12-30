@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? "Mermaid 流程图转 PNG / SVG — 免费本地导出 | NavoKit"
     : "Mermaid to PNG & SVG — Free Browser Diagram Studio | NavoKit";
   const description = zh
-    ? "免费在线将 Mermaid 流程图、时序图、架构图和 ER 图转为 2x 高清 PNG 与矢量 SVG。支持一键复制图片与深浅色主题，纯浏览器本地渲染不上传代码。"
+    ? "在浏览器本地将 Mermaid 流程图、时序图、状态图和 ER 图导出为高清 PNG 或矢量 SVG。粘贴代码或从示例模板开始，切换深浅色主题并预览图表，确认节点和连线后复制图片或下载文件，方便插入技术文档与演示稿。"
     : "Convert Mermaid flowcharts, sequence, state, and ER diagrams to 2x PNG or vector SVG locally in your browser. Free, no login, with light & dark themes.";
   return {
     title,

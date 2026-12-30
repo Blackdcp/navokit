@@ -11,6 +11,7 @@ export interface CatalogProduct {
   name: string;
   tagline: string;
   description: string;
+  metaDescription?: string;
   website: string;
   repository?: string;
   kind: "app" | "api" | "open-source" | "hardware" | "utility";
@@ -32,7 +33,7 @@ export interface CatalogProduct {
   sourceUrls: string[];
 }
 
-export type ProductCopy = Pick<CatalogProduct, "name" | "tagline" | "description" | "features" | "bestFor" | "requirements">;
+export type ProductCopy = Pick<CatalogProduct, "name" | "tagline" | "description" | "metaDescription" | "features" | "bestFor" | "requirements">;
 export type ProductEntry = Omit<CatalogProduct, keyof ProductCopy> & Record<Locale, ProductCopy>;
 
 export interface ProductMedia {
@@ -46,6 +47,7 @@ export interface ProductMedia {
 }
 
 export interface Topic {
+  metaDescription?: string;
   id: string;
   name: string;
   description: string;

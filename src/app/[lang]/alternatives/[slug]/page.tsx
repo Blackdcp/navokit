@@ -9,7 +9,7 @@ import { getCatalogProduct, getPricingLabel, getProductCategories, getProductHre
 import { getCategoryHref } from "@/lib/categoryRoutes";
 import { getAlternativeEligibleSlugs, getAlternativesForProduct, getAlternativesHref, getComparisonHref, getComparisonsForProduct } from "@/lib/comparisons";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
-import { clampMetaTitle, localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
+import { clampMetaDescription, clampMetaTitle, localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
 import type { Locale } from "@/types/catalog";
 import "@/components/catalog/catalog.css";
 import "@/components/catalog/category-pages.css";
@@ -36,9 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     " | NavoKit",
     68,
   );
-  const description = zh
-    ? `浏览与 ${product.name} 同属相关分类的 ${alternatives.length} 款高关注替代工具，按支持平台、定价模式、适用场景与官方来源逐一对比选择。`
-    : `Compare ${alternatives.length} verified alternatives to ${product.name} across platforms, pricing models, and use cases on NavoKit.`;
+  const categories = getProductCategories(lang).filter(item => product.categoryIds.includes(item.id));
+  const description = clampMetaDescription(zh
+    ? `寻找 ${product.name} 的替代方案？NavoKit 从「${categories.map(item => item.name).join("」「")}」中整理了 ${alternatives.length} 款相关产品。根据自己的任务对照各款工具的主要用途、支持平台和定价模式，查看是否需要安装、是否提供免费方案，再从产品详情页核对官方资料与使用条件。`
+    : `Explore ${alternatives.length} alternatives to ${product.name} on NavoKit. Compare use cases, pricing models, and supported platforms to find tools that fit your workflow.`
+  );
   const path = `/alternatives/${slug}`;
   return {
     title,

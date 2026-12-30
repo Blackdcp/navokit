@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? "产品对比与替代方案总览 | NavoKit"
     : "Product Comparisons & Alternatives Directory | NavoKit";
   const description = zh
-    ? "基于官方公开资料整理的热门 AI 与效率产品双品对比及同类替代方案，按支持平台、定价模式与适用场景快速决策。"
+    ? "在 NavoKit 并排比较两款 AI 或效率工具，看看它们在使用场景、支持平台、价格和部署方式上有什么差别。从语音听写、视觉创作到团队协作，你可以按具体需求查看同类替代方案，再通过产品详情和官方来源核对使用条件。"
     : "Browse side-by-side product comparisons and verified alternatives on NavoKit. Compare platforms, pricing models, and documented use cases.";
   return {
     title,

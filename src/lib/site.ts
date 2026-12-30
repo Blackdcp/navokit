@@ -70,7 +70,9 @@ export function clampMetaDescription(text: string, maxLength = 158): string {
     slice.lastIndexOf("？"),
     slice.lastIndexOf("！"),
   );
-  if (sentenceEnd >= Math.floor(maxLength * 0.7)) {
+  // Keep a complete sentence once it clears the target length, including the punctuation.
+  const minEnd = Math.min(100, Math.floor(maxLength * 0.7));
+  if (sentenceEnd >= minEnd) {
     return slice.slice(0, sentenceEnd + 1).trim();
   }
   const clauseEnd = Math.max(
@@ -79,7 +81,7 @@ export function clampMetaDescription(text: string, maxLength = 158): string {
     slice.lastIndexOf("；"),
     slice.lastIndexOf(","),
   );
-  const cut = clauseEnd >= Math.floor(maxLength * 0.6) ? slice.slice(0, clauseEnd) : slice.slice(0, maxLength - 1);
+  const cut = clauseEnd >= minEnd ? slice.slice(0, clauseEnd) : slice.slice(0, maxLength - 1);
   return `${cut.replace(/[\s,，;；:：\-—]+$/, "")}.`.replace(/([。！？.!?])\.$/, "$1");
 }
 

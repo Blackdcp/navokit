@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   const { lang } = await params;
   const title = lang === "zh" ? "收录与编辑说明 | NavoKit" : "Editorial & listing policy | NavoKit";
   const description = lang === "zh"
-    ? "了解 NavoKit 如何独立筛选与收录科技产品、标注官方来源与核对日期，严格区分官方资料和实际体验，以及如何提交信息更正反馈。"
+    ? "了解 NavoKit 如何挑选科技产品、核对官网与开源仓库资料，以及怎样区分官方介绍和独立实测。这里还解释信息核对日期、收录日期与产品发布记录各自的含义，说明文章引用、商业合作和纠错方式，方便读者追溯信息来源。"
     : "How NavoKit selects products, identifies sources and dates, distinguishes provider information from hands-on experience, and handles corrections.";
   return { title, description, alternates: localizedCanonical(lang, "/editorial-policy"), ...siteSocialMetadata(lang, "/editorial-policy", title, description) };
 }
