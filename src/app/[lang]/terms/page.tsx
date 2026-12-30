@@ -6,7 +6,7 @@ import { localizedCanonical, siteSocialMetadata, SUPPORT_EMAIL } from "@/lib/sit
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "服务条款 | NavoKit" : "Terms of Service | NavoKit";
-  const description = lang === "zh" ? "了解 NavoKit 产品发现目录、技术文章内容、免费产品提交审核、外部产品链接与浏览器站内工具的完整使用条款与责任范围说明。" : "Terms for NavoKit product discovery, content, product submissions, and site utilities.";
+  const description = lang === "zh" ? "了解 NavoKit 产品发现目录、技术文章内容、免费产品提交审核、外部产品链接与浏览器站内工具的完整使用条款与责任范围说明。" : "Terms for NavoKit product discovery, content, product submissions, external links, and free browser-local site utilities.";
   return {
     title,
     description,

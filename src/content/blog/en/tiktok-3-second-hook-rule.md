@@ -1,6 +1,6 @@
 ---
 title: "Writing Clear Openings for Short Videos"
-description: "Short-video opening ideas, draft review, and the limits of AI-assisted hook writing."
+description: "Practical guide to writing clear short-video openings, reviewing AI-drafted hooks against real footage, and avoiding clickbait formulas."
 date: "2026-07-24"
 intent: "tool_guide"
 difficulty: "advanced"

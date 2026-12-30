@@ -70,7 +70,7 @@ export function clampMetaDescription(text: string, maxLength = 158): string {
     slice.lastIndexOf("？"),
     slice.lastIndexOf("！"),
   );
-  if (sentenceEnd >= Math.floor(maxLength * 0.55)) {
+  if (sentenceEnd >= Math.floor(maxLength * 0.7)) {
     return slice.slice(0, sentenceEnd + 1).trim();
   }
   const clauseEnd = Math.max(
