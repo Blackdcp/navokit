@@ -1,0 +1,22 @@
+{
+  "id": "claude-limit-calculator",
+  "categoryId": "productivity",
+  "categoryName": "额度规划",
+  "title": "Claude 每周限额与套餐计算器",
+  "subtitle": "免安装推算 5 小时滚动窗口重置时间与 7 天周上限压力，对比 Pro、Max、Ultra 与 API 费用。",
+  "tags": ["Claude限额", "Max vs Ultra", "重置规划"],
+  "features": [
+    "推算 5 小时滚动窗口重置时刻与每周额度负载",
+    "直观对比 Pro ($20)、Max ($100) 与 Ultra ($200) 档位",
+    "同步对照 Opus 5.6 / Sonnet 5.6 API 费用平衡点"
+  ],
+  "status": "available",
+  "processingNote": "纯前端本地估算，无需授权或登录 Claude 账号。",
+  "isFeatured": false,
+  "homePriority": 7,
+  "homeAccent": "slate",
+  "homeIcon": "C",
+  "homePreviewTitle": "5h 与周限额规划",
+  "homePreviewText": "免装插件对比 Claude Pro、Max、Ultra 与 API 性价比。",
+  "homePreviewMeta": "免登录 · 2027-01 核验"
+}

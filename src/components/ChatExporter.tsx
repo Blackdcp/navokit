@@ -548,6 +548,7 @@ export default function ChatExporter({
 
             <textarea
               className="studio-textarea"
+              data-clarity-mask="true"
               aria-labelledby="markdown-input-label"
               value={markdown}
               onChange={event => setMarkdown(event.target.value)}
@@ -696,7 +697,7 @@ export default function ChatExporter({
             )}
             {exportError && <div className="studio-error-banner" role="alert">{exportError}</div>}
 
-            <div className="studio-preview-stage">
+            <div className="studio-preview-stage" data-clarity-mask="true">
               <div
                 ref={previewRef}
                 className={`studio-export-frame studio-preset-${preset} ${framed ? "studio-export-frame--padded" : "studio-export-frame--flat"} ${ratioClass} studio-font-${font} studio-size-${size}`}

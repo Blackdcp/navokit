@@ -27,7 +27,7 @@ sources:
 noindex: true
 ---
 
-### TL;DR
+## TL;DR
 
 - 用户的明确更正应优先作为当前会话约束立即生效，不必等待长期记忆后台处理完成。
 - MemOS Cloud 默认采用异步模式写入消息，应用可通过 task_id 查询处理状态与 memory_views 变更。

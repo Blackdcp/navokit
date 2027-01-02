@@ -9,6 +9,14 @@ type ToolSlug =
   | "markdown-to-image"
   | "mermaid-to-image"
   | "ai-word-checker"
+  | "chatgpt-to-word"
+  | "chatgpt-table-to-excel"
+  | "markdown-table-to-image"
+  | "ai-text-cleaner"
+  | "claude-md-generator"
+  | "llm-vram-calculator"
+  | "claude-limit-calculator"
+  | "json-to-toon"
   | "chatgpt-to-image"
   | "claude-to-image"
   | "obsidian-to-image"
@@ -88,6 +96,94 @@ const toolCards: Record<ToolSlug, OgToolConfig> = {
     outputLabel: "Clean Edits",
     outputs: ["70+ EN & ZH clichés", "1-click replace + Undo", "System Prompt & CLAUDE.md"],
     footer: "AI Buzzword Checker",
+    accent: "#0B1220",
+  },
+  "chatgpt-to-word": {
+    eyebrow: "CHATGPT & DEEPSEEK TO WORD",
+    title: "Export AI math & tables to .docx",
+    subtitle: "Turn LaTeX formulas into real editable Word equations locally.",
+    inputLabel: "AI Markdown",
+    input: "## Loss Function\n$$L(\\theta) = -\\sum y_i \\log \\hat{y}_i$$\n| Metric | Score |\n| F1 | 0.94 |",
+    outputLabel: "Word .docx",
+    outputs: ["Editable Word math", "Clean bordered tables", "Unlimited · Zero watermark"],
+    footer: "ChatGPT & DeepSeek to Word",
+    accent: "#2563EB",
+  },
+  "chatgpt-table-to-excel": {
+    eyebrow: "CHATGPT TABLE TO EXCEL",
+    title: "AI tables to multi-sheet .xlsx",
+    subtitle: "Pull every table from a reply into clean Excel sheets or CSV locally.",
+    inputLabel: "Markdown Tables",
+    input: "| Plan | Price | Limits |\n| Pro | $20 | 1x |\n| Max | $100 | 5x |\n| Ultra | $200 | 10x |",
+    outputLabel: "Workbook",
+    outputs: ["Multi-sheet .xlsx", "Instant CSV & Copy", "No daily cap or watermark"],
+    footer: "ChatGPT Table to Excel",
+    accent: "#16A34A",
+  },
+  "markdown-table-to-image": {
+    eyebrow: "MARKDOWN TABLE TO IMAGE",
+    title: "Turn Markdown tables into 2x PNG",
+    subtitle: "Export crisp comparison tables locally with zero clipping.",
+    inputLabel: "GFM Table",
+    input: "| Model | Input | Output |\n| Opus 5.6 | $4 | $20 |\n| Sonnet 5.6 | $2 | $10 |",
+    outputLabel: "PNG Card",
+    outputs: ["Clean column layout", "Light & dark themes", "2x/3x Retina PNG"],
+    footer: "Markdown Table to Image",
+    accent: "#0B1220",
+  },
+  "ai-text-cleaner": {
+    eyebrow: "AI WATERMARK & TEXT CLEANER",
+    title: "Spot hidden Unicode & Markdown",
+    subtitle: "Reveal hidden characters, strip Markdown, and clean em-dashes locally.",
+    inputLabel: "Copied AI Text",
+    input: "**Summary** — Zero\\u200Bwidth\\u00A0spaces & smart “quotes” from AI copy-paste.",
+    outputLabel: "Clean Output",
+    outputs: ["Exact Unicode X-ray", "Strip Markdown cleanly", "Honest watermark guide"],
+    footer: "AI Text & Watermark Cleaner",
+    accent: "#0B1220",
+  },
+  "claude-md-generator": {
+    eyebrow: "CLAUDE.MD & AGENTS.MD",
+    title: "One builder for coding agent rules",
+    subtitle: "Export matching CLAUDE.md, AGENTS.md, and .cursorrules locally.",
+    inputLabel: "Project Profile",
+    input: "Stack: Next.js + TypeScript\nTest: npm run build\nStyle: No filler, strict types",
+    outputLabel: "Agent Files",
+    outputs: ["CLAUDE.md + AGENTS.md", ".cursorrules preset", "No-filler output rules"],
+    footer: "CLAUDE.md & AGENTS.md Generator",
+    accent: "#0B1220",
+  },
+  "llm-vram-calculator": {
+    eyebrow: "LLM VRAM CALCULATOR",
+    title: "Check GPU VRAM & KV cache locally",
+    subtitle: "Estimate DeepSeek V4.1, Qwen, and Llama memory for GPUs & Macs.",
+    inputLabel: "Model Spec",
+    input: "DeepSeek V4.1 Flash\nQuant: Q4_K_M / FP8\nContext: 32K–1M KV Cache",
+    outputLabel: "Hardware Fit",
+    outputs: ["Weights + KV + Overhead", "NVIDIA & Mac Studio fit", "Est. tokens/sec speed"],
+    footer: "LLM VRAM & GPU Calculator",
+    accent: "#2563EB",
+  },
+  "claude-limit-calculator": {
+    eyebrow: "CLAUDE LIMIT CALCULATOR",
+    title: "Plan 5-hour & weekly Claude limits",
+    subtitle: "Check reset times and compare Pro ($20), Max ($100), and Ultra ($200).",
+    inputLabel: "Usage Profile",
+    input: "Daily turns: 45\nCoding hours: 4h/day\nModel mix: Sonnet + Opus",
+    outputLabel: "Plan Fit",
+    outputs: ["5h & 7-day reset clock", "Pro vs Max vs Ultra", "Direct API cost check"],
+    footer: "Claude Weekly Limit Calculator",
+    accent: "#0B1220",
+  },
+  "json-to-toon": {
+    eyebrow: "JSON TO TOON CONVERTER",
+    title: "Cut LLM prompt tokens with TOON",
+    subtitle: "Convert JSON to TOON and back locally with live token savings.",
+    inputLabel: "JSON Payload",
+    input: "{\"users\":[{\"id\":1,\"role\":\"admin\"},{\"id\":2,\"role\":\"dev\"}]}",
+    outputLabel: "TOON Output",
+    outputs: ["Compact table arrays", "Two-way JSON ↔ TOON", "Live token % saved"],
+    footer: "JSON to TOON Converter",
     accent: "#0B1220",
   },
   "chatgpt-to-image": {

@@ -1,0 +1,22 @@
+{
+  "id": "chatgpt-to-word",
+  "categoryId": "writing",
+  "categoryName": "AI Export",
+  "title": "ChatGPT & DeepSeek to Word (.docx)",
+  "subtitle": "Turn ChatGPT, DeepSeek, and Claude replies into clean Word (.docx) files with editable math equations and tables.",
+  "tags": ["ChatGPT to Word", "DeepSeek to Word", "OMML math"],
+  "features": [
+    "Converts LaTeX math into real editable Word equations (OMML)",
+    "Keeps bordered tables, headings, lists, and code blocks clean",
+    "Unlimited free browser exports with zero watermarks"
+  ],
+  "status": "available",
+  "processingNote": "Document conversion and .docx packaging run locally in your browser.",
+  "isFeatured": true,
+  "homePriority": 1,
+  "homeAccent": "blue",
+  "homeIcon": "W",
+  "homePreviewTitle": "Native Word math",
+  "homePreviewText": "Export ChatGPT & DeepSeek equations as editable Word OMML locally.",
+  "homePreviewMeta": "Local .docx · Zero watermark"
+}

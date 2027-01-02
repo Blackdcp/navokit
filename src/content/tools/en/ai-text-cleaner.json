@@ -1,0 +1,22 @@
+{
+  "id": "ai-text-cleaner",
+  "categoryId": "writing",
+  "categoryName": "Writing & Editing",
+  "title": "AI Watermark & Markdown Cleaner",
+  "subtitle": "Spot hidden Unicode characters, strip Markdown symbols, and replace repetitive em-dashes right in your browser.",
+  "tags": ["Unicode X-Ray", "Remove Markdown", "Em-dash"],
+  "features": [
+    "Highlights exact hidden Unicode characters (U+200B, U+00A0, BOM)",
+    "Cleanly removes Markdown symbols while keeping readable paragraphs",
+    "Honestly explains hidden characters vs. statistical AI watermarks"
+  ],
+  "status": "available",
+  "processingNote": "Unicode inspection and text cleaning happen locally in your browser.",
+  "isFeatured": true,
+  "homePriority": 3,
+  "homeAccent": "slate",
+  "homeIcon": "✦",
+  "homePreviewTitle": "Unicode X-Ray",
+  "homePreviewText": "Inspect zero-width characters and strip Markdown syntax locally.",
+  "homePreviewMeta": "Zero upload · Honest boundary"
+}

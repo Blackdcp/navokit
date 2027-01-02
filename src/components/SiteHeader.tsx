@@ -33,14 +33,36 @@ export default function SiteHeader({ lang, alternatePath }: { lang: string; alte
   const zh = lang === "zh";
   const items = [
     [zh ? "发现" : "Discover", `/${lang}`],
+    [zh ? "免费工具" : "Free Tools", `/${lang}/tools#free-tools`],
     [zh ? "产品库" : "Products", `/${lang}/tools`],
+    [zh ? "对比" : "Compare", `/${lang}/compare`],
     [zh ? "专题" : "Collections", `/${lang}/topics`],
     [zh ? "更新动态" : "Updates", `/${lang}/updates`],
   ];
   const languageHref = `/${zh ? "en" : "zh"}${alternatePath ?? pathname.replace(/^\/(en|zh)/, "")}`;
+  const freeToolSlugs = [
+    "chatgpt-to-word",
+    "chatgpt-table-to-excel",
+    "ai-text-cleaner",
+    "ai-word-checker",
+    "claude-md-generator",
+    "mermaid-to-image",
+    "markdown-to-image",
+    "llm-vram-calculator",
+    "claude-limit-calculator",
+    "json-to-toon",
+  ];
+  const isFreeToolRoute = freeToolSlugs.some(
+    slug => pathname === `/${lang}/tools/${slug}` || pathname.startsWith(`/${lang}/tools/${slug}/`),
+  );
   const active = (href: string) => {
     if (href === `/${lang}`) return pathname === href;
-    if (href === `/${lang}/tools` && pathname.startsWith(`/${lang}/categories/`)) return true;
+    if (href === `/${lang}/tools#free-tools`) return isFreeToolRoute;
+    if (href === `/${lang}/tools`) {
+      if (isFreeToolRoute) return false;
+      return pathname === href || pathname.startsWith(`${href}/`) || pathname.startsWith(`/${lang}/categories/`);
+    }
+    if (href === `/${lang}/compare` && pathname.startsWith(`/${lang}/alternatives/`)) return true;
     if (href === `/${lang}/updates` && (pathname === `/${lang}/blog` || pathname.startsWith(`/${lang}/blog/`))) return true;
     return pathname === href || pathname.startsWith(`${href}/`);
   };

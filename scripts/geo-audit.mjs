@@ -203,10 +203,20 @@ async function main() {
     }
     for (const [suffix, expectedType] of [
       ["/compare/aqua-voice-vs-willow-voice", "FAQPage"],
+      ["/compare/opus-5-6-vs-sonnet-5-6", "FAQPage"],
+      ["/compare/claude-max-vs-ultra", "FAQPage"],
       ["/alternatives/flora", "CollectionPage"],
       ["/tools/markdown-to-image/chatgpt-to-image", "WebApplication"],
+      ["/tools/markdown-to-image/markdown-table-to-image", "WebApplication"],
       ["/tools/mermaid-to-image", "WebApplication"],
       ["/tools/ai-word-checker", "WebApplication"],
+      ["/tools/chatgpt-to-word", "WebApplication"],
+      ["/tools/chatgpt-table-to-excel", "WebApplication"],
+      ["/tools/ai-text-cleaner", "WebApplication"],
+      ["/tools/claude-md-generator", "WebApplication"],
+      ["/tools/llm-vram-calculator", "WebApplication"],
+      ["/tools/claude-limit-calculator", "WebApplication"],
+      ["/tools/json-to-toon", "WebApplication"],
     ]) {
       const pathname = `/${lang}${suffix}`;
       const page = await getPage(base.origin, pathname);

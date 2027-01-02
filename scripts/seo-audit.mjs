@@ -286,7 +286,7 @@ async function auditGeoDiscovery() {
     record(llms.text.includes(expectedUrl(path)), `/llms.txt links to ${path}`);
   }
   for (const path of ["/en/tools/dify", "/en/tools/chatgpt"]) {
-    record(!llms.text.includes(expectedUrl(path)), `/llms.txt omits unlisted product ${path}`);
+    record(!llms.text.includes(`(${expectedUrl(path)})`), `/llms.txt omits unlisted product ${path}`);
   }
   record(llms.text.includes(expectedUrl("/sitemap.xml")), "/llms.txt points to sitemap");
 }

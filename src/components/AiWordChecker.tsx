@@ -257,6 +257,7 @@ export default function AiWordChecker({
 
             <textarea
               className="studio-textarea"
+              data-clarity-mask="true"
               aria-labelledby="checker-input-label"
               value={text}
               onChange={event => setText(event.target.value)}
@@ -330,7 +331,7 @@ export default function AiWordChecker({
             )}
 
             <div className="checker-output-body">
-              <div className="checker-highlight-box" aria-label={zh ? "高亮标注结果（点击任意高亮词可直接替换）" : "Highlighted text (click any highlighted phrase to replace)"}>
+              <div className="checker-highlight-box" data-clarity-mask="true" aria-label={zh ? "高亮标注结果（点击任意高亮词可直接替换）" : "Highlighted text (click any highlighted phrase to replace)"}>
                 {segments.length === 0 ? (
                   <p className="checker-empty">{zh ? "在左侧粘贴文本即可实时标出所有高频 AI 腔调词。" : "Paste text on the left to inspect overused AI words in context."}</p>
                 ) : (

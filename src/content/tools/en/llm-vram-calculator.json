@@ -1,0 +1,22 @@
+{
+  "id": "llm-vram-calculator",
+  "categoryId": "coding",
+  "categoryName": "Local LLM",
+  "title": "LLM VRAM & GPU Calculator",
+  "subtitle": "Estimate GPU memory, KV cache, and tokens/sec for DeepSeek V4.1, Qwen, Llama, and custom models.",
+  "tags": ["LLM VRAM", "DeepSeek V4.1", "GPU sizing"],
+  "features": [
+    "Splits memory into weights, KV cache (GQA/MLA), and runtime overhead",
+    "Includes calibrated DeepSeek-V4.1 Flash MoE preset",
+    "Checks 12 NVIDIA RTX/H100 and Apple Silicon Mac setups"
+  ],
+  "status": "available",
+  "processingNote": "All VRAM and bandwidth calculations run locally in your browser.",
+  "isFeatured": false,
+  "homePriority": 6,
+  "homeAccent": "blue",
+  "homeIcon": "G",
+  "homePreviewTitle": "DeepSeek V4.1 & Local LLMs",
+  "homePreviewText": "Size exact weights, KV cache, and tok/s across GPUs and Macs.",
+  "homePreviewMeta": "Q2–FP16 · GQA & MLA"
+}

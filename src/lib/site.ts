@@ -70,7 +70,7 @@ export function clampMetaDescription(text: string, maxLength = 158): string {
     slice.lastIndexOf("？"),
     slice.lastIndexOf("！"),
   );
-  if (sentenceEnd >= Math.floor(maxLength * 0.55)) {
+  if (sentenceEnd >= Math.floor(maxLength * 0.72)) {
     return slice.slice(0, sentenceEnd + 1).trim();
   }
   const clauseEnd = Math.max(
@@ -83,23 +83,40 @@ export function clampMetaDescription(text: string, maxLength = 158): string {
   return `${cut.replace(/[\s,，;；:：\-—]+$/, "")}.`.replace(/([。！？.!?])\.$/, "$1");
 }
 
+const DANGLING_EN_END =
+  /\s+(?:the|a|an|of|to|for|in|with|and|or|is|are|was|were|on|at|by|from|into|onto|that|which|where|when|who|how|you|your|its|their|our|his|her|as|than|but|nor|so|yet|[a-z0-9]+['’]s)$/i;
+
 export function clampMetaTitle(rawTitle: string, suffix = " | NavoKit", maxLength = 68): string {
   const clean = rawTitle.replace(/\s+/g, " ").trim();
   const base = suffix && clean.endsWith(suffix) ? clean.slice(0, -suffix.length).trim() : clean;
   if (`${base}${suffix}`.length <= maxLength) return `${base}${suffix}`;
   const budget = Math.max(24, maxLength - suffix.length);
 
-  // Prefer natural title break before colon/em-dash/parenthetical if reasonably descriptive
-  for (const sep of [" — ", ": ", " - ", " (", "（"]) {
+  // Prefer natural title break before colon/em-dash/parenthetical when descriptive
+  for (const [sep, minIdx] of [
+    [" — ", 24],
+    [": ", 15],
+    [" - ", 18],
+    [" (", 24],
+    ["（", 18],
+  ] as const) {
     const idx = base.indexOf(sep);
-    if (idx >= 24 && idx <= budget) {
+    if (idx >= minIdx && idx <= budget) {
       return `${base.slice(0, idx).replace(/[\s,:;—–\-]+$/, "")}${suffix}`;
     }
   }
 
   const slice = base.slice(0, budget);
   const breakAt = Math.max(slice.lastIndexOf(" "), slice.lastIndexOf("，"), slice.lastIndexOf("、"), slice.lastIndexOf("："));
-  const trimmed = (breakAt >= Math.floor(budget * 0.55) ? slice.slice(0, breakAt) : slice)
+  let trimmed = (breakAt >= Math.floor(budget * 0.55) ? slice.slice(0, breakAt) : slice)
     .replace(/[\s,:;—–\-(&/|+]+$/, "");
+
+  // Avoid ending English titles on dangling prepositions, articles, conjunctions, or possessives
+  while (DANGLING_EN_END.test(trimmed)) {
+    const next = trimmed.replace(DANGLING_EN_END, "").replace(/[\s,:;—–\-(&/|+]+$/, "");
+    if (next.length < 18) break;
+    trimmed = next;
+  }
+
   return `${trimmed}${suffix}`;
 }

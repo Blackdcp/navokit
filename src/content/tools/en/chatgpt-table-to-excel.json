@@ -1,0 +1,22 @@
+{
+  "id": "chatgpt-table-to-excel",
+  "categoryId": "productivity",
+  "categoryName": "AI Export",
+  "title": "ChatGPT Table to Excel (.xlsx & CSV)",
+  "subtitle": "Pull one or more AI tables into clean multi-sheet Excel (.xlsx) files, CSV, or clipboard right in your browser.",
+  "tags": ["Table to Excel", "Multi-sheet .xlsx", "Local tool"],
+  "features": [
+    "Puts every detected table into its own Excel sheet",
+    "Frozen bold headers, auto-fitted columns, and real numeric cells",
+    "Unlimited free local exports with zero watermarks"
+  ],
+  "status": "available",
+  "processingNote": "Table extraction and .xlsx packaging run locally in your browser.",
+  "isFeatured": true,
+  "homePriority": 2,
+  "homeAccent": "green",
+  "homeIcon": "X",
+  "homePreviewTitle": "Multi-sheet .xlsx",
+  "homePreviewText": "Extract every table from a ChatGPT reply into clean Excel sheets.",
+  "homePreviewMeta": "Local .xlsx · CSV · TSV"
+}

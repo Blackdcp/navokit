@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteInformationPage from "@/components/submission/SiteInformationPage";
-import { localizedCanonical, siteSocialMetadata, SUPPORT_EMAIL } from "@/lib/site";
+import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
+import { localizedCanonical, SITE_URL, siteSocialMetadata, SUPPORT_EMAIL } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "服务条款 | NavoKit" : "Terms of Service | NavoKit";
-  const description = lang === "zh" ? "了解 NavoKit 产品发现目录、技术文章内容、免费产品提交审核、外部产品链接与浏览器站内工具的完整使用条款与责任范围说明。" : "Terms for NavoKit product discovery, content, product submissions, and site utilities.";
+  const description = lang === "zh" ? "了解 NavoKit 产品发现目录、技术文章内容、免费产品提交审核、外部产品链接与浏览器站内工具的完整使用条款与责任范围说明。" : "Terms for NavoKit product discovery, technical content, free product submissions, external links, and browser-local or AI-assisted site utilities.";
   return {
     title,
     description,
@@ -18,8 +19,17 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
 export default async function TermsOfServicePage({ params }: { params: Promise<{ lang: "en" | "zh" }> }) {
   const { lang } = await params;
   const zh = lang === "zh";
+  const pageUrl = `${SITE_URL}/${lang}/terms`;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", ...pageIdentity(pageUrl, lang), name: zh ? "服务条款 | NavoKit" : "Terms of Service | NavoKit" },
+      breadcrumbList([{ name: "NavoKit", url: `${SITE_URL}/${lang}` }, { name: zh ? "服务条款" : "Terms of Service", url: pageUrl }]),
+    ],
+  };
   return (
     <SiteInformationPage lang={lang} narrow label={zh ? "网站政策" : "Site policies"} title={zh ? "服务条款" : "Terms of Service"} lead={zh ? "使用 NavoKit 前，请了解产品信息、提交审核、外部服务和站内工具的适用范围。" : "Before using NavoKit, understand how product information, submission review, external services, and our utilities work."}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <p className="information-updated">{zh ? "最后更新：2026 年 10 月 8 日" : "Last updated: October 8, 2026"}</p>
       <article className="information-document">
         {zh ? <>

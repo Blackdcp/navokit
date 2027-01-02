@@ -1,0 +1,22 @@
+{
+  "id": "llm-vram-calculator",
+  "categoryId": "coding",
+  "categoryName": "本地部署",
+  "title": "本地大模型 VRAM 显存计算器",
+  "subtitle": "精准拆解 DeepSeek V4.1、Qwen 与 Llama 在不同量化和上下文下的显存需求与推荐显卡/Mac。",
+  "tags": ["VRAM显存", "DeepSeek V4.1", "显卡匹配"],
+  "features": [
+    "拆解模型权重、GQA/MLA KV Cache 与 CUDA/Metal 开销",
+    "内置校准后的 DeepSeek-V4.1 Flash MoE 显存模型",
+    "自动匹配 12 款 NVIDIA 显卡与 Apple Silicon 统一内存"
+  ],
+  "status": "available",
+  "processingNote": "所有显存与带宽速度估算均在你的浏览器本地完成。",
+  "isFeatured": false,
+  "homePriority": 6,
+  "homeAccent": "blue",
+  "homeIcon": "G",
+  "homePreviewTitle": "DeepSeek V4.1 显存测算",
+  "homePreviewText": "一键看懂权重、KV 缓存与 12 款显卡/Mac 适配度。",
+  "homePreviewMeta": "Q2–FP16 · GQA & MLA"
+}

@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     openGraph: {
       title: dict.meta.title,
       description: dict.meta.description,
+      url: `${SITE_URL}/${resolvedParams.lang}`,
       type: "website",
       images: [
         {

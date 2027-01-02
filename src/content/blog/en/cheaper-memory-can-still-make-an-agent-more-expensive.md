@@ -27,7 +27,7 @@ sources:
 noindex: true
 ---
 
-### TL;DR
+## TL;DR
 
 - A lower overall infrastructure bill can still yield a higher cost per correct task if reducing memory degrades task accuracy.
 - Memory preparation costs must be amortized over enough repeated queries; frequent changes shorten this useful lifespan.

@@ -11,14 +11,15 @@ export type ProductCardItem = Pick<
   "slug" | "name" | "tagline" | "kind" | "pricing" | "categoryIds" | "platforms" | "internalPath"
 >;
 
-export function ProductCard({ product, lang }: { product: ProductCardItem; lang: Locale }) {
+export function ProductCard({ product, lang, compact = false }: { product: ProductCardItem; lang: Locale; compact?: boolean }) {
   const category = getProductCategories(lang).find(item => item.id === product.categoryIds[0]);
   const rightMeta = product.internalPath
     ? (lang === "zh" ? "免费工具" : "Free tool")
     : getPricingLabel(product.pricing, lang);
+  const showVisual = !compact && Boolean(productMedia[product.slug]?.image);
   return (
-    <Link href={getProductHref(product, lang)} className={`cat-product-card ${productMedia[product.slug]?.image ? "cat-product-card--illustrated" : "cat-product-card--compact"}`}>
-      <ProductVisual product={product} lang={lang} />
+    <Link href={getProductHref(product, lang)} className={`cat-product-card ${showVisual ? "cat-product-card--illustrated" : "cat-product-card--compact"}`}>
+      {!compact && <ProductVisual product={product} lang={lang} />}
       <div className="cat-card-body">
         <div className="cat-card-top">
           <ProductLogo product={product} size={44} />

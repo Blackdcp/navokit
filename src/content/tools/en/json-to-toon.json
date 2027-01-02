@@ -1,0 +1,22 @@
+{
+  "id": "json-to-toon",
+  "categoryId": "coding",
+  "categoryName": "Developer Tools",
+  "title": "JSON to TOON Converter",
+  "subtitle": "Convert JSON to TOON (Token-Oriented Object Notation) and back locally with live token savings.",
+  "tags": ["JSON to TOON", "LLM tokens", "Developer tool"],
+  "features": [
+    "Two-way JSON <-> TOON conversion right in your browser",
+    "Compresses uniform object arrays with clean table headers",
+    "Shows live estimated LLM token and character savings"
+  ],
+  "status": "available",
+  "processingNote": "All JSON and TOON parsing runs locally inside your browser.",
+  "isFeatured": false,
+  "homePriority": 8,
+  "homeAccent": "slate",
+  "homeIcon": "{}",
+  "homePreviewTitle": "Cut LLM JSON Tokens",
+  "homePreviewText": "Encode repetitive JSON arrays as compact TOON locally.",
+  "homePreviewMeta": "JSON ↔ TOON · Live savings"
+}

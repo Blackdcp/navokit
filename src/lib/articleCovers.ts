@@ -20,7 +20,7 @@ function getTheme(slug: string): ArticleCoverTheme {
   if (/code|github|readme|markdown|mermaid|documentation|git-diff|webassembly|wasm/.test(slug)) return "code";
   if (/memory|context|retrieval|rag|vector|search|caching/.test(slug)) return "retrieval";
   if (/agent|mcp|microservices|compound-ai/.test(slug)) return "agents";
-  if (/gpu|hardware|hbm|cxl|compute|inference|decoding|bitnet|quantization|edge-ai|webgpu|lora|distillation/.test(slug)) return "infrastructure";
+  if (/gpu|hardware|hbm|cxl|compute|inference|decoding|bitnet|quantization|edge-ai|webgpu|lora|distillation|vram|deepseek/.test(slug)) return "infrastructure";
   if (/reason|rlhf|rlvr|rlaif|reward|supervision|alignment|transformer|autoencoder|training|model|benchmark|kimi|neural|data-wall|synthetic|emergent/.test(slug)) return "reasoning";
   if (/social|linkedin|instagram|tiktok|growth|viral|hook|geo-|wealth|enterprise|startup|launch|copywriting|rule/.test(slug)) return "growth";
   return "writing";
@@ -46,7 +46,9 @@ const focusLabels: [RegExp, string, string][] = [
   [/geo-/, "Beyond the search box", "搜索框之外"],
   [/agent/, "Agents at work", "Agent 如何协作"],
   [/social|linkedin|instagram|tiktok|copywriting/, "Creative distribution", "内容与传播"],
-  [/claude|buzzword/, "Words with intent", "让表达更准确"],
+  [/claude|buzzword|watermark|unicode/, "Words with intent", "让表达更准确"],
+  [/word|docx|formula|excel|table/, "Clean export", "无损格式导出"],
+  [/vram|deepseek/, "Local LLM sizing", "本地大模型显存"],
 ];
 
 export function getArticleCover(slug: string, lang: "en" | "zh") {

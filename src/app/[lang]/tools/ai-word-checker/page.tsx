@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import AiWordChecker from "@/components/AiWordChecker";
-import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
+import { safeJsonLd, toolPageSchema } from "@/lib/schema";
 import { localizedCanonical, SITE_URL } from "@/lib/site";
 import type { ToolPageContentData } from "@/types/toolPageContent";
 
@@ -49,7 +49,7 @@ export default async function AiWordCheckerPage({ params }: Props) {
 
   const answerFirst = zh
     ? "想快速去掉 Claude 或 ChatGPT 写出来的“AI 腔调”？直接把中英文草稿粘贴到上方编辑器，工具会在浏览器本地即时标出所有高频套话（如深入探讨、老实说、不可否认、Delve、Honest take、Load-bearing 等），点击任意高亮词即可替换成自然人话，并可一键复制针对本篇命中词自动生成的 Claude Projects 系统提示词或 CLAUDE.md 配置。"
-    : "To remove recognizable 'Claudisms' and AI writing clichés from a Claude or ChatGPT draft without uploading your text, paste your draft above. NavoKit runs a deterministic browser-local scan against 77 open-source English and Chinese buzzwords ('delve', 'honest take', 'load-bearing', 'tapestry', 'crucial'), replaces clichés in one click, and exports a custom System Prompt or CLAUDE.md rule block to disable Claude Code flavor text.";
+    : "Paste any Claude or ChatGPT draft above to spot and clean recognizable AI clichés right in your browser. NavoKit checks your writing against 77 overused English and Chinese buzzwords ('delve', 'honest take', 'load-bearing', 'tapestry', 'crucial'), replaces them in one click, and creates a custom System Prompt or CLAUDE.md rule block to keep future replies clean.";
 
   const content: ToolPageContentData = {
     eyebrow: zh ? "使用方式" : "How it works",
@@ -62,10 +62,10 @@ export default async function AiWordCheckerPage({ params }: Props) {
           { label: "隐私保障", value: "100% 浏览器本地运行，你的未发布稿件或公司文档不会上传任何服务器。" },
         ]
       : [
-          { label: "Task", value: "Highlight and replace overused Claude & ChatGPT buzzwords and generate tailored anti-cliché prompts." },
-          { label: "Method", value: "Transparent deterministic lexicon scan across 5 cliché categories—not a black-box probabilistic AI detector." },
-          { label: "Outputs", value: "Cleaned plain-English draft, custom Claude Projects system prompt, and CLAUDE.md flavor-text rules." },
-          { label: "Privacy", value: "100% browser-local execution. Drafts are never uploaded, logged, or stored on NavoKit servers." },
+          { label: "What it does", value: "Highlights overused Claude and ChatGPT buzzwords, suggests plain edits, and builds custom anti-cliché prompts." },
+          { label: "How it works", value: "Checks your text against a transparent word list across 5 cliché categories, not a guessing AI detector." },
+          { label: "Outputs", value: "Cleaned plain-English draft, custom Claude Projects prompt, and CLAUDE.md rules." },
+          { label: "Privacy", value: "Runs 100% locally in your browser. Your drafts are never uploaded, logged, or stored." },
         ],
     steps: zh
       ? [
@@ -91,14 +91,28 @@ export default async function AiWordCheckerPage({ params }: Props) {
           { title: "Claude Code flavor-text cleanup", text: "Generate a crisp CLAUDE.md Output Style block to stop cheerleading openers." },
           { title: "Team prompt standards", text: "Pair with Markdown to Image to share your team's anti-buzzword rules visually." },
         ],
+    examples: [
+      {
+        title: zh ? "典型 Claude 草稿 → 一键替换自然人话" : "Typical Claude Draft → Plain Human Rewrite",
+        inputLabel: zh ? "清理前（命中 6 处 AI 味套话）" : "Before (6 flagged Claudisms)",
+        input: zh
+          ? "老实说，不可否认这是一次至关重要的范式转移。让我们深入探讨如何无缝衔接这一极具韧性的工作流。"
+          : "Here's my honest take: let's delve into the nuanced tapestry of this crucial, load-bearing workflow.",
+        outputLabel: zh ? "清理后（0 处套话）" : "After (0 buzzwords)",
+        output: zh
+          ? "这是一次关键变化。下面直接拆解如何把这套稳定的工作流接进现有流程。"
+          : "Here is how this core workflow actually operates in practice.",
+        note: zh ? "提示：如同时怀疑存在零宽空格或 Markdown 星号，可配合站内「AI 隐形字符与 Markdown 净化器」先清理再检测。" : "Tip: Strip hidden Unicode spaces or raw Markdown first with our companion AI Text & Watermark Cleaner.",
+      },
+    ],
     limitations: zh
       ? [
           { title: "不是“AI 查重/学术抄袭检测器”", text: "本工具只做透明的套话词库匹配，用于提升行文质感，不能也不声称能以概率判定某篇文章是否由 AI 撰写。" },
           { title: "一键清理后仍建议通读一遍", text: "删除部分过渡词后，个别句子的标点或衔接可能需要手动微调一下语气。" },
         ]
       : [
-          { title: "Not a probabilistic AI-plagiarism detector", text: "This tool flags specific overused words and stock metaphors to help you edit faster. It does not claim to prove whether a text was written by an AI." },
-          { title: "Review after Auto-clean", text: "Removing filler transitions can occasionally leave a short clause that benefits from a quick human read-through." },
+          { title: "Not an AI plagiarism detector", text: "This tool flags specific overused words and stock phrases to help you edit faster. It does not guess or score whether a piece was written by AI." },
+          { title: "Give it a quick read after Auto-clean", text: "Removing filler phrases can sometimes leave a sentence slightly abrupt, so a fast human read-through always helps." },
         ],
     privacy: zh
       ? "所有文本扫描、替换与提示词生成均在你的浏览器本地内存完成，NavoKit 不会向后端发送或保存你输入的任何文字。"
@@ -112,20 +126,25 @@ export default async function AiWordCheckerPage({ params }: Props) {
         ]
       : [
           { title: "What are 'Claudisms' and what words does Claude overuse?", text: "Claudisms are recognizable Claude sayings and clichés—such as 'delve', 'honest take', 'load-bearing', 'tapestry', 'nuanced', 'crucial', 'robust', 'undeniably', and cheerleading openers like 'Great question!' or 'You're absolutely right'." },
-          { title: "How is this different from a probabilistic AI detector?", text: "Probabilistic AI detectors output opaque scores with high false-positive rates. This tool uses a transparent editorial lexicon to show exact overused clichés and plain-English edits." },
+          { title: "How is this different from a standard AI detector?", text: "Standard AI detectors return opaque percentage scores with high false-positive rates. This tool uses an open word list to show exact overused clichés and plain-English replacements." },
           { title: "How do I disable flavor text in Claude Code?", text: "Switch the prompt panel to the CLAUDE.md tab, click Copy prompt, and paste the Output Style block into your project or global CLAUDE.md file." },
           { title: "Is my unpublished draft sent to a server?", text: "No. Everything runs 100% locally in your browser with zero API calls and zero storage." },
         ],
     related: [
       {
+        title: zh ? "AI 隐形字符与 Markdown 净化器" : "AI Watermark & Markdown Cleaner",
+        description: zh ? "本地 X 光透视零宽空格、异常空格、破折号（—）并一键去 Markdown 格式。" : "X-ray hidden Unicode characters, strip Markdown syntax, and replace em-dashes locally.",
+        href: `/${lang}/tools/ai-text-cleaner`,
+      },
+      {
+        title: zh ? "CLAUDE.md & AGENTS.md 生成器" : "CLAUDE.md & AGENTS.md Generator",
+        description: zh ? "一次配置同步导出 CLAUDE.md、AGENTS.md 与 .cursorrules，内置反 AI 废话规则。" : "Export synchronized CLAUDE.md, AGENTS.md, and .cursorrules with anti-cliché rules.",
+        href: `/${lang}/tools/claude-md-generator`,
+      },
+      {
         title: zh ? "Markdown 转图片" : "Markdown to Image",
         description: zh ? "把整理好的团队反套话提示词导出成 2x/3x 高清分享卡片。" : "Turn your custom anti-buzzword system prompt into a crisp 2x/3x PNG card.",
         href: `/${lang}/tools/markdown-to-image/claude-to-image`,
-      },
-      {
-        title: zh ? "Mermaid 流程图转图片" : "Mermaid to Image",
-        description: zh ? "把技术架构图和流程图在本地导出为 Figma 兼容 SVG 或 4x PNG。" : "Render Mermaid diagrams locally as Figma-ready SVG or up to 4x PNG.",
-        href: `/${lang}/tools/mermaid-to-image`,
       },
     ],
     guide: {
@@ -135,39 +154,20 @@ export default async function AiWordCheckerPage({ params }: Props) {
     },
   };
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        ...pageIdentity(pageUrl, lang),
-        name: zh ? "AI 腔调与高频套话检测器" : "AI Buzzword & Cliché Checker",
-        description: answerFirst,
-      },
-      {
-        "@type": "WebApplication",
-        name: zh ? "AI 味/套话检测器" : "AI Buzzword Checker",
-        url: pageUrl,
-        description: answerFirst,
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Web",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: content.faqs.map(({ title, text }) => ({
-          "@type": "Question",
-          name: title,
-          acceptedAnswer: { "@type": "Answer", text },
-        })),
-      },
-      breadcrumbList([
-        { name: "NavoKit", url: `${SITE_URL}/${lang}` },
-        { name: zh ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
-        { name: zh ? "AI 味/套话检测器" : "AI Buzzword Checker", url: pageUrl },
-      ]),
+  const schema = toolPageSchema({
+    url: pageUrl,
+    lang,
+    name: zh ? "AI 腔调与高频套话检测器" : "AI Buzzword & Cliché Checker",
+    appName: zh ? "AI 味/套话检测器" : "AI Buzzword Checker",
+    description: answerFirst,
+    applicationCategory: "UtilitiesApplication",
+    faqs: content.faqs,
+    breadcrumbs: [
+      { name: "NavoKit", url: `${SITE_URL}/${lang}` },
+      { name: zh ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
+      { name: zh ? "AI 味/套话检测器" : "AI Buzzword Checker", url: pageUrl },
     ],
-  };
+  });
 
   return (
     <>

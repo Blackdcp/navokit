@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
       locale: lang === "zh" ? "zh_CN" : "en_US",
       images: [{ url: coverUrl, width: 1200, height: 750, alt: cover.alt }],
       publishedTime: post.date,
-      ...(post.updatedAt ? { modifiedTime: post.updatedAt } : {}),
+      modifiedTime: post.updatedAt || post.date,
     },
     twitter: { card: "summary_large_image", title: post.title, description, images: [coverUrl] },
   };
@@ -98,7 +98,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
   const references = getArticleReferences(post.content, post.sources);
   const referenceUrls = new Set(references.map(reference => reference.url));
   const otherLinks = getArticleLinks(post.content).filter(link => !referenceUrls.has(link.url));
-  const hasTranslation = Boolean(getBlogPostBySlug(zh ? "en" : "zh", slug));
+  const altPost = getBlogPostBySlug(zh ? "en" : "zh", slug);
+  const hasTranslation = Boolean(altPost && !altPost.noindex && !post.noindex);
   const hasUpdate = post.updatedAt && post.updatedAt.slice(0, 10) !== post.date.slice(0, 10);
   const pageUrl = `${SITE_URL}/${lang}/blog/${slug}`;
   const organizationId = `${SITE_URL}/#organization`;
@@ -138,7 +139,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
         description: post.description,
         image: coverUrl,
         datePublished: post.date,
-        ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+        dateModified: post.updatedAt || post.date,
         inLanguage: zh ? "zh-CN" : "en",
         mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
         isPartOf: { "@id": `${SITE_URL}/#website` },

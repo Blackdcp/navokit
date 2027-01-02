@@ -1,4 +1,4 @@
-import type { ToolContentItem, ToolFact } from "@/types/toolPageContent";
+import type { ToolContentItem, ToolExample, ToolFact } from "@/types/toolPageContent";
 import type { Locale } from "@/types/catalog";
 
 export interface MarkdownUseCaseCopy {
@@ -13,6 +13,7 @@ export interface MarkdownUseCaseCopy {
   facts: ToolFact[];
   steps: ToolContentItem[];
   useCases: ToolContentItem[];
+  examples?: ToolExample[];
   limitations: ToolContentItem[];
   faqs: ToolContentItem[];
 }
@@ -621,6 +622,122 @@ npm run build && npm run seo:audit
         { title: "一条推文可以配多张卡片吗？", text: "可以，X 单条推文支持最多 4 张图，把长观点拆成 2-4 张卡片效果非常好。" },
         { title: "支持代码高亮/代码块吗？", text: "支持行内代码和围栏代码块，等宽字体排版清晰易读。" },
         { title: "使用需要登录或付费吗？", text: "不需要，打开网页即可免费无限次本地导出。" },
+      ],
+    },
+  },
+  {
+    slug: "markdown-table-to-image",
+    exportFilename: "navokit-markdown-table.png",
+    defaultRatio: "auto",
+    guideSlug: "markdown-image-card-guide",
+    en: {
+      metaTitle: "Markdown Table to Image — Convert GFM Tables to Crisp PNG | NavoKit",
+      metaDescription: "Convert Markdown, ChatGPT, and Claude tables into sharp 2x/3x PNG images directly in your browser. Free, no login, clean alignment, zero clipping.",
+      badge: "Table Export",
+      heroTitle: "Markdown Table to Image Converter",
+      heroSubtitle: "Turn Markdown, ChatGPT, and Claude comparison tables into crisp 2x or 3x PNG images right in your browser. No scrollbars, no blurry screenshots, and no uploads.",
+      answerFirst: "Paste any Markdown table from ChatGPT, Claude, Notion, or GitHub above and click Download Image to get a crisp 2x or 3x PNG right in your browser. Borders, shaded headers, and column alignment stay clean with zero cropping. If you need an editable spreadsheet instead, try our free ChatGPT Table to Excel (.xlsx) tool.",
+      initialMarkdown: `# 2026 Frontier Model API Pricing Snapshot
+
+| Model | Context | Input / 1M | Output / 1M | Best Fit |
+| --- | --- | --- | --- | --- |
+| **Claude Opus 5.6** | 1M | $4.00 | $20.00 | Deep architecture & audits |
+| **Claude Sonnet 5.6** | 1M | $2.00 | $10.00 | Everyday coding & writing |
+| **Gemini Helium** | 1M | $1.50 | $7.50 | Fast agentic workflows |
+| **GPT-6.3 Astra** | 1.05M | $8.00 | $40.00 | Multimodal & persistent tasks |
+
+> Need an editable spreadsheet instead? Try NavoKit's free **ChatGPT Table to Excel (.xlsx)** converter.`,
+      howTitle: "Turn raw Markdown pipe tables into crisp, slide-ready PNG images.",
+      facts: [
+        { label: "What it does", value: "Turns GitHub Flavored Markdown (GFM) tables into sharp 2x or 3x PNG images." },
+        { label: "Works with", value: "Markdown tables copied from ChatGPT, DeepSeek, Claude, GitHub, or Obsidian." },
+        { label: "Output", value: "High-resolution PNG cards with clean borders, balanced padding, and 5 color themes." },
+        { label: "Privacy", value: "Runs 100% locally in your browser. Pricing and internal tables never leave your device." },
+      ],
+      steps: [
+        { title: "Paste your Markdown table", text: "Copy a comparison table from ChatGPT, Claude, DeepSeek, or GitHub and paste it on the left." },
+        { title: "Pick theme, font & 2x/3x scale", text: "Choose Paper, Mist, Cream, Midnight, or Graphite and tweak spacing until every column reads cleanly." },
+        { title: "Copy or download PNG", text: "Click Copy PNG to paste directly into Slack, Keynote, or X, or save a sharp 2x/3x PNG file." },
+      ],
+      useCases: [
+        { title: "AI pricing & feature comparisons", text: "Share crisp model or SaaS comparison tables on X, LinkedIn, and Substack where native tables don't render." },
+        { title: "Slide deck data tables", text: "Drop uniform, sharp comparison graphics straight into Keynote, PowerPoint, or Google Slides." },
+        { title: "GitHub & RFC summaries", text: "Convert Markdown benchmark matrices into portable images for Slack or email digests." },
+        { title: "Pair with Excel export", text: "Export the same table to PNG for social posts and to .xlsx for teammates who need formulas." },
+      ],
+      examples: [
+        {
+          title: "ChatGPT comparison table → 3x Retina PNG card",
+          inputLabel: "Raw GFM Markdown table",
+          input: "| Plan | Monthly | Weekly Cap |\n| --- | --- | --- |\n| Pro | $20 | 1x baseline |\n| Max | $100 | 5x Pro |\n| Ultra | $200 | 10x Pro (no 5h cap) |",
+          outputLabel: "Rendered card structure",
+          output: "Clean bordered headers, light contrast rows, and sharp 3x Retina text with zero horizontal clipping or scrollbar clutter.",
+          note: "Tip: Use the Auto aspect ratio for wide 4–5 column tables so columns keep generous breathing room.",
+        },
+      ],
+      limitations: [
+        { title: "Keep columns concise", text: "Tables with 2 to 5 short columns look sharpest on mobile feeds. For 10+ column datasets, export an .xlsx workbook with our ChatGPT Table to Excel tool." },
+      ],
+      faqs: [
+        { title: "How do I convert a ChatGPT or Claude Markdown table into an image?", text: "Click Copy in ChatGPT or Claude, paste the Markdown table into the left editor above, choose your theme and 2x/3x scale, and click Download Image or Copy PNG." },
+        { title: "Does it preserve bold text and inline code inside table cells?", text: "Yes. Bold labels, italic text, inline `code`, and alignment markers inside GFM table cells all render cleanly." },
+        { title: "Can I also export the same Markdown table to Excel (.xlsx) or CSV?", text: "Yes—open our companion ChatGPT Table to Excel tool linked below to export multi-sheet .xlsx workbooks with zero watermarks." },
+        { title: "Are my pasted tables uploaded to a server?", text: "No. Everything is parsed and rasterized locally inside your browser." },
+      ],
+    },
+    zh: {
+      metaTitle: "Markdown 表格转高清图片 — 免费把 ChatGPT / Claude 表格导出 PNG | NavoKit",
+      metaDescription: "免登录在浏览器本地把 Markdown、ChatGPT 与 DeepSeek 对比表格一键转为 2x/3x 高清 PNG 图片，边框整齐无错位，适合发 X、公众号、PPT 与飞书群。",
+      badge: "表格转图",
+      heroTitle: "Markdown 表格转高清图片工具",
+      heroSubtitle: "把 ChatGPT、Claude、DeepSeek 或 GitHub 里的 Markdown 对比表格在浏览器本地一键导出为 2x/3x 高清 PNG，彻底告别手机截屏模糊与横向滚动条裁切。",
+      answerFirst: "想把 ChatGPT、DeepSeek 或 Obsidian 里的 Markdown 表格转成排版整齐的高清图片？把带竖线分隔的 GFM 表格粘贴到上方左侧，右侧实时预览并支持 5 套深浅主题与 2x/3x 高清 PNG 导出；如果你还需要可编辑表格文件，也可直接跳转站内免费的 ChatGPT 表格转 Excel (.xlsx) 工具。",
+      initialMarkdown: `# 2026 年底主流旗舰模型 API 定价速览
+
+| 模型 | 上下文 | 输入 / 1M | 输出 / 1M | 典型适用场景 |
+| --- | --- | --- | --- | --- |
+| **Claude Opus 5.6** | 1M | $4.00 | $20.00 | 复杂架构与深度审查 |
+| **Claude Sonnet 5.6** | 1M | $2.00 | $10.00 | 日常编码与写作主力 |
+| **Gemini Helium** | 1M | $1.50 | $7.50 | 高速多步 Agent 工作流 |
+| **GPT-6.3 Astra** | 1.05M | $8.00 | $40.00 | 原生多模态与长时任务 |
+
+> 需要可编辑电子表格？配合使用 NavoKit 免费本地 **ChatGPT 表格转 Excel (.xlsx)** 工具。`,
+      howTitle: "把 Markdown 竖线表格瞬间变成汇报与社媒级高清 PNG 图片。",
+      facts: [
+        { label: "核心任务", value: "将 GFM Markdown 表格在浏览器本地渲染为 2x/3x 高清 PNG 图片。" },
+        { label: "支持输入", value: "ChatGPT、DeepSeek、Claude、GitHub 或 Obsidian 复制的 Markdown 表格。" },
+        { label: "输出结果", value: "带清晰表头底色、均匀留白与 5 套主题的高分辨率 PNG 卡片。" },
+        { label: "隐私保障", value: "纯浏览器本地渲染，业务报价表、评测表与内部排期表绝不上传服务器。" },
+      ],
+      steps: [
+        { title: "粘贴 Markdown 表格", text: "从 ChatGPT、DeepSeek、Claude 或文档中复制完整 Markdown 表格并粘贴到左侧。" },
+        { title: "挑选主题与清晰度", text: "按汇报背景切换纸白、雾蓝、暖米、午夜或石墨主题，并选择 2x 或 3x 清晰度。" },
+        { title: "一键复制或下载 PNG", text: "直接点击「复制 PNG」粘进微信、飞书、PPT 或 X，也可下载高清本地图片。" },
+      ],
+      useCases: [
+        { title: "AI 模型与产品对比表", text: "发 X、LinkedIn、公众号或小红书时用清晰 PNG 表格替代无法渲染表格的纯文本。" },
+        { title: "PPT 与汇报配图", text: "快速生成风格统一的数据对比图，省去在 PPT 里重新画表调行高的时间。" },
+        { title: "技术方案与评测矩阵", text: "把 GitHub README 或 RFC 里的参数表导出成便携图片发到工作群。" },
+        { title: "图文与 Excel 双交付", text: "对外传播导出高清 PNG，给同事二次计算同步导出多 Sheet .xlsx。" },
+      ],
+      examples: [
+        {
+          title: "ChatGPT 对比表格 → 3x 高清 PNG 卡片",
+          inputLabel: "原始 Markdown 表格",
+          input: "| 套餐 | 月费 | 每周额度 |\n| --- | --- | --- |\n| Pro | $20 | 1x 基准 |\n| Max | $100 | 5x Pro |\n| Ultra | $200 | 10x Pro（免 5h 限流） |",
+          outputLabel: "导出效果说明",
+          output: "自动生成表头浅灰底色、清晰单元格边框与 3x 视网膜级锐利文字，彻底消除浏览器截图的滚动条与模糊锯齿。",
+          note: "小技巧：列数在 4–5 列时建议保持「自适应」画幅，让每列文字拥有舒适的横向呼吸感。",
+        },
+      ],
+      limitations: [
+        { title: "超多列数据表建议转 Excel", text: "2–5 列对比表出图效果最佳；如果是 10 列以上宽数据表，建议使用站内「ChatGPT 表格转 Excel (.xlsx)」直接导出可筛选工作簿。" },
+      ],
+      faqs: [
+        { title: "怎么把 ChatGPT 或 DeepSeek 生成的表格直接转成图片？", text: "点击对话下方的复制图标保留原始 Markdown 竖线表格，粘贴到上方左侧输入框即可在右侧实时预览并一键导出 2x/3x PNG。" },
+        { title: "表格单元格里的加粗和行内代码能保留吗？", text: "可以，完整支持加粗、斜体、行内代码反引号及对齐方式。" },
+        { title: "同样这份表格可以同时导出成 Excel (.xlsx) 吗？", text: "可以，点击页面下方的「ChatGPT 表格转 Excel」工具即可一键导出无水印多 Sheet .xlsx 文件。" },
+        { title: "我的内部业务表格会上传到服务器吗？", text: "不会，解析与渲染 100% 在本地浏览器完成。" },
       ],
     },
   },

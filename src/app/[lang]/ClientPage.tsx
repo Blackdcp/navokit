@@ -50,10 +50,13 @@ export default function HomePage({ lang }: { lang: "en" | "zh" }) {
             </form>
             <nav className="discover-quicklinks" aria-label={zh ? "常用入口" : "Popular shortcuts"}>
               <span>{zh ? "直达" : "Try"}</span>
-              <Link href={`/${lang}/tools/markdown-to-image`}>{zh ? "Markdown 转图片" : "Markdown to Image"}</Link>
+              <Link href={`/${lang}/tools/chatgpt-to-word`}>{zh ? "ChatGPT 转 Word" : "ChatGPT to Word"}</Link>
+              <Link href={`/${lang}/tools/chatgpt-table-to-excel`}>{zh ? "表格转 Excel" : "Table to Excel"}</Link>
+              <Link href={`/${lang}/tools/ai-text-cleaner`}>{zh ? "AI 隐形字符净化" : "AI Text Cleaner"}</Link>
+              <Link href={`/${lang}/tools/llm-vram-calculator`}>{zh ? "VRAM 显存计算" : "LLM VRAM Calc"}</Link>
               <Link href={`/${lang}/tools/mermaid-to-image`}>{zh ? "Mermaid 转图" : "Mermaid to Image"}</Link>
               <Link href={`/${lang}/tools/ai-word-checker`}>{zh ? "AI 套话检测" : "AI Buzzword Checker"}</Link>
-              <Link href={`/${lang}/compare`}>{zh ? "产品对比" : "Comparisons"}</Link>
+              <Link href={`/${lang}/compare`}>{zh ? "模型与产品对比" : "Comparisons"}</Link>
             </nav>
           </div>
         </section>

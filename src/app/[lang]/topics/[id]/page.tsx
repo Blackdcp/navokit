@@ -10,7 +10,7 @@ import ArticleCover from "@/components/updates/ArticleCover";
 import { getCatalogProducts, getProductHref, getTopic, getTopics, type Locale } from "@/lib/catalog";
 import { getBlogPosts } from "@/lib/blog";
 import { getPostTopicIds } from "@/lib/discovery";
-import { SITE_URL, localizedCanonical, siteSocialMetadata } from "@/lib/site";
+import { clampMetaDescription, SITE_URL, localizedCanonical, siteSocialMetadata } from "@/lib/site";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
 import "@/components/catalog/catalog.css";
 
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   if (!topic) notFound();
   const title = `${topic.name} | NavoKit`;
   const description = lang === "zh"
-    ? `${topic.description}在 NavoKit 查看该场景精选产品、适用条件、对比参考与相关技术指南。`
-    : topic.description;
+    ? clampMetaDescription(`${topic.description}在 NavoKit 探索该专题精选的新锐 AI 产品与浏览器本地实用工具，逐一核对支持平台、免费与付费条件、使用边界、相关深度指南与官方出处链接。`, 158)
+    : clampMetaDescription(`${topic.description} Explore verified tools, platforms, pricing, and practical guides on NavoKit.`, 158);
   return { title, description, alternates: localizedCanonical(lang, `/topics/${id}`), ...siteSocialMetadata(lang, `/topics/${id}`, title, description) };
 }
 

@@ -61,12 +61,23 @@ export default async function MarkdownUseCasePage({ params }: Props) {
   const pageUrl = `${SITE_URL}${getMarkdownUseCaseHref(entry.slug, lang)}`;
 
   const linkedPost = entry.guideSlug ? getBlogPostBySlug(lang, entry.guideSlug) : undefined;
+  const fallbackExample = {
+    title: zh ? `${copy.heroTitle}：真实输入与输出结构` : `${copy.heroTitle}: Input & Output Preview`,
+    inputLabel: zh ? "原始 Markdown 输入" : "Raw Markdown Input",
+    input: copy.initialMarkdown.split("\n").slice(0, 7).join("\n"),
+    outputLabel: zh ? "本地导出 PNG 特性" : "Browser-Local PNG Output",
+    output: zh
+      ? `导出文件名：${entry.exportFilename}\n分辨率：2x / 3x 高清 Retina PNG（支持一键复制剪贴板）\n样式：5 套深浅色预设 · 完整保留标题、列表、代码块与 GFM 表格\n隐私：0 服务器上传，断网也可在浏览器本地渲染`
+      : `Filename: ${entry.exportFilename}\nResolution: Crisp 2x / 3x Retina PNG (plus 1-click Copy PNG)\nStyling: 5 light & dark presets preserving headings, lists, code, and GFM tables\nPrivacy: Zero server upload — rendered 100% inside your browser`,
+  };
   const content: ToolPageContentData = {
     eyebrow: zh ? "使用方式" : "How it works",
     howTitle: copy.howTitle,
     facts: copy.facts,
     steps: copy.steps,
     useCases: copy.useCases,
+    exampleType: "markdown",
+    examples: copy.examples && copy.examples.length > 0 ? copy.examples : [fallbackExample],
     limitations: copy.limitations,
     privacy: zh
       ? "转换与 PNG 渲染全部在你的浏览器本地完成。NavoKit 不会上传、存储或记录你粘贴的 Markdown 内容。"
@@ -74,14 +85,19 @@ export default async function MarkdownUseCasePage({ params }: Props) {
     faqs: copy.faqs,
     related: [
       {
+        title: zh ? "ChatGPT 表格转 Excel (.xlsx)" : "ChatGPT Table to Excel (.xlsx)",
+        description: zh ? "需要可编辑表格？一键把多张 AI 表格导出为多 Sheet 无水印 Excel 工作簿。" : "Need an editable spreadsheet? Export multiple AI tables to multi-sheet .xlsx locally.",
+        href: `/${lang}/tools/chatgpt-table-to-excel`,
+      },
+      {
+        title: zh ? "ChatGPT / DeepSeek 公式转 Word (.docx)" : "ChatGPT & DeepSeek to Word (.docx)",
+        description: zh ? "把含 LaTeX 公式和表格的 AI 回复导出为可编辑原生公式 Word 文档。" : "Export AI replies with editable native Word OMML equations and bordered tables.",
+        href: `/${lang}/tools/chatgpt-to-word`,
+      },
+      {
         title: zh ? "Markdown 转图片（通用版）" : "Markdown to Image (Full Editor)",
         description: zh ? "返回通用 Markdown 转 PNG 编辑器。" : "Open the general-purpose Markdown to PNG converter.",
         href: `/${lang}/tools/markdown-to-image`,
-      },
-      {
-        title: zh ? "AI 社交媒体文案" : "AI Social Post Generator",
-        description: zh ? "为导出的图片卡片起草配套社交文案。" : "Draft an accompanying social post for your exported image card.",
-        href: `/${lang}/tools/ai-social-booster`,
       },
     ],
     ...(linkedPost

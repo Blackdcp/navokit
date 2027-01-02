@@ -1,0 +1,22 @@
+{
+  "id": "ai-text-cleaner",
+  "categoryId": "writing",
+  "categoryName": "写作与去痕",
+  "title": "AI 隐形字符与 Markdown 净化器",
+  "subtitle": "本地 X 光透视零宽空格等 Unicode 隐形字符，一键去除 Markdown 格式符号与密集破折号。",
+  "tags": ["隐形字符", "去Markdown", "诚实边界"],
+  "features": [
+    "精确标出 U+200B、U+00A0、U+FEFF 等隐藏 Unicode 码位",
+    "智能去除 Markdown 星号井号并保留清晰段落层级",
+    "诚实区分字符级杂质与模型统计词频水印"
+  ],
+  "status": "available",
+  "processingNote": "所有字符透视与文本清洗均在你的浏览器本地完成。",
+  "isFeatured": true,
+  "homePriority": 3,
+  "homeAccent": "slate",
+  "homeIcon": "✦",
+  "homePreviewTitle": "Unicode X 光",
+  "homePreviewText": "精准透视隐藏字符并一键去除 Markdown 格式与破折号。",
+  "homePreviewMeta": "零上传 · 诚实边界"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "claude-md-generator",
+  "categoryId": "coding",
+  "categoryName": "Agent Config",
+  "title": "CLAUDE.md & AGENTS.md Generator",
+  "subtitle": "Create matching CLAUDE.md, AGENTS.md, and .cursorrules files from one form, with optional no-filler rules.",
+  "tags": ["CLAUDE.md", "AGENTS.md", ".cursorrules"],
+  "features": [
+    "Exports matching CLAUDE.md, AGENTS.md, and .cursorrules from one profile",
+    "Ready-to-use presets for Next.js, Python, Go, and Rust",
+    "Optional no-filler and strict test-check rules"
+  ],
+  "status": "available",
+  "processingNote": "Instruction files are generated locally inside your browser.",
+  "isFeatured": false,
+  "homePriority": 5,
+  "homeAccent": "slate",
+  "homeIcon": "#",
+  "homePreviewTitle": "3-in-1 Agent Config",
+  "homePreviewText": "Export synchronized CLAUDE.md, AGENTS.md, and .cursorrules locally.",
+  "homePreviewMeta": "Claude Code · Codex · Cursor"
+}

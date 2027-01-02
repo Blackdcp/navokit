@@ -14,7 +14,7 @@ As we cross deep into 2026, the primary consumers of distributed systems are no 
 
 The friction between deterministic APIs and non-deterministic agentic workflows is the defining architectural bottleneck of our time. We are witnessing the death of the endpoint, and the birth of Agentic Microservices.
 
-### The Collapse of the Rigid Contract
+## The Collapse of the Rigid Contract
 
 To understand why REST and GraphQL are failing us, look at the integration lifecycle of a modern autonomous agent. When an agent is tasked with a complex goal—say, "audit the shadow IT spend across three cloud providers and flag anomalous billing patterns"—it encounters a fractured API landscape. 
 
@@ -22,7 +22,7 @@ In a RESTful paradigm, the agent must be pre-programmed (or context-stuffed) wit
 
 This is brittle. An upstream API bumps its version from `v2` to `v3`, renaming `invoiceId` to `invoice_id`, and the entire integration layer shatters. We attempt to fix this with "AI wrappers"—middleware that uses LLMs to translate unstructured intent into structured API calls. But this is a band-aid. It adds immense latency, token cost, and surface area for hallucination. We are forcing a fluid, reasoning engine to communicate through a rigid, unyielding straw.
 
-### Enter the Semantic Contract Protocol (SCP)
+## Enter the Semantic Contract Protocol (SCP)
 
 Agentic Microservices abandon the URL path and the predefined JSON schema. Instead, they communicate via the Semantic Contract Protocol (SCP). 
 
@@ -32,7 +32,7 @@ When a consumer agent needs data or an action performed, it broadcasts a semanti
 
 The Agentic Microservice receives this intent, interprets it against its capability matrix, and responds with a dynamically generated payload tailored to the agent's exact need, along with a confidence score and a lineage trace. There is no `GET /api/v1/spend?days=30&groupBy=team`. There is only intent, negotiation, and execution.
 
-### Architectural Blueprint: REST vs. Agentic Semantic Routing
+## Architectural Blueprint: REST vs. Agentic Semantic Routing
 
 The shift from REST API gateways to Intent Gateways requires a fundamental rewiring of our infrastructure.
 
@@ -60,7 +60,7 @@ In the Agentic Microservices architecture:
 2. **The Capability Registry** replaces the Service Mesh Service Discovery. Services register their capabilities dynamically, updating their semantic footprints in real-time as their underlying models fine-tune.
 3. **Domain Agents** replace microservices. A domain agent is a highly specialized, isolated model with access to specific tools and knowledge graphs. It doesn't execute a specific code path; it reasons over the intent and decides how to fulfill it using its constrained toolset.
 
-### REST vs Agentic Microservices: A Structural Comparison
+## REST vs Agentic Microservices: A Structural Comparison
 
 | Dimension | Traditional Microservices (REST/gRPC) | Agentic Microservices (SCP) |
 | :--- | :--- | :--- |
@@ -72,7 +72,7 @@ In the Agentic Microservices architecture:
 | **Security Paradigm** | Role-Based Access Control (RBAC) | Intent-Based Policy Enforcement (IBPE) |
 | **State Management** | Stateless endpoints | Stateful, multi-turn reasoning traces |
 
-### Self-Healing Negotiations and The Death of Versioning
+## Self-Healing Negotiations and The Death of Versioning
 
 One of the most profound implications of SCP and Agentic Microservices is the obsolescence of API versioning. In the REST paradigm, versioning is a painful, labor-intensive process required to avoid breaking downstream consumers. 
 
@@ -80,13 +80,13 @@ In an agentic architecture, communication is fundamentally a negotiation. If a D
 
 The consuming agent, possessing its own reasoning capabilities, updates its internal context, accepts the negotiation, and proceeds. This is **Self-Healing Topologies** in action. The system adapts to schema drift organically, much like two human engineers negotiating a data format over Slack, but executed in milliseconds without human intervention.
 
-### Intent-Based Policy Enforcement
+## Intent-Based Policy Enforcement
 
 Security in a semantic world cannot rely on simple endpoint blocking. A malicious agent doesn't need to find an SQL injection vulnerability; it simply needs to craft a highly persuasive semantic request that tricks the Domain Agent into yielding unauthorized data (Prompt Injection at the network layer).
 
 This necessitates Intent-Based Policy Enforcement (IBPE). Firewalls of the 2026 era do not inspect packet headers or JSON structures; they analyze the semantic intent of the request against the established organizational policy vector. If a request semantically aligns with "extract bulk user PII," it is flagged and quarantined, regardless of the phrasing used.
 
-### The Engineering Reality
+## The Engineering Reality
 
 Building Agentic Microservices is not simply a matter of putting an LLM in front of a PostgreSQL database. It requires re-engineering the tech stack from the ground up. 
 

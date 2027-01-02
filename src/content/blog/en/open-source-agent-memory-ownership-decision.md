@@ -27,7 +27,7 @@ sources:
 noindex: true
 ---
 
-### TL;DR
+## TL;DR
 
 - Open-source memory gives teams the visibility needed to inspect whether an error stems from ingestion processing or search retrieval.
 - MemOS separates memory processing, retrieval, scheduling, and feedback, providing clear touchpoints for updating guidance when procedures change.

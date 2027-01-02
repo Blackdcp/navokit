@@ -1,0 +1,22 @@
+{
+  "id": "chatgpt-to-word",
+  "categoryId": "writing",
+  "categoryName": "AI 文档导出",
+  "title": "ChatGPT / DeepSeek 公式转 Word (.docx)",
+  "subtitle": "纯前端将 AI 回复里的 LaTeX 公式和表格转为原生可编辑 OMML 公式 Word 文档，免费无水印。",
+  "tags": ["ChatGPT转Word", "DeepSeek转Word", "原生公式"],
+  "features": [
+    "LaTeX 公式直转 Word 原生可编辑 OMML 公式对象",
+    "完整保留表格边框、标题层级、列表与代码块",
+    "纯浏览器本地生成，不限次数、零水印、零上传"
+  ],
+  "status": "available",
+  "processingNote": "所有公式转换与 .docx 打包均在你的浏览器本地完成。",
+  "isFeatured": true,
+  "homePriority": 1,
+  "homeAccent": "blue",
+  "homeIcon": "W",
+  "homePreviewTitle": "原生可编辑公式",
+  "homePreviewText": "把 ChatGPT 与 DeepSeek 公式和表格无损导进 Word。",
+  "homePreviewMeta": "本地 .docx · 零水印"
+}

@@ -1,8 +1,37 @@
 import Image from "next/image";
-import { Clapperboard, FileImage, Shapes, WandSparkles } from "lucide-react";
+import {
+  Braces,
+  Clapperboard,
+  Cpu,
+  FileCode2,
+  FileImage,
+  FileText,
+  Gauge,
+  ScanSearch,
+  Shapes,
+  Sparkles,
+  Table2,
+  WandSparkles,
+  Workflow,
+} from "lucide-react";
 import { productMedia } from "@/lib/productMedia";
 import type { CatalogProduct } from "@/types/catalog";
 import "./catalog.css";
+
+const UTILITY_ICONS = {
+  "markdown-to-image": FileImage,
+  "mermaid-to-image": Workflow,
+  "ai-word-checker": Sparkles,
+  "chatgpt-to-word": FileText,
+  "chatgpt-table-to-excel": Table2,
+  "ai-text-cleaner": ScanSearch,
+  "claude-md-generator": FileCode2,
+  "llm-vram-calculator": Cpu,
+  "claude-limit-calculator": Gauge,
+  "json-to-toon": Braces,
+  "ai-social-booster": WandSparkles,
+  "free-ai-video-generator": Clapperboard,
+} as const;
 
 export function ProductLogo({
   product,
@@ -14,13 +43,7 @@ export function ProductLogo({
   className?: string;
 }) {
   const media = productMedia[product.slug];
-  const UtilityIcon = product.slug === "markdown-to-image"
-    ? FileImage
-    : product.slug === "ai-social-booster"
-      ? WandSparkles
-      : product.slug === "free-ai-video-generator"
-        ? Clapperboard
-        : Shapes;
+  const UtilityIcon = UTILITY_ICONS[product.slug as keyof typeof UTILITY_ICONS] ?? Shapes;
 
   return (
     <span className={`cat-product-logo ${media?.logo ? "cat-product-logo--official" : "cat-product-logo--utility"} ${className}`} style={{ width: size, height: size }}>

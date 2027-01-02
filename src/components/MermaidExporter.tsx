@@ -689,6 +689,7 @@ export default function MermaidExporter({
 
             <textarea
               className="studio-textarea"
+              data-clarity-mask="true"
               aria-labelledby="mermaid-input-label"
               value={code}
               onChange={event => setCode(event.target.value)}

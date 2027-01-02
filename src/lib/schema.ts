@@ -13,7 +13,8 @@ export function siteEntities() {
       {
         "@type": "Organization", "@id": ORGANIZATION_ID,
         name: "NavoKit", url: SITE_URL, logo: `${SITE_URL}/logo.png`, email: SUPPORT_EMAIL,
-        description: "An independent, bilingual technology product discovery and content site. Navigation + tools.",
+        sameAs: ["https://github.com/Blackdcp/navokit"],
+        description: "An independent, bilingual technology product discovery and browser-local utility suite. Navigation + tools.",
         publishingPrinciples: [`${SITE_URL}/en/editorial-policy`, `${SITE_URL}/zh/editorial-policy`],
         correctionsPolicy: `${SITE_URL}/en/editorial-policy#corrections`,
       },
@@ -21,6 +22,14 @@ export function siteEntities() {
         "@type": "WebSite", "@id": WEBSITE_ID,
         name: "NavoKit", url: SITE_URL,
         publisher: { "@id": ORGANIZATION_ID }, inLanguage: ["en", "zh-CN"],
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${SITE_URL}/en/tools?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
     ],
   };
@@ -32,6 +41,64 @@ export function pageIdentity(url: string, lang: "en" | "zh") {
     inLanguage: lang === "zh" ? "zh-CN" : "en",
     isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORGANIZATION_ID },
+  };
+}
+
+export function toolPageSchema({
+  url,
+  lang,
+  name,
+  appName,
+  description,
+  applicationCategory = "UtilitiesApplication",
+  faqs,
+  breadcrumbs,
+}: {
+  url: string;
+  lang: "en" | "zh";
+  name: string;
+  appName: string;
+  description: string;
+  applicationCategory?: "UtilitiesApplication" | "DeveloperApplication" | "BusinessApplication";
+  faqs: Array<{ title: string; text: string }>;
+  breadcrumbs: Array<{ name: string; url: string }>;
+}) {
+  const appId = `${url}#app`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        ...pageIdentity(url, lang),
+        name,
+        description,
+        mainEntity: { "@id": appId },
+        about: { "@id": appId },
+      },
+      {
+        "@type": "WebApplication",
+        "@id": appId,
+        name: appName,
+        url,
+        description,
+        applicationCategory,
+        operatingSystem: "Web",
+        browserRequirements: "Requires JavaScript. Runs 100% locally in modern web browsers.",
+        isAccessibleForFree: true,
+        publisher: { "@id": ORGANIZATION_ID },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: faqs.map(({ title, text }) => ({
+          "@type": "Question",
+          name: title,
+          acceptedAnswer: { "@type": "Answer", text },
+        })),
+      },
+      breadcrumbList(breadcrumbs),
+    ],
   };
 }
 

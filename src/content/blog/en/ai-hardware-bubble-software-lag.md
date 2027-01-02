@@ -12,7 +12,7 @@ The venture capital ecosystem has contracted a severe case of silicon myopia. Wa
 
 The prevailing dogma dictates that if you throw enough FLOPs at a dense transformer, intelligence emerges. This brute-force paradigm is intellectually lazy and economically unsustainable. While hyperscalers burn billions on cooling data centers to train models with hundreds of billions of parameters, the actual algorithmic efficiency of these systems is appalling. We are treating computing power as an infinite resource to pave over architectural inefficiencies. 
 
-### Introducing The Compute-Efficiency Mismatch Index (CEMI)
+## Introducing The Compute-Efficiency Mismatch Index (CEMI)
 
 To quantify this delusion, we need a new framework: **The Compute-Efficiency Mismatch Index (CEMI)**. CEMI measures the delta between the raw theoretical FLOPs provisioned for a workload and the actual, effective FLOPs that contribute to meaningful weight updates or inference generation. 
 
@@ -38,7 +38,7 @@ graph TD
     CostExplosion -.-|The CEMI Gap| HighROI
 ```
 
-### The Bruteforce Tax: Dense Models vs. Sparse Reality
+## The Bruteforce Tax: Dense Models vs. Sparse Reality
 
 The industry's addiction to dense architectures is the primary driver of the CEMI gap. Activating every single parameter for every single token is the computational equivalent of turning on every light in a skyscraper because you need to read a book in the lobby. 
 
@@ -54,7 +54,7 @@ Let's look at the brutal reality of where the compute actually goes when we comp
 
 The table above is an indictment of the current development meta. Startups are raising $100M rounds to buy compute that they will fundamentally waste. The "Legacy Dense" approach is a relic. If your model activates 175 billion parameters to answer a query about the weather, your architecture is broken, regardless of how many GPUs you have clustered.
 
-### The Real Moat: Hardware-Aware Routing and Kernel Sorcery
+## The Real Moat: Hardware-Aware Routing and Kernel Sorcery
 
 The next era of AI dominance will not belong to the companies with the biggest checkbooks; it will belong to the companies with the most ruthless systems engineers. The true competitive advantage lies in **hardware-aware routing** and bespoke kernel optimization.
 
@@ -62,11 +62,11 @@ We are talking about pushing past the generic abstractions of PyTorch and deep d
 
 When you implement intelligent batching, speculative decoding, and highly tuned FlashAttention variants, you are effectively minting free compute. You don't need another cluster of H100s if you can squeeze 3x the throughput out of the A100s you already have through sheer engineering hostility toward inefficiency.
 
-### The Memory Wall and The Cache Crisis
+## The Memory Wall and The Cache Crisis
 
 Beyond FLOPs, we are slamming into the Memory Wall at terminal velocity. The von Neumann bottleneck is exposing the fraudulence of raw compute metrics. High Bandwidth Memory (HBM) is fantastic, but treating it like an infinite cache is programmatic malpractice. The Key-Value (KV) cache scaling problem during long-context inference is a prime example. We see engineers throwing more H100s at the problem, attempting to parallelize context windows across massive tensor parallel groups, when techniques like PageAttention and RadixAttention can dramatically reduce memory fragmentation and increase batch sizes without adding a single extra GPU.
 
-### The Inevitable Correction
+## The Inevitable Correction
 
 The GPU hoarding phase is ending. We are approaching the asymptotic limit of what brute-force scaling can achieve before the energy requirements and thermal realities break the underlying business models. The companies that survive the popping of this hardware bubble will be those that treated compute as a precious, finite resource. 
 

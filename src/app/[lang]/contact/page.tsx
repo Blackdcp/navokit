@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import SiteInformationPage from "@/components/submission/SiteInformationPage";
-import { localizedCanonical, siteSocialMetadata, SUPPORT_EMAIL } from "@/lib/site";
+import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
+import { localizedCanonical, SITE_URL, siteSocialMetadata, SUPPORT_EMAIL } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "联系 NavoKit" : "Contact NavoKit";
-  const description = lang === "zh" ? "通过邮件或表单向 NavoKit 推荐新产品、补充官方来源、更正过时页面信息，或反馈工具与网站的使用问题，我们将在人工核对后尽快处理。" : "Suggest a new product, share a source, correct information, or report a problem with NavoKit.";
+  const description = lang === "zh" ? "通过邮件或表单向 NavoKit 推荐新产品、补充官方来源、更正过时页面信息，或反馈工具与网站的使用问题，我们将在人工核对后尽快处理。" : "Suggest a new tech product, share official sources, correct outdated details, or report an issue with NavoKit tools and guides for manual review.";
   return {
     title,
     description,
@@ -30,6 +31,15 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
     { title: "Report an issue", text: "A page or tool is not working as expected? Share the page URL, browser, and steps that led to the issue.", href: emailLink("NavoKit website issue"), action: "Report an issue" },
   ];
 
+  const pageUrl = `${SITE_URL}/${lang}/contact`;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "ContactPage", ...pageIdentity(pageUrl, lang), name: zh ? "联系 NavoKit" : "Contact NavoKit" },
+      breadcrumbList([{ name: "NavoKit", url: `${SITE_URL}/${lang}` }, { name: zh ? "联系我们" : "Contact", url: pageUrl }]),
+    ],
+  };
+
   return (
     <SiteInformationPage
       lang={lang}
@@ -37,6 +47,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
       title={zh ? "一个新发现，或一条改进建议。" : "A new discovery, or a way to improve."}
       lead={zh ? "推荐值得尝试的产品，帮助我们把信息做得更准确。选择下面的入口，我们会根据收到的内容跟进。" : "Share something worth trying, or help make the information more useful. Choose the right route below so we have the context to follow up."}
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <div className="information-cards">
         {cards.map((card, index) => <section className="information-card" key={card.title}>
           <span>0{index + 1}</span><h2>{card.title}</h2><p>{card.text}</p>

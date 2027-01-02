@@ -31,6 +31,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
+      url: `${SITE_URL}/${lang}/tools/ai-social-booster`,
       type: "website",
       images: [
         {

@@ -34,7 +34,7 @@ noindex: true
 > [!NOTE]
 > **Reprint Attribution**: This article is reprinted under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Originally published by [T Salon Editorial](https://www.tsalon.tech/en/about/) at [T Salon](https://www.tsalon.tech/en/articles/agent-memory-out-of-date/).
 
-### TL;DR
+## TL;DR
 - **Keeping both the original and updated date is not enough**: the agent still needs to know which one applies to the current task.
 - **Metadata separates signal from noise**: attributes such as source, approval status, and effective time separate an approved plan from an old draft or an open question.
 - **A correction only counts once the next answer changes**: the memory payload reaching the model must be verified after any update or invalidation.

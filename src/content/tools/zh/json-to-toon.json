@@ -1,0 +1,22 @@
+{
+  "id": "json-to-toon",
+  "categoryId": "coding",
+  "categoryName": "开发者工具",
+  "title": "JSON 转 TOON 省 Token 转换器",
+  "subtitle": "浏览器本地实现 JSON 与 TOON 双向无损互转，实时测算提示词 Token 节省百分比。",
+  "tags": ["JSON转TOON", "省Token", "开发者工具"],
+  "features": [
+    "支持 JSON 与 TOON 双向无损转换与类型校验",
+    "均匀对象数组自动压缩为单表头紧凑格式",
+    "实时测算字符体积与估算 LLM Token 节省率"
+  ],
+  "status": "available",
+  "processingNote": "JSON 与 TOON 解析完全在你的浏览器本地运行。",
+  "isFeatured": false,
+  "homePriority": 8,
+  "homeAccent": "slate",
+  "homeIcon": "{}",
+  "homePreviewTitle": "压低 JSON Token",
+  "homePreviewText": "将重复键名的 JSON 数组转为紧凑 TOON 格式。",
+  "homePreviewMeta": "JSON ↔ TOON · 实时省量"
+}

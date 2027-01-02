@@ -9,7 +9,7 @@ import { getCatalogProduct, getPricingLabel, getProductCategories, getProductHre
 import { getCategoryHref } from "@/lib/categoryRoutes";
 import { getAlternativeEligibleSlugs, getAlternativesForProduct, getAlternativesHref, getComparisonHref, getComparisonsForProduct } from "@/lib/comparisons";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
-import { clampMetaTitle, localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
+import { clampMetaDescription, clampMetaTitle, localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
 import type { Locale } from "@/types/catalog";
 import "@/components/catalog/catalog.css";
 import "@/components/catalog/category-pages.css";
@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     68,
   );
   const description = zh
-    ? `浏览与 ${product.name} 同属相关分类的 ${alternatives.length} 款高关注替代工具，按支持平台、定价模式、适用场景与官方来源逐一对比选择。`
-    : `Compare ${alternatives.length} verified alternatives to ${product.name} across platforms, pricing models, and use cases on NavoKit.`;
+    ? clampMetaDescription(`浏览与 ${product.name} 同属相关分类的 ${alternatives.length} 款经过核验的同类替代工具，系统对比支持平台、免费与付费定价模式、核心功能边界、适用人群与官方直达来源，帮你快速完成选型决策。`, 158)
+    : `Compare ${alternatives.length} verified alternatives to ${product.name} on NavoKit. Review platforms, free and paid tiers, practical use cases, and official links.`;
   const path = `/alternatives/${slug}`;
   return {
     title,

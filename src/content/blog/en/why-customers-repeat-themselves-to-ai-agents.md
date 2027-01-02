@@ -19,7 +19,7 @@ author: Black
 noindex: true
 ---
 
-### TL;DR
+## TL;DR
 
 - Routing an issue to a specialist agent is not enough if the receiving agent lacks the customer's prior context.
 - MemOS Cloud organizes memory around a stable customer user_id across conversations, distinguishing sources via agent_id.

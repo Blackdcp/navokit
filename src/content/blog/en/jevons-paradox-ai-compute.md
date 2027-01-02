@@ -20,7 +20,7 @@ Fast forward to the current decade, and Silicon Valley is falling into the exact
 
 This is fundamentally backwards. The optimization of inference is the match that ignites the powder keg of compute demand. We are staring down the barrel of the AI Jevons Paradox.
 
-### The Latency-Elasticity Demand Curve
+## The Latency-Elasticity Demand Curve
 
 To understand why compute demand is about to violently decouple from historical hardware scaling laws, we need a new mental model. Let's introduce **The Latency-Elasticity Demand Curve**. 
 
@@ -51,7 +51,7 @@ graph LR
 
 At near-zero cost, we no longer optimize for API call efficiency. Instead, we trade cheap compute for higher intelligence. Why rely on a zero-shot prompt when you can spawn a background swarm of 500 subagents to aggressively debate a problem, generate 10,000 synthetic test cases, compile code, execute it, read the stack traces, and self-correct over 400 iterations?
 
-### Agentic Autonomy Loops: The Infinite Sink
+## Agentic Autonomy Loops: The Infinite Sink
 
 The defining characteristic of the next wave of AI isn't better foundational intelligence; it's agentic looping. When developers build autonomous systems, they rely on architectures like Tree of Thoughts (ToT), self-reflection, and massive parallel sampling.
 
@@ -69,7 +69,7 @@ What used to be a single 500-token API call is now a deeply nested, recursive fr
 
 The table above illustrates the catastrophic scaling vector. A 100x reduction in API cost does not result in a 99% savings on the bill. It unlocks workloads that demand a 10,000x increase in volume. The elasticity coefficient is >1. 
 
-### The Illusion of Optimization
+## The Illusion of Optimization
 
 Hardware providers and model builders are locked in an aggressive race to the bottom on price. FlashAttention, continuous batching, speculative decoding, and fp8 quantization are all driving down the cost of serving a single token. 
 

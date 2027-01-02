@@ -12,7 +12,8 @@ export interface ComparisonCopy {
   faqs: ComparisonFaq[];
 }
 
-export interface ComparisonPair {
+export interface ProductComparisonPair {
+  kind?: "product";
   id: string;
   leftSlug: string;
   rightSlug: string;
@@ -21,7 +22,218 @@ export interface ComparisonPair {
   zh: ComparisonCopy;
 }
 
-export const COMPARISON_PAIRS: ComparisonPair[] = [
+export interface ModelSpecRow {
+  labelEn: string;
+  labelZh: string;
+  leftEn: string;
+  leftZh: string;
+  rightEn: string;
+  rightZh: string;
+}
+
+export interface ModelComparisonPair {
+  kind: "model";
+  id: string;
+  verifiedAt: string;
+  left: { name: string; vendor: string; officialUrl: string };
+  right: { name: string; vendor: string; officialUrl: string };
+  relatedToolSlug: string;
+  sources: string[];
+  specs: ModelSpecRow[];
+  en: ComparisonCopy;
+  zh: ComparisonCopy;
+}
+
+export type ComparisonPair = ProductComparisonPair | ModelComparisonPair;
+
+export const MODEL_COMPARISONS: ModelComparisonPair[] = [
+  {
+    kind: "model",
+    id: "opus-5-6-vs-sonnet-5-6",
+    verifiedAt: "2027-01-02",
+    left: { name: "Claude Opus 5.6", vendor: "Anthropic", officialUrl: "https://www.anthropic.com/claude" },
+    right: { name: "Claude Sonnet 5.6", vendor: "Anthropic", officialUrl: "https://www.anthropic.com/claude" },
+    relatedToolSlug: "claude-limit-calculator",
+    sources: ["https://www.anthropic.com/claude", "https://www.anthropic.com/pricing"],
+    specs: [
+      { labelEn: "API Input Price", labelZh: "API 输入价格", leftEn: "$4.00 / 1M tokens", leftZh: "$4.00 / 百万 Token", rightEn: "$2.00 / 1M tokens", rightZh: "$2.00 / 百万 Token" },
+      { labelEn: "API Output Price", labelZh: "API 输出价格", leftEn: "$20.00 / 1M tokens", leftZh: "$20.00 / 百万 Token", rightEn: "$10.00 / 1M tokens", rightZh: "$10.00 / 百万 Token" },
+      { labelEn: "Prompt Cache Read", labelZh: "提示词缓存读取", leftEn: "$0.20 / 1M tokens", leftZh: "$0.20 / 百万 Token", rightEn: "$0.10 / 1M tokens", rightZh: "$0.10 / 百万 Token" },
+      { labelEn: "Context Window", labelZh: "上下文窗口", leftEn: "1,000,000 tokens", leftZh: "100 万 Token", rightEn: "1,000,000 tokens", rightZh: "100 万 Token" },
+      { labelEn: "Max Output", labelZh: "最大输出长度", leftEn: "128,000 tokens", leftZh: "128,000 Token", rightEn: "128,000 tokens", rightZh: "128,000 Token" },
+      { labelEn: "Batch API Discount", labelZh: "批处理 API 折扣", leftEn: "50% off input & output", leftZh: "输入与输出均享 5 折", rightEn: "50% off input & output", rightZh: "输入与输出均享 5 折" },
+    ],
+    en: {
+      verdict: "Claude Opus 5.6 ($4/$20 per 1M tokens) and Claude Sonnet 5.6 ($2/$10 per 1M tokens) share the same 1M-token context window, 128K max output, and adaptive thinking. Sonnet 5.6 costs half as much per token and handles everyday coding and writing well. Opus 5.6 earns its 2x price on hard system architecture reviews, tricky bugs, and high-stakes decisions.",
+      chooseAIf: [
+        "You are tackling complex multi-file refactors, hard-to-trace bugs, or high-stakes architecture reviews.",
+        "Getting the right answer on the first try matters more than paying 2x per token.",
+      ],
+      chooseBIf: [
+        "You run frequent Claude Code edits, routine feature work, or API pipelines where cutting token costs in half ($2/$10) adds up fast.",
+        "You want your Claude Pro or Max weekly limit to stretch roughly twice as far.",
+      ],
+      faqs: [
+        { question: "How much more expensive is Claude Opus 5.6 than Sonnet 5.6?", answer: "Opus 5.6 costs exactly twice as much per token on the API: $4.00 input / $20.00 output per 1M tokens vs. $2.00 input / $10.00 output for Sonnet 5.6. Prompt cache reads are $0.20 vs. $0.10 per 1M tokens." },
+        { question: "Do both Opus 5.6 and Sonnet 5.6 support a 1M context window?", answer: "Yes. Both models support a 1,000,000-token context window, 128,000 max output tokens, and 50% Batch API discounts." },
+      ],
+    },
+    zh: {
+      verdict: "Claude Opus 5.6（$4 / $20 每百万 Token）与 Sonnet 5.6（$2 / $10 每百万 Token）共享同样的 100 万上下文窗口、128K 最大输出与自适应思考机制。Sonnet 5.6 单价恰好便宜一半，是日常编码与写作的默认主力；Opus 5.6 适合在复杂系统架构审查、疑难排错与高价值深度综合时按需切换。",
+      chooseAIf: [
+        "正在攻克跨文件底层架构重构、棘手根因排错或高风险深度方案评审。",
+        "一次做对的准确率价值远高于 2 倍 Token 成本与略慢的响应时间。",
+      ],
+      chooseBIf: [
+        "日常高频运行 Claude Code 编码、常规功能迭代或生产级 API 流水线，单价减半（$2/$10）复利极明显。",
+        "希望在同样的 Claude Pro / Max 每周限额下跑出约 2 倍的有效对话轮次。",
+      ],
+      faqs: [
+        { question: "Claude Opus 5.6 比 Sonnet 5.6 贵多少？", answer: "API 标价恰好是 2 倍：Opus 5.6 输入 $4 / 输出 $20（每百万 Token），Sonnet 5.6 输入 $2 / 输出 $10；提示词缓存读取分别为 $0.20 与 $0.10。" },
+        { question: "两款模型都支持 100 万上下文吗？", answer: "是的，两者均支持 1,000,000 Token 上下文窗口、128,000 最大输出，且批处理 API 均享 50% 折扣。" },
+      ],
+    },
+  },
+  {
+    kind: "model",
+    id: "gemini-hydrogen-vs-helium",
+    verifiedAt: "2027-01-02",
+    left: { name: "Gemini Hydrogen", vendor: "Google DeepMind", officialUrl: "https://ai.google.dev/gemini-api/docs" },
+    right: { name: "Gemini Helium", vendor: "Google DeepMind", officialUrl: "https://ai.google.dev/gemini-api/docs" },
+    relatedToolSlug: "json-to-toon",
+    sources: ["https://ai.google.dev/gemini-api/docs", "https://ai.google.dev/gemini-api/docs/pricing"],
+    specs: [
+      { labelEn: "Base API Input Price", labelZh: "基础输入定价", leftEn: "$1.50 / 1M tokens", leftZh: "$1.50 / 百万 Token", rightEn: "$1.50 / 1M tokens (same list)", rightZh: "$1.50 / 百万 Token（同标价）" },
+      { labelEn: "Base API Output Price", labelZh: "基础输出定价", leftEn: "$7.50 / 1M tokens", leftZh: "$7.50 / 百万 Token", rightEn: "$7.50 / 1M tokens (~40% fewer tokens used)", rightZh: "$7.50 / 百万 Token（默认输出少 >40%）" },
+      { labelEn: "Shared Context Window", labelZh: "共享上下文窗口", leftEn: "1,048,576 tokens (1M)", leftZh: "1,048,576 Token (1M)", rightEn: "1,048,576 tokens (1M)", rightZh: "1,048,576 Token (1M)" },
+      { labelEn: "Thinking Controls", labelZh: "思考深度档位", leftEn: "Standard tiers", leftZh: "标准档位", rightEn: "5 levels (minimal, low, medium, high, xhigh)", rightZh: "5 档精细可调（minimal 至 xhigh）" },
+      { labelEn: "Agentic Coding Cost", labelZh: "Agent 实战总成本", leftEn: "Baseline (more redundant reads)", leftZh: "基准（存在较多冗余读取）", rightEn: "~20%–30% lower per completed task", rightZh: "单任务实测成本再降约 20%–30%" },
+      { labelEn: "Batch / Flex Tier", labelZh: "批处理与免费层", leftEn: "50% off + AI Studio free tier", leftZh: "5 折批处理 + AI Studio 免费层", rightEn: "50% off + AI Studio free tier", rightZh: "5 折批处理 + AI Studio 免费层" },
+    ],
+    en: {
+      verdict: "Gemini Helium is Google DeepMind's direct mid-December 2026 upgrade over Gemini Hydrogen at the exact same list price ($1.50 input / $7.50 output per 1M tokens, 1M context). Helium writes over 40% fewer output tokens by default, adds a `minimal` thinking level, and improves 256K–1M long-context recall. In practice, switching from Hydrogen to Helium cuts per-task spend by about 20% to 30%.",
+      chooseAIf: [
+        "You have a locked production test suite tuned specifically to Gemini Hydrogen and have not yet finished testing Helium.",
+      ],
+      chooseBIf: [
+        "You are starting a new project or want 20% to 30% lower real-world coding costs at the same per-token price.",
+        "You want flexible speed and depth controls (`minimal` through `xhigh` thinking levels) or stronger recall across 256K–1M tokens.",
+      ],
+      faqs: [
+        { question: "Is Gemini Helium more expensive than Gemini Hydrogen?", answer: "No. Both share the same $1.50 input / $7.50 output per 1M tokens base rate. Helium is usually cheaper in real use because it writes over 40% fewer output tokens per task." },
+        { question: "What is the biggest practical upgrade in Gemini Helium?", answer: "Better token efficiency and cleaner tool use: 5 thinking levels (including `minimal` for fast, high-volume calls), fewer redundant file reads, and higher accuracy across 256K–1M long contexts." },
+      ],
+    },
+    zh: {
+      verdict: "Gemini Helium 是 Google DeepMind 于 2026 年 12 月中旬推出的 Hydrogen 直接升级版，两者保持完全相同的 API 标价（输入 $1.50 / 输出 $7.50 每百万 Token，共享 1M 上下文）。但由于 Helium 默认输出 Token 减少超 40%、新增 `minimal` 到 `xhigh` 共 5 档思考控制并大幅提升 256K–1M 长上下文检索精度，实战单任务成本反而比 Hydrogen 低约 20%–30%。",
+      chooseAIf: [
+        "生产环境已有严格锁定 Hydrogen 输出分布的评测基线，尚未完成 Helium 回归验证。",
+      ],
+      chooseBIf: [
+        "新项目选型或希望在同等标价下将 Agent 编码与多步子代理的实际账单压低 20%–30%。",
+        "需要从 `minimal`（极速低延迟）到 `xhigh`（深度推理）的精细档位控制，以及更稳的百万上下文检索能力。",
+      ],
+      faqs: [
+        { question: "Gemini Helium 比 Hydrogen 贵吗？", answer: "不贵，两者标价完全相同（输入 $1.50 / 输出 $7.50 每百万 Token），而且 Helium 输出更精简，实际完成同一任务的费用更低。" },
+        { question: "从 Hydrogen 切到 Helium 最明显的体感变化是什么？", answer: "无谓的重复读文件和冗余输出大幅减少，新增 `minimal` 档位适合高并发轻量任务，256K–1M 长上下文导航准确度明显跃升。" },
+      ],
+    },
+  },
+  {
+    kind: "model",
+    id: "gpt-6-3-astra-vs-opus-5-6",
+    verifiedAt: "2027-01-02",
+    left: { name: "GPT-6.3 Astra", vendor: "OpenAI", officialUrl: "https://openai.com/api/pricing/" },
+    right: { name: "Claude Opus 5.6", vendor: "Anthropic", officialUrl: "https://www.anthropic.com/pricing" },
+    relatedToolSlug: "claude-md-generator",
+    sources: ["https://openai.com/api/pricing/", "https://www.anthropic.com/pricing"],
+    specs: [
+      { labelEn: "API Input Price", labelZh: "API 输入价格", leftEn: "$8.00 / 1M tokens", leftZh: "$8.00 / 百万 Token", rightEn: "$4.00 / 1M tokens", rightZh: "$4.00 / 百万 Token" },
+      { labelEn: "API Output Price", labelZh: "API 输出价格", leftEn: "$40.00 / 1M tokens", leftZh: "$40.00 / 百万 Token", rightEn: "$20.00 / 1M tokens", rightZh: "$20.00 / 百万 Token" },
+      { labelEn: "Context Window", labelZh: "上下文窗口", leftEn: "~1.05M total (~922K input)", leftZh: "约 105 万（输入约 92.2 万）", rightEn: "1,000,000 tokens (128K out)", rightZh: "100 万（最大输出 128K）" },
+      { labelEn: "Native Modalities", labelZh: "原生多模态能力", leftEn: "Text, image, audio & video", leftZh: "文本、图像、音频与视频原生理解", rightEn: "Text, vision & PDFs", rightZh: "文本、视觉与 PDF 文档" },
+      { labelEn: "Long-Horizon Runs", labelZh: "长时自主运行", leftEn: "Persistent agent mode (up to 24h)", leftZh: "支持 Persistent 长时模式（最长 24h）", rightEn: "Always-on adaptive thinking + Claude Code", rightZh: "自适应思考 + Claude Code 深度协同" },
+    ],
+    en: {
+      verdict: "GPT-6.3 Astra ($8/$40 per 1M) and Claude Opus 5.6 ($4/$20 per 1M) are the top December 2026 flagships. GPT-6.3 Astra leads on native audio and video understanding plus multi-hour persistent agent runs. Claude Opus 5.6 costs half as much per token on the API and fits tightly with Claude Code for large-repo engineering.",
+      chooseAIf: [
+        "Your work needs native audio and video understanding alongside coding and reasoning.",
+        "You run long autonomous tasks (up to 24 hours in persistent mode) inside OpenAI's Codex and API ecosystem.",
+      ],
+      chooseBIf: [
+        "You want top-tier coding, writing, and system design at half the API token price ($4/$20 vs. $8/$40).",
+        "Your team already uses Claude Code, CLAUDE.md workflows, and Anthropic prompt caching ($0.20/1M reads).",
+      ],
+      faqs: [
+        { question: "How do GPT-6.3 Astra and Claude Opus 5.6 compare on API pricing?", answer: "Claude Opus 5.6 lists at $4.00 input / $20.00 output per 1M tokens, which is exactly half of GPT-6.3 Astra's $8.00 input / $40.00 output rate." },
+        { question: "Which model supports native audio and video inputs?", answer: "GPT-6.3 Astra handles native text, image, audio, and video inputs. Claude Opus 5.6 focuses on text, code, images, and PDFs." },
+      ],
+    },
+    zh: {
+      verdict: "GPT-6.3 Astra（$8 / $40 每百万 Token）与 Claude Opus 5.6（$4 / $20 每百万 Token）是 2026 年底的两大旗舰对手。GPT-6.3 Astra 的核心护城河在于原生音视频多模态与最长 24 小时的 Persistent 长时自主运行；Claude Opus 5.6 则以一半的 API 单价提供顶级代码架构与文档推理能力，并与 Claude Code 生态深度咬合。",
+      chooseAIf: [
+        "业务强依赖原生音频、视频与复杂工程图纸的多模态联合理解。",
+        "需要在 Codex / OpenAI 生态下执行多小时持续推进的 Persistent 自主工程任务。",
+      ],
+      chooseBIf: [
+        "希望以一半的 API 单价（$4/$20 vs $8/$40）获取旗舰级代码审查、系统设计与长文综合质量。",
+        "团队深度使用 Claude Code、CLAUDE.md 规范以及 $0.20/1M 的低价提示词缓存。",
+      ],
+      faqs: [
+        { question: "GPT-6.3 Astra 和 Claude Opus 5.6 的 API 价格差多少？", answer: "Claude Opus 5.6 标价（$4 输入 / $20 输出）恰好是 GPT-6.3 Astra（$8 输入 / $40 输出）的一半。" },
+        { question: "两款旗舰的上下文窗口有多大？", answer: "两者都在百万级别：GPT-6.3 Astra 约 105 万总上下文（约 92.2 万输入），Claude Opus 5.6 为 100 万上下文（128K 最大输出）。" },
+      ],
+    },
+  },
+  {
+    kind: "model",
+    id: "claude-max-vs-ultra",
+    verifiedAt: "2027-01-02",
+    left: { name: "Claude Max ($100/mo)", vendor: "Anthropic", officialUrl: "https://claude.ai/pricing" },
+    right: { name: "Claude Ultra ($200/mo)", vendor: "Anthropic", officialUrl: "https://claude.ai/pricing" },
+    relatedToolSlug: "claude-limit-calculator",
+    sources: ["https://claude.ai/pricing", "https://www.anthropic.com/pricing"],
+    specs: [
+      { labelEn: "Monthly Price", labelZh: "月订阅费用", leftEn: "$100 / month", leftZh: "$100 / 月", rightEn: "$200 / month (formerly Max 20x)", rightZh: "$200 / 月（原 Max 20x 档位）" },
+      { labelEn: "Weekly Usage Multiplier", labelZh: "每周上限倍数", leftEn: "5x Claude Pro baseline", leftZh: "Claude Pro 基准的 5 倍", rightEn: "10x Claude Pro baseline", rightZh: "Claude Pro 基准的 10 倍" },
+      { labelEn: "5-Hour Rolling Window", labelZh: "5 小时滚动窗口限制", leftEn: "5x Pro limit (still enforced)", leftZh: "Pro 的 5 倍（仍会触发 5h 限流）", rightEn: "Removed for verified accounts", rightZh: "已验证账号完全取消 5 小时限流" },
+      { labelEn: "Included API Credits", labelZh: "附赠 API 平台额度", leftEn: "$100 / month", leftZh: "$100 / 月", rightEn: "$200 / month", rightZh: "$200 / 月" },
+      { labelEn: "Shared Across Surfaces", labelZh: "共享使用端", leftEn: "Web, Mobile, Desktop & Claude Code", leftZh: "网页、移动端、桌面端与 Claude Code 共用", rightEn: "Web, Mobile, Desktop & Claude Code", rightZh: "网页、移动端、桌面端与 Claude Code 共用" },
+    ],
+    en: {
+      verdict: "Claude Max ($100/mo) gives 5x Pro usage on both 5-hour and weekly limits plus $100 in API credits. That is plenty for most full-time developers mixing Sonnet 5.6 and Opus 5.6. Claude Ultra ($200/mo) doubles weekly capacity to 10x and API credits to $200, and removes the 5-hour session cap for verified accounts so long coding days never stall mid-sprint.",
+      chooseAIf: [
+        "You hit Pro limits every day in Claude Code, but 5x capacity covers your normal workdays without mid-afternoon lockouts.",
+        "You use Sonnet 5.6 for routine edits and save Opus 5.6 for hard architecture and review tasks.",
+      ],
+      chooseBIf: [
+        "You run long, non-stop Opus 5.6 and Claude Code sessions where a 5-hour lockout costs more than $100/mo in broken focus.",
+        "You already spend close to $200/mo on Anthropic API credits and want 10x weekly subscription access included.",
+      ],
+      faqs: [
+        { question: "Does Claude Ultra really have no 5-hour usage limit?", answer: "Yes, for verified accounts. Anthropic removes the 5-hour rolling session cap on Claude Ultra, so you can keep working until you reach your 10x weekly limit." },
+        { question: "How can I check whether Max or Ultra fits my actual Claude Code hours?", answer: "Use NavoKit's free browser-local Claude Weekly Limit Calculator to test your daily turns, context size, and Opus vs. Sonnet mix." },
+      ],
+    },
+    zh: {
+      verdict: "Claude Max（$100/月）提供 5 倍于 Pro 的 5 小时与每周额度及 $100 API 额度，已足够覆盖大多数将 Sonnet 5.6 与 Opus 5.6 搭配使用的全职开发者。Claude Ultra（$200/月）除了将每周上限翻倍到 10x、API 额度升至 $200 外，最值钱的差异是为已验证账号彻底取消 5 小时滚动会话锁，杜绝全天高强度编码中途被强制中断。",
+      chooseAIf: [
+        "Pro 额度每天都不够用，但升到 5 倍后配合 Sonnet 5.6 主力 + Opus 5.6 复核已很少触顶。",
+        "追求更高的日常开发性价比，不需要连续 6–8 小时不间断跑满 Opus 5.6。",
+      ],
+      chooseBIf: [
+        "每天连续数小时重度跑 Claude Code / 多 Agent 任务，下午突然弹 5 小时冷却锁的隐性时间损失远超 $100。",
+        "你本来每月就会消耗接近 $200 的 Anthropic API 额度，希望顺带把 10x 周额度收入囊中。",
+      ],
+      faqs: [
+        { question: "Claude Ultra 真的没有 5 小时限流了吗？", answer: "根据官方规则，已验证账号的 Claude Ultra 取消了 5 小时滚动窗口限制，只要总消耗未触及 10x 每周上限即可连续使用不中断。" },
+        { question: "怎么快速测算自己该买 Pro、Max 还是 Ultra？", answer: "可直接打开站内免费的「Claude 限额与套餐计算器」，输入你的每日提问轮次、上下文重量和 Opus 占比即可测出适配档位。" },
+      ],
+    },
+  },
+];
+
+export const COMPARISON_PAIRS: ProductComparisonPair[] = [
   {
     id: "aqua-voice-vs-willow-voice",
     leftSlug: "aqua-voice",
@@ -385,18 +597,37 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
 ];
 
 export function getComparisons(): ComparisonPair[] {
+  return [...MODEL_COMPARISONS, ...COMPARISON_PAIRS];
+}
+
+export function getProductComparisons(): ProductComparisonPair[] {
   return COMPARISON_PAIRS;
 }
 
-export function getComparison(id: string): ComparisonPair | undefined {
-  return COMPARISON_PAIRS.find(item => item.id === id);
+export function getModelComparisons(): ModelComparisonPair[] {
+  return MODEL_COMPARISONS;
 }
 
-export function getComparisonsForProduct(slug: string): ComparisonPair[] {
+export function getComparison(id: string): ComparisonPair | undefined {
+  return getComparisons().find(item => item.id === id);
+}
+
+export function getBalancedRelatedComparisons(currentId: string, count = 4): ComparisonPair[] {
+  const all = getComparisons();
+  const idx = all.findIndex(item => item.id === currentId);
+  if (idx === -1) return all.slice(0, count);
+  const out: ComparisonPair[] = [];
+  for (let step = 1; step < all.length && out.length < count; step += 1) {
+    out.push(all[(idx + step) % all.length]);
+  }
+  return out;
+}
+
+export function getComparisonsForProduct(slug: string): ProductComparisonPair[] {
   return COMPARISON_PAIRS.filter(item => item.leftSlug === slug || item.rightSlug === slug);
 }
 
-export function getComparisonsForCategory(categoryId: ProductCategoryId): ComparisonPair[] {
+export function getComparisonsForCategory(categoryId: ProductCategoryId): ProductComparisonPair[] {
   return COMPARISON_PAIRS.filter(item => item.categoryId === categoryId);
 }
 

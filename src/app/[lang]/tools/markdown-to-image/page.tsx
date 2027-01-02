@@ -23,6 +23,7 @@ export async function generateMetadata({
     openGraph: {
       title: dict.tools.chatExporter.meta.title,
       description: dict.tools.chatExporter.meta.description,
+      url: `${SITE_URL}/${resolvedParams.lang}/tools/markdown-to-image`,
       type: "website",
       images: [
         {

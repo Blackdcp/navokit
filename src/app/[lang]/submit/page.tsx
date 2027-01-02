@@ -5,7 +5,8 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SubmissionForm from "@/components/submission/SubmissionForm";
 import { getSubmissionEmailConfig } from "@/components/submission/delivery";
-import { localizedCanonical, siteSocialMetadata } from "@/lib/site";
+import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
+import { localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
 import "./submission.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
@@ -27,8 +28,18 @@ export default async function SubmitPage({ params }: { params: Promise<{ lang: "
     ? ["有明确用途，或让人眼前一亮的交互", "提供可访问的官网、演示或开源仓库", "说明当前状态：可用、测试中或等待名单"]
     : ["A clear use or a distinctive way of getting things done", "An accessible official website, demo, or repository", "Its current status: available, beta, or waitlist"];
 
+  const pageUrl = `${SITE_URL}/${lang}/submit`;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", ...pageIdentity(pageUrl, lang), name: zh ? "提交产品 · NavoKit" : "Submit a product · NavoKit" },
+      breadcrumbList([{ name: "NavoKit", url: `${SITE_URL}/${lang}` }, { name: zh ? "提交产品" : "Submit a product", url: pageUrl }]),
+    ],
+  };
+
   return (
     <div className="site-shell submission-shell">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <SiteHeader lang={lang} />
       <main className="marketing-container submission-page">
         <Link href={`/${lang}/tools`} className="submission-back"><ArrowLeft size={15} />{zh ? "返回产品库" : "Back to products"}</Link>

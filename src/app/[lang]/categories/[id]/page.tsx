@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = zh ? `${category.name}产品与工具 | NavoKit` : `${category.name} products & tools | NavoKit`;
   const description = clampMetaDescription(
     zh
-      ? `${category.description}浏览 NavoKit 收录的${category.name}产品，比较用途、平台与使用条件，并查看官方来源。`
+      ? `${category.description}在 NavoKit 集中浏览该分类下经过人工核验的新锐 AI 与效率产品，逐项对比支持平台、免费与付费定价模式、适用场景、同类替代方案与官方原始来源链接。`
       : `${category.description} Browse ${category.name.toLowerCase()} tools on NavoKit, compare platforms and pricing, and check official sources.`,
     158,
   );

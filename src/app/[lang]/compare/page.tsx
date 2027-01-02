@@ -5,7 +5,14 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ProductLogo from "@/components/catalog/ProductLogo";
 import { getCatalogProduct } from "@/lib/catalog";
-import { getAlternativeEligibleSlugs, getAlternativesHref, getComparisonHref, getComparisons } from "@/lib/comparisons";
+import {
+  getAlternativeEligibleSlugs,
+  getAlternativesHref,
+  getComparisonHref,
+  getComparisons,
+  getModelComparisons,
+  getProductComparisons,
+} from "@/lib/comparisons";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
 import { localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
 import type { Locale } from "@/types/catalog";
@@ -19,11 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   const zh = lang === "zh";
   const title = zh
-    ? "产品对比与替代方案总览 | NavoKit"
-    : "Product Comparisons & Alternatives Directory | NavoKit";
+    ? "AI 模型、订阅套餐与产品对比总览 | NavoKit"
+    : "AI Models, Plans & Product Comparisons Directory | NavoKit";
   const description = zh
-    ? "基于官方公开资料整理的热门 AI 与效率产品双品对比及同类替代方案，按支持平台、定价模式与适用场景快速决策。"
-    : "Browse side-by-side product comparisons and verified alternatives on NavoKit. Compare platforms, pricing models, and documented use cases.";
+    ? "基于官方公开定价与文档整理的 2026–2027 旗舰 AI 模型（Opus 5.6、Sonnet 5.6、Gemini Helium、GPT-6.3 Astra）、Claude 套餐与新锐产品双品对比及替代方案。"
+    : "Compare verified AI models (Opus 5.6 vs Sonnet 5.6, Gemini Hydrogen vs Helium, Claude Max vs Ultra) alongside side-by-side products and alternatives.";
   return {
     title,
     description,
@@ -35,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CompareIndexPage({ params }: Props) {
   const { lang } = await params;
   const zh = lang === "zh";
-  const comparisons = getComparisons();
+  const allComparisons = getComparisons();
+  const modelComparisons = getModelComparisons();
+  const productComparisons = getProductComparisons();
   const alternativeSlugs = getAlternativeEligibleSlugs();
   const url = `${SITE_URL}/${lang}/compare`;
 
@@ -45,18 +54,26 @@ export default async function CompareIndexPage({ params }: Props) {
       {
         "@type": "CollectionPage",
         ...pageIdentity(url, lang),
-        name: zh ? "产品对比与替代方案" : "Product Comparisons & Alternatives",
+        name: zh ? "AI 模型与产品对比总览" : "AI Model & Product Comparisons",
         description: zh
-          ? "按产品、平台与定价模式对比同类科技与 AI 工具。"
-          : "Side-by-side comparisons and alternatives for emerging technology and AI tools.",
+          ? "按官方定价、上下文窗口、平台覆盖与适用边界对比主流 AI 模型、订阅套餐与科技产品。"
+          : "Side-by-side comparisons of frontier AI models, subscription tiers, and emerging tools.",
         mainEntity: { "@id": `${url}#comparisons` },
       },
       {
         "@type": "ItemList",
         "@id": `${url}#comparisons`,
-        name: zh ? "产品对比列表" : "Product comparisons",
-        numberOfItems: comparisons.length,
-        itemListElement: comparisons.map((pair, index) => {
+        name: zh ? "对比列表" : "Comparisons list",
+        numberOfItems: allComparisons.length,
+        itemListElement: allComparisons.map((pair, index) => {
+          if (pair.kind === "model") {
+            return {
+              "@type": "ListItem",
+              position: index + 1,
+              name: `${pair.left.name} vs ${pair.right.name}`,
+              url: `${SITE_URL}${getComparisonHref(pair.id, lang)}`,
+            };
+          }
           const left = getCatalogProduct(lang, pair.leftSlug);
           const right = getCatalogProduct(lang, pair.rightSlug);
           return {
@@ -70,7 +87,7 @@ export default async function CompareIndexPage({ params }: Props) {
       breadcrumbList([
         { name: "NavoKit", url: `${SITE_URL}/${lang}` },
         { name: zh ? "产品库" : "Products", url: `${SITE_URL}/${lang}/tools` },
-        { name: zh ? "产品对比" : "Comparisons", url },
+        { name: zh ? "对比" : "Comparisons", url },
       ]),
     ],
   };
@@ -83,24 +100,42 @@ export default async function CompareIndexPage({ params }: Props) {
         <nav className="cat-breadcrumb" aria-label={zh ? "面包屑导航" : "Breadcrumb"}>
           <Link href={`/${lang}`}>NavoKit</Link><span aria-hidden="true">/</span>
           <Link href={`/${lang}/tools`}>{zh ? "产品库" : "Products"}</Link><span aria-hidden="true">/</span>
-          <span aria-current="page">{zh ? "产品对比" : "Comparisons"}</span>
+          <span aria-current="page">{zh ? "对比" : "Comparisons"}</span>
         </nav>
 
         <header className="cat-page-heading">
-          <h1>{zh ? "产品对比与同类替代方案" : "Product Comparisons & Alternatives"}</h1>
+          <h1>{zh ? "AI 模型、订阅套餐与产品对比" : "AI Model, Plan & Product Comparisons"}</h1>
           <p>
             {zh
-              ? "每一页均基于产品官网与开源仓库公开资料整理，列出支持平台、定价模式与核心适用边界，不做商业赞助排名。"
-              : "Every page summarizes documented platforms, pricing models, and use-case boundaries from official product sources—no paid rankings."}
+              ? "每一页均核对官方最新定价页与技术文档，标明核验日期、上下文窗口、限额规则与适用场景，不做商业赞助排名。"
+              : "Every comparison is checked against official pricing and documentation with dated verification—zero paid placements."}
           </p>
         </header>
 
-        <section className="cat-related" aria-labelledby="compare-pairs-heading">
+        <section className="cat-related" aria-labelledby="compare-models-heading">
           <div className="cat-section-heading">
-            <h2 id="compare-pairs-heading">{zh ? `双品深度对比（${comparisons.length} 组）` : `Head-to-head comparisons (${comparisons.length})`}</h2>
+            <h2 id="compare-models-heading">{zh ? `旗舰 AI 模型与订阅档位对比（${modelComparisons.length} 组）` : `Frontier AI models & subscription plans (${modelComparisons.length})`}</h2>
           </div>
           <div className="geo-decision-grid">
-            {comparisons.map(pair => {
+            {modelComparisons.map(pair => (
+              <Link key={pair.id} href={getComparisonHref(pair.id, lang)} className="geo-decision-card geo-decision-card--link navo-reveal">
+                <div className="geo-compare-pair-top">
+                  <span className="studio-meta-pill" style={{ fontSize: 11.5 }}>{zh ? `核验 ${pair.verifiedAt}` : `Checked ${pair.verifiedAt}`}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </div>
+                <h3><span>{pair.left.name} <span className="geo-vs-badge">vs</span> {pair.right.name}</span></h3>
+                <p>{pair[lang].verdict}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="cat-related" aria-labelledby="compare-pairs-heading">
+          <div className="cat-section-heading">
+            <h2 id="compare-pairs-heading">{zh ? `产品双品深度对比（${productComparisons.length} 组）` : `Head-to-head product comparisons (${productComparisons.length})`}</h2>
+          </div>
+          <div className="geo-decision-grid">
+            {productComparisons.map(pair => {
               const left = getCatalogProduct(lang, pair.leftSlug);
               const right = getCatalogProduct(lang, pair.rightSlug);
               if (!left || !right) return null;
@@ -143,8 +178,8 @@ export default async function CompareIndexPage({ params }: Props) {
           <h2>{zh ? "收录与核验说明" : "Editorial standards"}</h2>
           <p>
             {zh
-              ? "产品信息均来自官网与公开文档，具体功能与价格以各产品官方页面为准。"
-              : "Product details are compiled from official documentation and repositories. Check each provider's site for current features and terms."}
+              ? "产品与模型信息均来自官网与公开文档，具体功能与价格以各厂商官方页面为准。"
+              : "Product and model details are compiled from official documentation and pricing pages. Check each provider's site for current features and terms."}
           </p>
           <p><Link href={`/${lang}/editorial-policy`}>{zh ? "了解 NavoKit 收录与更正原则" : "Read NavoKit's editorial policy"}</Link></p>
         </section>

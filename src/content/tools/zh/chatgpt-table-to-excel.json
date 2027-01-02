@@ -1,0 +1,22 @@
+{
+  "id": "chatgpt-table-to-excel",
+  "categoryId": "productivity",
+  "categoryName": "AI 表格导出",
+  "title": "ChatGPT 表格转 Excel (.xlsx & CSV)",
+  "subtitle": "自动提取整段 AI 回复中的多张表格，按标题分 Sheet 导出无水印真实 .xlsx 或 UTF-8 CSV。",
+  "tags": ["表格转Excel", "多Sheet", "本地工具"],
+  "features": [
+    "自动提取回复中的多张表格并分别生成独立工作表",
+    "首行冻结、自动适配列宽、数字类型可直接公式求和",
+    "免费不限次、零页脚水印、纯本地处理"
+  ],
+  "status": "available",
+  "processingNote": "表格解析与 .xlsx 生成完全在你的浏览器本地完成。",
+  "isFeatured": true,
+  "homePriority": 2,
+  "homeAccent": "green",
+  "homeIcon": "X",
+  "homePreviewTitle": "多 Sheet Excel",
+  "homePreviewText": "一键提取 AI 回复中的全部表格并导出无水印 .xlsx。",
+  "homePreviewMeta": "本地 .xlsx · CSV · TSV"
+}

@@ -8,7 +8,14 @@ import ProductCard from "@/components/catalog/ProductCard";
 import ProductLogo from "@/components/catalog/ProductLogo";
 import { getCatalogProduct, getPricingLabel, getProductCategories, getProductHref, getProductKindLabel } from "@/lib/catalog";
 import { getCategoryHref } from "@/lib/categoryRoutes";
-import { getAlternativeEligibleSlugs, getAlternativesHref, getComparison, getComparisonHref, getComparisons } from "@/lib/comparisons";
+import {
+  getAlternativeEligibleSlugs,
+  getAlternativesHref,
+  getBalancedRelatedComparisons,
+  getComparison,
+  getComparisonHref,
+  getComparisons,
+} from "@/lib/comparisons";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
 import { clampMetaDescription, clampMetaTitle, localizedCanonical, SITE_URL, siteSocialMetadata } from "@/lib/site";
 import type { Locale } from "@/types/catalog";
@@ -28,10 +35,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, pair } = await params;
   const entry = getComparison(pair);
   if (!entry) notFound();
+  const zh = lang === "zh";
+  const path = `/compare/${pair}`;
+
+  if (entry.kind === "model") {
+    const title = clampMetaTitle(
+      zh
+        ? `${entry.left.name} vs ${entry.right.name} 对比：定价、上下文与选型`
+        : `${entry.left.name} vs ${entry.right.name}: Pricing, Limits & Specs`,
+      " | NavoKit",
+      68,
+    );
+    const description = clampMetaDescription(entry[lang].verdict, 158);
+    return {
+      title,
+      description,
+      alternates: localizedCanonical(lang, path),
+      ...siteSocialMetadata(lang, path, title, description),
+    };
+  }
+
   const left = getCatalogProduct(lang, entry.leftSlug);
   const right = getCatalogProduct(lang, entry.rightSlug);
   if (!left || !right) notFound();
-  const zh = lang === "zh";
   const title = clampMetaTitle(
     zh
       ? `${left.name} vs ${right.name} 对比：平台与价格`
@@ -39,8 +65,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     " | NavoKit",
     68,
   );
-  const description = clampMetaDescription(entry[lang].verdict, 158);
-  const path = `/compare/${pair}`;
+  const rawDesc = !zh && entry[lang].verdict.length < 115
+    ? `${entry[lang].verdict} Compare platforms, pricing models, use cases, and official sources on NavoKit.`
+    : entry[lang].verdict;
+  const description = clampMetaDescription(rawDesc, 158);
   return {
     title,
     description,
@@ -53,16 +81,191 @@ export default async function ComparePage({ params }: Props) {
   const { lang, pair } = await params;
   const entry = getComparison(pair);
   if (!entry) notFound();
+
+  const zh = lang === "zh";
+  const copy = entry[lang];
+  const otherComparisons = getBalancedRelatedComparisons(entry.id, 4);
+  const url = `${SITE_URL}${getComparisonHref(entry.id, lang)}`;
+
+  const renderOtherComparisons = () =>
+    otherComparisons.length > 0 ? (
+      <section className="cat-related" aria-labelledby="more-comparisons-heading">
+        <div className="cat-section-heading">
+          <h2 id="more-comparisons-heading">{zh ? "更多对比" : "More comparisons"}</h2>
+        </div>
+        <div className="geo-inline-links">
+          {otherComparisons.map(item => {
+            if (item.kind === "model") {
+              return (
+                <Link key={item.id} className="geo-pill-link" href={getComparisonHref(item.id, lang)}>
+                  {item.left.name} vs {item.right.name}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              );
+            }
+            const a = getCatalogProduct(lang, item.leftSlug);
+            const b = getCatalogProduct(lang, item.rightSlug);
+            if (!a || !b) return null;
+            return (
+              <Link key={item.id} className="geo-pill-link" href={getComparisonHref(item.id, lang)}>
+                {a.name} vs {b.name}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+    ) : null;
+
+  if (entry.kind === "model") {
+    const relatedTool = getCatalogProduct(lang, entry.relatedToolSlug);
+    const schema = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          ...pageIdentity(url, lang),
+          name: `${entry.left.name} vs ${entry.right.name}`,
+          description: copy.verdict,
+          lastReviewed: entry.verifiedAt,
+          citation: entry.sources,
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: copy.faqs.map(faq => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        },
+        breadcrumbList([
+          { name: "NavoKit", url: `${SITE_URL}/${lang}` },
+          { name: zh ? "对比" : "Comparisons", url: `${SITE_URL}/${lang}/compare` },
+          { name: `${entry.left.name} vs ${entry.right.name}`, url },
+        ]),
+      ],
+    };
+
+    return (
+      <div className="site-shell">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
+        <SiteHeader lang={lang} />
+        <main id="main-content" className="marketing-container cat-page">
+          <nav className="cat-breadcrumb" aria-label={zh ? "面包屑导航" : "Breadcrumb"}>
+            <Link href={`/${lang}`}>NavoKit</Link><span aria-hidden="true">/</span>
+            <Link href={`/${lang}/compare`}>{zh ? "对比" : "Comparisons"}</Link><span aria-hidden="true">/</span>
+            <span aria-current="page">{entry.left.name} vs {entry.right.name}</span>
+          </nav>
+
+          <header className="cat-page-heading">
+            <h1>{entry.left.name} vs {entry.right.name}</h1>
+            <p>
+              {zh
+                ? `核验日期 ${entry.verifiedAt} · 基于官方定价页与公开技术文档整理核心规格、成本与选型边界。`
+                : `Verified ${entry.verifiedAt} against official pricing and documentation — specs, pricing, and practical decision rules.`}
+            </p>
+          </header>
+
+          <section className="geo-answer-box" aria-label={zh ? "快速结论" : "Quick comparison summary"}>
+            <span className="geo-answer-box__label">{zh ? "快速结论" : "Quick takeaway"}</span>
+            <p>{copy.verdict}</p>
+          </section>
+
+          <section className="cat-related" aria-labelledby="compare-table-heading">
+            <div className="cat-section-heading">
+              <h2 id="compare-table-heading">{zh ? "官方核验参数对比" : "Verified side-by-side specs"}</h2>
+            </div>
+            <div className="cat-category-table-wrap" role="region" aria-label={zh ? "模型参数对比表" : "Model comparison table"} tabIndex={0}>
+              <table className="cat-category-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{zh ? "对比维度" : "Dimension"}</th>
+                    <th scope="col">{entry.left.name} ({entry.left.vendor})</th>
+                    <th scope="col">{entry.right.name} ({entry.right.vendor})</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {entry.specs.map(row => (
+                    <tr key={row.labelEn}>
+                      <th scope="row">{zh ? row.labelZh : row.labelEn}</th>
+                      <td>{zh ? row.leftZh : row.leftEn}</td>
+                      <td>{zh ? row.rightZh : row.rightEn}</td>
+                    </tr>
+                  ))}
+                  <tr>
+                    <th scope="row">{zh ? "官方入口" : "Official docs"}</th>
+                    <td><a href={entry.left.officialUrl} target="_blank" rel="noopener noreferrer">{entry.left.vendor} <ArrowUpRight size={14} aria-hidden="true" /></a></td>
+                    <td><a href={entry.right.officialUrl} target="_blank" rel="noopener noreferrer">{entry.right.vendor} <ArrowUpRight size={14} aria-hidden="true" /></a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="cat-related" aria-labelledby="compare-decision-heading">
+            <div className="cat-section-heading">
+              <h2 id="compare-decision-heading">{zh ? "怎么选？" : "Which one fits your workload?"}</h2>
+            </div>
+            <div className="geo-decision-grid">
+              <div className="geo-decision-card">
+                <h3>{zh ? `优先选 ${entry.left.name} 的情况` : `Choose ${entry.left.name} if…`}</h3>
+                <ul>{copy.chooseAIf.map(point => <li key={point}>{point}</li>)}</ul>
+              </div>
+              <div className="geo-decision-card">
+                <h3>{zh ? `优先选 ${entry.right.name} 的情况` : `Choose ${entry.right.name} if…`}</h3>
+                <ul>{copy.chooseBIf.map(point => <li key={point}>{point}</li>)}</ul>
+              </div>
+            </div>
+          </section>
+
+          {relatedTool && (
+            <section className="cat-related" aria-labelledby="related-calc-heading">
+              <div className="cat-section-heading">
+                <h2 id="related-calc-heading">{zh ? "配套免费本地交互工具" : "Companion free local tool"}</h2>
+              </div>
+              <div className="cat-product-grid">
+                <ProductCard product={relatedTool} lang={lang} />
+              </div>
+            </section>
+          )}
+
+          <section className="cat-related" aria-labelledby="compare-faq-heading">
+            <div className="cat-section-heading">
+              <h2 id="compare-faq-heading">{zh ? "常见问题" : "Frequently asked questions"}</h2>
+            </div>
+            <div className="geo-faq-list">
+              {copy.faqs.map(faq => (
+                <div className="geo-faq-item" key={faq.question}>
+                  <h3>{faq.question}</h3>
+                  <p>{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {renderOtherComparisons()}
+
+          <section className="cat-detail-section cat-source-section">
+            <h2>{zh ? "核验来源与说明" : "Sources & verification"}</h2>
+            <p>
+              {zh
+                ? `参数与标价核验于 ${entry.verifiedAt}，整理自各厂商官方文档与公开定价页，不含任何商业赞助偏向。实时费率变更请以官网为准。`
+                : `Checked ${entry.verifiedAt} against official vendor documentation and pricing pages. No paid placements; verify live rates on official pages.`}
+            </p>
+            <p><Link href={`/${lang}/editorial-policy`}>{zh ? "查看 NavoKit 编辑与核验原则" : "Read NavoKit's editorial policy"}</Link></p>
+          </section>
+        </main>
+        <SiteFooter lang={lang} />
+      </div>
+    );
+  }
+
   const left = getCatalogProduct(lang, entry.leftSlug);
   const right = getCatalogProduct(lang, entry.rightSlug);
   if (!left || !right) notFound();
 
-  const zh = lang === "zh";
-  const copy = entry[lang];
   const category = getProductCategories(lang).find(item => item.id === entry.categoryId);
   const eligibleAlternatives = new Set(getAlternativeEligibleSlugs());
-  const otherComparisons = getComparisons().filter(item => item.id !== entry.id).slice(0, 4);
-  const url = `${SITE_URL}${getComparisonHref(entry.id, lang)}`;
   const sources = [...new Set([left.website, right.website, left.repository, right.repository].filter((s): s is string => Boolean(s)))];
 
   const schema = {
@@ -254,26 +457,7 @@ export default async function ComparePage({ params }: Props) {
           </div>
         </section>
 
-        {otherComparisons.length > 0 && (
-          <section className="cat-related" aria-labelledby="more-comparisons-heading">
-            <div className="cat-section-heading">
-              <h2 id="more-comparisons-heading">{zh ? "更多产品对比" : "More product comparisons"}</h2>
-            </div>
-            <div className="geo-inline-links">
-              {otherComparisons.map(item => {
-                const a = getCatalogProduct(lang, item.leftSlug);
-                const b = getCatalogProduct(lang, item.rightSlug);
-                if (!a || !b) return null;
-                return (
-                  <Link key={item.id} className="geo-pill-link" href={getComparisonHref(item.id, lang)}>
-                    {a.name} vs {b.name}
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        )}
+        {renderOtherComparisons()}
 
         <section className="cat-detail-section cat-source-section">
           <h2>{zh ? "说明与信息来源" : "Sources & editorial note"}</h2>

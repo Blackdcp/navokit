@@ -19,7 +19,7 @@ author: Black
 noindex: true
 ---
 
-### TL;DR
+## TL;DR
 
 - MemOS offers direct memory editing and contextual feedback without requiring a full runtime replacement.
 - Mem0 suits embedded in-process libraries or self-hosted services with explicit memory ID updates.

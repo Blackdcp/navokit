@@ -1,0 +1,22 @@
+{
+  "id": "claude-limit-calculator",
+  "categoryId": "productivity",
+  "categoryName": "AI Planning",
+  "title": "Claude Weekly Limit & Plan Calculator",
+  "subtitle": "Check 5-hour reset times, 7-day weekly usage, and compare Claude Pro, Max, Ultra, and API costs.",
+  "tags": ["Claude limit", "Max vs Ultra", "Reset planner"],
+  "features": [
+    "Shows 5-hour rolling reset times and weekly limit load",
+    "Compares Pro ($20), Max ($100 / 5x), and Ultra ($200 / 10x)",
+    "Estimates equivalent Opus 5.6 and Sonnet 5.6 API costs"
+  ],
+  "status": "available",
+  "processingNote": "All calculations run locally in your browser without signing into Claude.",
+  "isFeatured": false,
+  "homePriority": 7,
+  "homeAccent": "slate",
+  "homeIcon": "C",
+  "homePreviewTitle": "5h & Weekly Reset Planner",
+  "homePreviewText": "Model Claude Pro, Max, Ultra, and API break-even locally.",
+  "homePreviewMeta": "Zero login · Checked 2027-01"
+}

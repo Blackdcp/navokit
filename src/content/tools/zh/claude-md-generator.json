@@ -1,0 +1,22 @@
+{
+  "id": "claude-md-generator",
+  "categoryId": "coding",
+  "categoryName": "Agent 配置",
+  "title": "CLAUDE.md & AGENTS.md 生成器",
+  "subtitle": "一次填写项目栈与测试命令，同步导出 CLAUDE.md、AGENTS.md 与 .cursorrules 规范文件。",
+  "tags": ["CLAUDE.md", "AGENTS.md", ".cursorrules"],
+  "features": [
+    "单页同步生成 CLAUDE.md、AGENTS.md 与 .cursorrules",
+    "内置 Next.js、Python、Go 与 Rust 常见项目预设",
+    "可选一键注入反 AI 废话与严格自测纪律"
+  ],
+  "status": "available",
+  "processingNote": "所有配置文件均在你的浏览器本地拼接生成。",
+  "isFeatured": false,
+  "homePriority": 5,
+  "homeAccent": "slate",
+  "homeIcon": "#",
+  "homePreviewTitle": "三合一 Agent 规范",
+  "homePreviewText": "同步导出适配 Claude Code、Codex 与 Cursor 的指令文件。",
+  "homePreviewMeta": "Claude Code · Codex · Cursor"
+}

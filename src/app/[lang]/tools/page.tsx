@@ -67,13 +67,29 @@ export default async function ToolsPage({ params }: { params: Promise<{ lang: Lo
         <h1>{zh ? "发现下一个值得尝试的产品" : "Find something worth trying"}</h1>
         <p>{zh ? "关注有新想法、能解决具体问题的产品。按你的用途探索，看看它如何工作，再决定是否试一试。" : "Fresh ideas for specific tasks. Explore what a product does, where it fits, and whether it is right for your next project."}</p>
         <nav className="cat-inline-shortcuts" aria-label={zh ? "常用工具与对比" : "Shortcuts"}>
-          <span>{zh ? "直达" : "Shortcuts"}</span>
+          <span>{zh ? "免费本地工具" : "Free local tools"}</span>
+          <Link href={`/${lang}/tools/chatgpt-to-word`}>{zh ? "ChatGPT/DeepSeek 转 Word" : "ChatGPT to Word"}</Link>
+          <Link href={`/${lang}/tools/chatgpt-table-to-excel`}>{zh ? "ChatGPT 表格转 Excel" : "Table to Excel"}</Link>
+          <Link href={`/${lang}/tools/ai-text-cleaner`}>{zh ? "隐形字符与去 Markdown" : "AI Text Cleaner"}</Link>
           <Link href={`/${lang}/tools/ai-word-checker`}>{zh ? "AI 套话检测器" : "AI Buzzword Checker"}</Link>
+          <Link href={`/${lang}/tools/claude-md-generator`}>{zh ? "CLAUDE.md & AGENTS.md" : "CLAUDE.md & AGENTS.md"}</Link>
           <Link href={`/${lang}/tools/mermaid-to-image`}>{zh ? "Mermaid 转 PNG/SVG" : "Mermaid to PNG & SVG"}</Link>
-          <Link href={`/${lang}/tools/markdown-to-image/chatgpt-to-image`}>{zh ? "ChatGPT 回答转图片" : "ChatGPT to Image"}</Link>
-          <Link href={`/${lang}/compare`}>{zh ? "产品对比与替代方案" : "Comparisons & alternatives"}</Link>
+          <Link href={`/${lang}/tools/llm-vram-calculator`}>{zh ? "LLM VRAM 显存计算器" : "LLM VRAM Calculator"}</Link>
+          <Link href={`/${lang}/tools/claude-limit-calculator`}>{zh ? "Claude 限额计算器" : "Claude Limit Calculator"}</Link>
+          <Link href={`/${lang}/tools/json-to-toon`}>{zh ? "JSON 转 TOON" : "JSON to TOON"}</Link>
+          <Link href={`/${lang}/compare`}>{zh ? "产品与模型对比" : "Comparisons"}</Link>
         </nav>
       </header>
+      <section id="free-tools" className="cat-related" aria-labelledby="free-tools-heading" style={{ marginBottom: 40, paddingTop: 0, borderTop: 0 }}>
+        <div className="cat-section-heading">
+          <h2 id="free-tools-heading">{zh ? "NavoKit 免费浏览器本地工具（0 上传 · 免登录）" : "Free browser-local tools by NavoKit (zero upload, no login)"}</h2>
+        </div>
+        <div className="cat-product-grid">
+          {directoryProducts.filter(product => product.internalPath && !["ai-social-booster", "free-ai-video-generator"].includes(product.slug)).map(product => (
+            <ProductCard key={product.slug} product={product} lang={lang} compact />
+          ))}
+        </div>
+      </section>
       <Suspense fallback={<div className="cat-product-grid">{directoryProducts.map(product => <ProductCard key={product.slug} product={product} lang={lang} />)}</div>}><ProductDirectory products={directoryProducts} categories={categories} topics={topics} lang={lang} /></Suspense>
       <aside className="cat-submit-strip"><div><h2>{zh ? "有一个值得被看见的产品？" : "Building something worth discovering?"}</h2><p>{zh ? "提交产品信息，让更多人发现你的作品。" : "Tell us about it and help more people find your work."}</p></div><Link href={`/${lang}/submit`} className="cat-button cat-button--primary">{zh ? "提交产品" : "Submit a product"}<span aria-hidden="true">↗</span></Link></aside>
     </main>
