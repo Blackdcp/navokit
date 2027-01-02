@@ -65,10 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     " | NavoKit",
     68,
   );
-  const rawDesc = !zh && entry[lang].verdict.length < 115
-    ? `${entry[lang].verdict} Compare platforms, pricing models, use cases, and official sources on NavoKit.`
-    : entry[lang].verdict;
-  const description = clampMetaDescription(rawDesc, 158);
+  const description = clampMetaDescription(entry[lang].metaDescription ?? entry[lang].verdict);
   return {
     title,
     description,

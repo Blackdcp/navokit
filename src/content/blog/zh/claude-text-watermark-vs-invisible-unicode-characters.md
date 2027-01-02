@@ -1,6 +1,6 @@
 ---
 title: "Claude 统计文本水印 vs 隐形 Unicode 字符：技术真相与清理边界"
-description: "客观拆解剪贴板隐形 Unicode 字符（U+200B、U+00A0、U+202F）与 Anthropic 2026 Claude 统计词频水印的本质差异，讲清纯本地工具能清什么、不能清什么。"
+description: "客观拆解剪贴板隐形 Unicode 字符（U+200B、U+00A0、U+202F）与 Anthropic 2026 Claude 统计词频水印的本质差异，讲清纯本地工具能清什么、不能清什么，并给出透明安全的两步本地清理流程。"
 tldr: "AI 文本涉及两层完全不同的机制：第一层是剪贴板带来的零宽空格、异常空格与 Markdown 符号，可在浏览器本地 100% 透视清除；第二层是 Anthropic Claude 统计词频水印与 SynthID，编码在选词概率分布里，任何删字符工具都无法去除，绝不能轻信虚假承诺。"
 date: "2027-01-02"
 author: "NavoKit"

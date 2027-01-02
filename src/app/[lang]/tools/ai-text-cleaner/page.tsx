@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
   const description = clampMetaDescription(
     zh
-      ? "纯浏览器本地 X 光透视并清除 ChatGPT 与 Claude 文本中的零宽 Unicode 隐形字符、异常空格、破折号（—）与 Markdown 格式符号，诚实区分字符级与统计词频水印。"
+      ? "纯浏览器本地 X 光透视并清除 ChatGPT、DeepSeek 与 Claude 文本中的零宽 Unicode 隐形字符（U+200B、U+00A0）、异常空格、破折号（—）与 Markdown 格式符号，零上传并诚实区分字符级与统计词频水印。"
       : "Spot and remove hidden zero-width Unicode characters (U+200B, U+00A0), strip Markdown formatting, and replace AI em-dashes locally in your browser. Zero uploads.",
     158,
   );

@@ -1,4 +1,5 @@
 ---
+metaDescription: "同一段输入里，标点和关键推理步骤有必要经过同样多层计算吗？通过 Mixture-of-Depths（MoD）的固定容量路由和 Top-K 门控，了解模型如何选择参与当前层计算的 Token，并比较动态跳层与 MoE 专家选择对算力分配的影响。"
 title: "深度混合（Mixture-of-Depths, MoD）与动态路由：跳过 Token 节约 50% 算力的架构秘密"
 description: "为什么让每一个 Token 走完所有网络层是巨大的算力浪费？深度拆解 Google DeepMind 提出的 MoD 架构、固定容量路由机制与推理吞吐翻倍实战。"
 date: "2026-09-12"

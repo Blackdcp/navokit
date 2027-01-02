@@ -1,4 +1,5 @@
 ---
+metaDescription: "长文本请求一多，KV Cache 为什么会占满显存？从缓存大小的计算方法入手，对比 StreamingLLM 保留注意力汇聚点和近期内容的策略，以及 SnapKV 借助观测窗口筛选关键位置的方式，了解持续对话与长文档检索各自需要保留哪些信息。"
 title: "KV Cache 极致压缩技术：StreamingLLM 与 SnapKV 的显存减负实战"
 description: "为什么键值缓存（KV Cache）是大模型长文本并发的真正物理死穴？深度解析注意力汇聚元机制与聚合投票剪枝，实现 80% 显存断崖式直降。"
 date: "2026-08-29"

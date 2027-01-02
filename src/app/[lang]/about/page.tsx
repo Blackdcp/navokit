@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
   const { lang } = await params;
   const title = lang === "zh" ? "关于 NavoKit · 导航 + 工具" : "About NavoKit · Navigation + Tools";
   const description = lang === "zh"
-    ? "NavoKit 是发现新锐科技产品与实用内容的独立网站。通过产品、专题和动态，探索值得尝试的新体验。"
+    ? "NavoKit 是一个帮助读者发现新锐科技产品和实用工具的独立网站。了解我们如何挑选有明确用途的产品，按使用场景整理专题，为发布动态保留日期和来源。你也可以从这里进入产品库、阅读技术文章或推荐自己发现的新工具。"
     : "NavoKit is an independent place to discover emerging tech products and useful ideas through products, collections, and updates.";
   return { title, description, alternates: localizedCanonical(lang, "/about"), ...siteSocialMetadata(lang, "/about", title, description) };
 }

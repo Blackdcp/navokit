@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? "AI 模型、订阅套餐与产品对比总览 | NavoKit"
     : "AI Models, Plans & Product Comparisons Directory | NavoKit";
   const description = zh
-    ? "基于官方公开定价与文档整理的 2026–2027 旗舰 AI 模型（Opus 5.6、Sonnet 5.6、Gemini Helium、GPT-6.3 Astra）、Claude 套餐与新锐产品双品对比及替代方案。"
+    ? "基于官方公开定价与文档整理的 2026–2027 旗舰 AI 模型（Opus 5.6、Sonnet 5.6、Gemini Helium、GPT-6.3 Astra）、Claude 套餐与新锐产品双品对比，逐项核对价格、平台、上限与同类替代方案。"
     : "Compare verified AI models (Opus 5.6 vs Sonnet 5.6, Gemini Hydrogen vs Helium, Claude Max vs Ultra) alongside side-by-side products and alternatives.";
   return {
     title,

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
   const description = clampMetaDescription(
     zh
-      ? "免费浏览器本地生成器：填一次项目技术栈、构建测试命令与安全边界，同步生成 CLAUDE.md、AGENTS.md 与 .cursorrules，并内置反 AI 客套与废话规则。"
+      ? "免费浏览器本地 AI 编程 Agent 配置生成器：填一次项目技术栈、构建测试命令与禁区路径，同步导出 CLAUDE.md、AGENTS.md 与 .cursorrules，并可选一键注入反 AI 客套与废话规则，绝不上传仓库结构。"
       : "Build matching CLAUDE.md, AGENTS.md, and .cursorrules project files in seconds right in your browser. Includes test commands, safe path limits, and no-filler rules.",
     158,
   );

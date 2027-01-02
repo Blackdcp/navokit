@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? "Mermaid 流程图转 4x 高清 PNG / Figma 矢量 SVG | NavoKit"
     : "Mermaid to PNG & SVG — 4x HD & Figma-Safe Local Studio | NavoKit";
   const description = zh
-    ? "免费在线将 Mermaid 流程图、时序图、架构图、状态机和 ER 图转为 2x–4x 透明底 PNG 与原生 Figma 兼容 SVG（不丢字）。纯浏览器本地渲染，零上传零水印。"
+    ? "免费在浏览器本地将 Mermaid 流程图、时序图、架构图、状态机、ER 图与甘特图转为 2x–4x 透明底 PNG 与原生 Figma 兼容 SVG（不丢字），内置 4 套主题，免登录、零上传、无水印，适合技术文档与汇报。"
     : "Turn Mermaid flowcharts, sequence, state, ER, and Gantt diagrams into 2x–4x transparent PNGs or Figma-safe SVGs right in your browser. Free and zero uploads.";
   return {
     title,

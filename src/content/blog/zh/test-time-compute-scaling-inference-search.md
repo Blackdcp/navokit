@@ -1,4 +1,5 @@
 ---
+metaDescription: "推理时多给模型一些计算预算，应该生成更多候选答案，还是沿某条路径继续推导？从测试时计算扩展（Test-Time Compute Scaling）入手，了解蒙特卡洛树搜索与过程奖励模型如何筛选分支，以及何时需要提前停止或引入独立验证。"
 title: "测试时计算扩展（Test-Time Compute Scaling）：超越预训练时代的推理时强化学习搜索范式"
 description: "为什么预训练的 Scaling Law 正在遭遇边际递减？深度拆解蒙特卡洛树搜索（MCTS）、过程奖励模型（PRM）与「推理搜索前沿（ISF）」，用动态思考算力重塑大模型上限。"
 date: "2026-09-08"

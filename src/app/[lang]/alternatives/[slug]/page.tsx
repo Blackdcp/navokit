@@ -36,9 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     " | NavoKit",
     68,
   );
-  const description = zh
-    ? clampMetaDescription(`浏览与 ${product.name} 同属相关分类的 ${alternatives.length} 款经过核验的同类替代工具，系统对比支持平台、免费与付费定价模式、核心功能边界、适用人群与官方直达来源，帮你快速完成选型决策。`, 158)
-    : `Compare ${alternatives.length} verified alternatives to ${product.name} on NavoKit. Review platforms, free and paid tiers, practical use cases, and official links.`;
+  const categories = getProductCategories(lang).filter(item => product.categoryIds.includes(item.id));
+  const description = clampMetaDescription(zh
+    ? `寻找 ${product.name} 的替代方案？NavoKit 从「${categories.map(item => item.name).join("」「")}」中整理了 ${alternatives.length} 款相关产品。根据自己的任务对照各款工具的主要用途、支持平台和定价模式，查看是否需要安装、是否提供免费方案，再从产品详情页核对官方资料与使用条件。`
+    : `Explore ${alternatives.length} alternatives to ${product.name} on NavoKit. Compare use cases, pricing models, and supported platforms to find tools that fit your workflow.`
+  );
   const path = `/alternatives/${slug}`;
   return {
     title,

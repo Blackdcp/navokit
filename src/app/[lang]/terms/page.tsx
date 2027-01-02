@@ -7,7 +7,7 @@ import { localizedCanonical, SITE_URL, siteSocialMetadata, SUPPORT_EMAIL } from 
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "服务条款 | NavoKit" : "Terms of Service | NavoKit";
-  const description = lang === "zh" ? "了解 NavoKit 产品发现目录、技术文章内容、免费产品提交审核、外部产品链接与浏览器站内工具的完整使用条款与责任范围说明。" : "Terms for NavoKit product discovery, technical content, free product submissions, external links, and browser-local or AI-assisted site utilities.";
+  const description = lang === "zh" ? "使用 NavoKit 产品库、文章和站内工具前，请先阅读服务条款。了解免费提交产品后的审核方式、公开资料的展示范围以及访问第三方网站时需要核对的内容。条款还说明了用户上传素材的授权要求、AI 输出的使用限制和反馈渠道。" : "Terms for NavoKit product discovery, technical content, free product submissions, external links, and browser-local or AI-assisted site utilities.";
   return {
     title,
     description,

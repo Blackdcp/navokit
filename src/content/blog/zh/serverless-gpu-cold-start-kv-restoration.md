@@ -1,4 +1,5 @@
 ---
+metaDescription: "Serverless GPU 启动一次大模型推理服务，时间花在加载权重、初始化运行环境，还是恢复推理状态上？结合 GPUDirect 存储、CRIU 进程快照和 显存池化，梳理不同的恢复路径，比较常驻实例与按需启动在延迟和成本上的取舍。"
 title: "有状态 Serverless GPU: 终结大模型冷启动的秒级快照恢复与显存池化架构"
 description: "为什么传统无服务器架构在 GPU 大模型推理中遭遇 45 秒冷启动灾难？深入剖析 GPUDirect 存储、CRIU 进程快照与热态张量快照协议（WTSP），将 70B 大模型冷启动压缩至 200 毫秒。"
 date: "2026-10-01"

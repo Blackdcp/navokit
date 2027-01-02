@@ -1,4 +1,5 @@
 ---
+metaDescription: "为 RAG 应用选择向量检索方案时，如何兼顾数据同步、事务一致性和查询延迟？对比 PostgreSQL 的 pgvector 与 HNSW 索引、嵌入式 SQLite 的 sqlite-vec 扩展和独立向量数据库，按检索规模、部署环境与资源隔离需求做判断。"
 title: 向量数据库通用化终局：为什么 pgvector 和嵌入式 SQLite 正在吞噬独立向量引擎
 description: 纯向量数据库赛道的神话破灭：深度拆解“双数据库分布式同步梦魇”、PostgreSQL HNSW 性能平替与 SQLite 边缘本地向量革命。
 date: '2026-09-10'

@@ -1,6 +1,7 @@
 ---
 title: "Writing Clear Openings for Short Videos"
-description: "Practical short-video opening ideas, truthful draft review checklists, and the real limits of AI-assisted hook writing for creators."
+metaDescription: "Learn how to write a clear opening for a short video, test an AI-drafted hook against your first shot, and spot claims the footage cannot support."
+description: "Short-video opening ideas, draft review, and the limits of AI-assisted hook writing."
 date: "2026-07-24"
 intent: "tool_guide"
 difficulty: "advanced"

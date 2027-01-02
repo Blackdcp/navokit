@@ -1,4 +1,5 @@
 ---
+metaDescription: "当多个 AI 助手都要接入文件、数据库和外部服务时，Model Context Protocol（MCP）如何减少重复开发？沿着一次请求梳理宿主、客户端与服务器的分工，区分资源、提示词和工具，并了解工具调用前需要设置哪些授权边界。"
 title: "Model Context Protocol (MCP) 架构深度剖析：智能体与工具交互的标准革命"
 description: "为什么专有 Function Calling 是严重的架构技术债？深度拆解 Anthropic 推出的 MCP 协议如何以解耦架构重塑生产级 AI 智能体生态。"
 date: "2026-08-25"

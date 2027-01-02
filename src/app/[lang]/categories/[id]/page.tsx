@@ -29,9 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) notFound();
   const zh = lang === "zh";
   const title = zh ? `${category.name}产品与工具 | NavoKit` : `${category.name} products & tools | NavoKit`;
+  const examples = getCatalogProducts(lang).filter(item => item.categoryIds.includes(category.id))
+    .slice(0, 3).map(item => item.name).join("、");
   const description = clampMetaDescription(
     zh
-      ? `${category.description}在 NavoKit 集中浏览该分类下经过人工核验的新锐 AI 与效率产品，逐项对比支持平台、免费与付费定价模式、适用场景、同类替代方案与官方原始来源链接。`
+      ? `${category.description}在 NavoKit 的「${category.name}」分类中了解 ${examples} 等产品。对照用途、支持平台和定价方式，查看哪些产品提供免费方案，再从详情页了解账号、设备或部署要求，通过官方来源确认最新使用条件。`
       : `${category.description} Browse ${category.name.toLowerCase()} tools on NavoKit, compare platforms and pricing, and check official sources.`,
     158,
   );

@@ -8,7 +8,7 @@ import { localizedCanonical, SITE_URL, siteSocialMetadata, SUPPORT_EMAIL } from 
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "zh" }> }): Promise<Metadata> {
   const { lang } = await params;
   const title = lang === "zh" ? "联系 NavoKit" : "Contact NavoKit";
-  const description = lang === "zh" ? "通过邮件或表单向 NavoKit 推荐新产品、补充官方来源、更正过时页面信息，或反馈工具与网站的使用问题，我们将在人工核对后尽快处理。" : "Suggest a new tech product, share official sources, correct outdated details, or report an issue with NavoKit tools and guides for manual review.";
+  const description = lang === "zh" ? "想向 NavoKit 推荐产品、补充官方资料或反馈工具故障？这里提供产品提交表单和联系邮箱。更正信息时请附上相关页面地址、需要修改的内容及可靠来源。遇到页面异常时，请说明浏览器和具体操作步骤，方便我们复现问题。" : "Suggest a new tech product, share official sources, correct outdated details, or report an issue with NavoKit tools and guides for manual review.";
   return {
     title,
     description,
