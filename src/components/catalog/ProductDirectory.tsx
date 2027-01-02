@@ -125,12 +125,13 @@ export default function ProductDirectory({ products, categories, topics, lang }:
   }, [products]);
   const categoryIsEmpty = category !== "all" && (categoryCounts.get(category) ?? 0) === 0;
   const directoryIsEmpty = products.length === 0;
+  const queryTokens = useMemo(() => normalizedQuery ? normalizedQuery.split(/\s+/).filter(Boolean) : [], [normalizedQuery]);
   const filtered = useMemo(() => products.filter(product =>
     (category === "all" || product.categoryIds.includes(category)) &&
     (topic === "all" || product.topicIds.includes(topic)) &&
     (kind === "all" || product.kind === kind) &&
-    (!normalizedQuery || product.searchText.includes(normalizedQuery))
-  ), [products, category, topic, kind, normalizedQuery]);
+    (queryTokens.length === 0 || queryTokens.every(token => product.searchText.includes(token)))
+  ), [products, category, topic, kind, queryTokens]);
 
   const reset = () => {
     if (queryTimerRef.current !== null) {

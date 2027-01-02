@@ -290,8 +290,59 @@ const products: ProductEntry[] = [
   },
 ];
 
+const EDITORIAL_CATALOG_ORDER: readonly string[] = [
+  "pexo",
+  "flora",
+  "chatgpt-to-word",
+  "onlook",
+  "aqua-voice",
+  "markdown-to-image",
+  "msty",
+  "tucky",
+  "mermaid-to-image",
+  "granola",
+  "sloyd",
+  "llm-vram-calculator",
+  "rill",
+  "scira",
+  "chatgpt-table-to-excel",
+  "omi",
+  "lex",
+  "ai-text-cleaner",
+  "sim",
+  "velozity",
+  "claude-md-generator",
+  "undermind",
+  "willow-voice",
+  "ai-word-checker",
+  "krev",
+  "yonaris",
+  "claude-limit-calculator",
+  "hyper3d-rodin",
+  "enconvo",
+  "json-to-toon",
+  "exa",
+  "recall",
+  "voicewarp",
+  "looki-l1",
+  "asta",
+  "mochi-desktop-pet",
+  "odyssey",
+  "shift-calendar-alarm",
+  "airi",
+  "rosebud-ai",
+  "free-ai-video-generator",
+  "railmystery",
+  "ai-social-booster",
+];
+
+const editorialRank = new Map(EDITORIAL_CATALOG_ORDER.map((slug, index) => [slug, index]));
+const orderedProducts: ProductEntry[] = [...products].sort(
+  (a, b) => (editorialRank.get(a.slug) ?? 999) - (editorialRank.get(b.slug) ?? 999),
+);
+
 export function getCatalogProducts(lang: Locale): CatalogProduct[] {
-  return products.map(({ en, zh, ...product }) => ({ ...product, ...(lang === "zh" ? zh : en) }));
+  return orderedProducts.map(({ en, zh, ...product }) => ({ ...product, ...(lang === "zh" ? zh : en) }));
 }
 
 export function getCatalogProduct(lang: Locale, slug: string) {

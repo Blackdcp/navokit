@@ -6,6 +6,7 @@ import SiteHeader from "@/components/SiteHeader";
 import ProductDirectory, { type DirectoryProduct } from "@/components/catalog/ProductDirectory";
 import ProductCard from "@/components/catalog/ProductCard";
 import { getCatalogProducts, getProductCategories, getProductHref, getTopics, type Locale } from "@/lib/catalog";
+import { PRODUCT_TASK_ALIASES } from "@/lib/catalogMeta";
 import { localizedCanonical, siteSocialMetadata, SITE_URL } from "@/lib/site";
 import { breadcrumbList, pageIdentity, safeJsonLd } from "@/lib/schema";
 import "@/components/catalog/catalog.css";
@@ -44,10 +45,10 @@ export default async function ToolsPage({ params }: { params: Promise<{ lang: Lo
     internalPath: product.internalPath,
     searchText: [
       product.name,
-      product.slug,
       product.tagline,
       product.description,
       product.bestFor ?? "",
+      PRODUCT_TASK_ALIASES[product.slug] ?? "",
       ...product.features,
       ...product.categoryIds.map(id => categoryNameById.get(id) ?? ""),
     ].join(" ").toLocaleLowerCase(),

@@ -14,7 +14,7 @@ export type ProductCardItem = Pick<
 export function ProductCard({ product, lang, compact = false }: { product: ProductCardItem; lang: Locale; compact?: boolean }) {
   const category = getProductCategories(lang).find(item => item.id === product.categoryIds[0]);
   const rightMeta = product.internalPath
-    ? (lang === "zh" ? "免费工具" : "Free tool")
+    ? (lang === "zh" ? "站内直用 · 免费" : "Instant · Free")
     : getPricingLabel(product.pricing, lang);
   const showVisual = !compact && Boolean(productMedia[product.slug]?.image);
   return (
@@ -25,7 +25,7 @@ export function ProductCard({ product, lang, compact = false }: { product: Produ
           <ProductLogo product={product} size={44} />
           <div className="cat-card-heading">
             <h3>{product.name}</h3>
-            <span>{product.internalPath ? getProductKindLabel(product.kind, lang) : category?.name ?? getProductKindLabel(product.kind, lang)}</span>
+            <span>{category?.name ?? getProductKindLabel(product.kind, lang)}</span>
           </div>
         </div>
         <p>{product.tagline}</p>

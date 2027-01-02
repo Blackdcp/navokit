@@ -41,6 +41,21 @@ export function getProductKindLabel(kind: CatalogProduct["kind"], lang: Locale) 
   return labels[kind][lang === "zh" ? 1 : 0];
 }
 
+export const PRODUCT_TASK_ALIASES: Record<string, string> = {
+  "chatgpt-to-word": "docx word omml latex equation math deepseek 公式 论文 文档 导出",
+  "chatgpt-table-to-excel": "xlsx excel csv tsv sheet spreadsheet 表格 多表 导出",
+  "ai-text-cleaner": "unicode watermark zero-width u+200b nbsp markdown clean 隐形字符 零宽 水印 净化 去格式",
+  "ai-word-checker": "buzzword cliche delve tapestry claude prompt ai味 套话 腔调 润色",
+  "claude-md-generator": "claude.md agents.md cursorrules codex cursor 编程规范 配置",
+  "mermaid-to-image": "mermaid flowchart sequence diagram svg png 流程图 时序图 架构图",
+  "markdown-to-image": "markdown png card poster chatgpt 长图 卡片 海报 转图",
+  "llm-vram-calculator": "vram gpu 4090 5090 h100 mac ollama llama qwen deepseek 显存 显卡 本地部署",
+  "claude-limit-calculator": "claude pro max ultra 5-hour weekly quota limit 限额 额度 套餐 封顶",
+  "json-to-toon": "json toon token compress prompt 压缩 省token",
+  "free-ai-video-generator": "video prompt clip 短视频 文生视频",
+  "ai-social-booster": "social post x linkedin 小红书 社媒 文案",
+};
+
 export function getPricingLabel(pricing: CatalogProduct["pricing"], lang: Locale) {
   const labels = {
     free: ["Free", "免费"],

@@ -51,7 +51,11 @@ function UpdatesFeedFallback({
           </div>
         </div>
         <div className="updates-results-meta">
-          <span>{zh ? `${entries.length} 条内容 · 按日期排序` : `${entries.length} ${entries.length === 1 ? "entry" : "entries"} · Newest first`}</span>
+          <span>
+            {archive
+              ? (zh ? `${entries.length} 篇内容 · 精选实战指南优先` : `${entries.length} ${entries.length === 1 ? "article" : "articles"} · Practical guides first`)
+              : (zh ? `${entries.length} 条精选动态` : `${entries.length} curated ${entries.length === 1 ? "update" : "updates"}`)}
+          </span>
         </div>
       </div>
       <div className="updates-list">

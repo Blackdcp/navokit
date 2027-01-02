@@ -196,7 +196,11 @@ export default function UpdatesFeed({ lang, entries, topics, archive = false }: 
           {inputQuery.trim() && <button type="button" onClick={clearQuery} aria-label={zh ? `清除搜索：${inputQuery}` : `Clear search: ${inputQuery}`}><Search size={13} aria-hidden="true" /><span>{inputQuery}</span><X size={14} aria-hidden="true" /></button>}
         </div>}
         <div className="updates-results-meta">
-          <span role="status" aria-live="polite">{zh ? `${filtered.length} 条内容 · 按日期排序` : `${filtered.length} ${filtered.length === 1 ? "entry" : "entries"} · Newest first`}</span>
+          <span role="status" aria-live="polite">
+            {archive
+              ? (zh ? `${filtered.length} 篇内容 · 精选实战指南优先` : `${filtered.length} ${filtered.length === 1 ? "article" : "articles"} · Practical guides first`)
+              : (zh ? `${filtered.length} 条精选动态` : `${filtered.length} curated ${filtered.length === 1 ? "update" : "updates"}`)}
+          </span>
           {hasFilters && <button type="button" onClick={resetFilters}><X size={14} aria-hidden="true" />{zh ? "清除筛选" : "Clear filters"}</button>}
         </div>
       </div>

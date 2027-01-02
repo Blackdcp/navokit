@@ -63,9 +63,25 @@ export function getPostTopicIds(post: BlogPost): string[] {
   ])].filter(id => allowed.has(id));
 }
 
+function isCuratedEditorialArticle(entry: DiscoveryUpdate): boolean {
+  return entry.topicIds.length > 0 || (entry.productIds?.length ?? 0) > 0;
+}
+
+function ensureAnalysisInLeadWindow(entries: DiscoveryUpdate[], lang: "en" | "zh"): DiscoveryUpdate[] {
+  const analysisLabel = formatBlogIntent("industry_analysis", lang);
+  const topWindow = entries.slice(0, 12);
+  if (topWindow.some(item => item.label === analysisLabel)) return entries;
+  const candidateIndex = entries.findIndex((item, idx) => idx >= 12 && item.label === analysisLabel && isCuratedEditorialArticle(item));
+  if (candidateIndex === -1) return entries;
+  const next = [...entries];
+  const [promoted] = next.splice(candidateIndex, 1);
+  next.splice(Math.min(11, next.length), 0, promoted);
+  return next;
+}
+
 export function getArticleUpdates(lang: "en" | "zh"): DiscoveryUpdate[] {
   const topicNames = new Map(getTopics(lang).map(topic => [topic.id, topic.name]));
-  return getBlogPosts(lang)
+  const all = getBlogPosts(lang)
     .filter(post => !post.noindex)
     .map(post => {
       const topicIds = getPostTopicIds(post);
@@ -75,7 +91,7 @@ export function getArticleUpdates(lang: "en" | "zh"): DiscoveryUpdate[] {
         title: post.title,
         description: [...subjects, formatReadingTime(post, lang)].join(" · "),
         date: post.date,
-        kind: "article",
+        kind: "article" as const,
         label: formatBlogIntent(post.intent, lang),
         href: `/${lang}/blog/${post.slug}`,
         topicIds,
@@ -84,6 +100,10 @@ export function getArticleUpdates(lang: "en" | "zh"): DiscoveryUpdate[] {
         dateLabel: lang === "zh" ? "文章发布" : "Article published",
       };
     });
+  // Lead the archive with curated practical guides & topic-mapped articles, keeping unmapped essays in the archive tail.
+  const curated = all.filter(isCuratedEditorialArticle).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const archiveTail = all.filter(item => !isCuratedEditorialArticle(item)).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  return ensureAnalysisInLeadWindow([...curated, ...archiveTail], lang);
 }
 
 function hasVerifiedLaunchRecord(date?: string, source?: string): boolean {
@@ -102,6 +122,7 @@ function hasVerifiedLaunchRecord(date?: string, source?: string): boolean {
 
 export function getUpdates(lang: "en" | "zh"): DiscoveryUpdate[] {
   // A catalog entry or site collection date never manufactures a launch.
+  // Keep /updates focused on verified product launches + curated topic/tool-connected articles.
   const launches: DiscoveryUpdate[] = getCatalogProducts(lang)
     .filter(product => hasVerifiedLaunchRecord(product.launchDate, product.launchSource))
     .map(product => ({
@@ -119,5 +140,7 @@ export function getUpdates(lang: "en" | "zh"): DiscoveryUpdate[] {
       sourceLabel: "Product Hunt",
       dateLabel: lang === "zh" ? "PH 发布" : "PH launch",
     }));
-  return [...launches, ...getArticleUpdates(lang)].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const curatedArticles = getArticleUpdates(lang).filter(isCuratedEditorialArticle);
+  const merged = [...launches, ...curatedArticles].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  return ensureAnalysisInLeadWindow(merged, lang);
 }

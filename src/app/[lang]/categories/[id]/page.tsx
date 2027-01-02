@@ -29,7 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) notFound();
   const zh = lang === "zh";
   const title = zh ? `${category.name}产品与工具 | NavoKit` : `${category.name} products & tools | NavoKit`;
-  const examples = getCatalogProducts(lang).filter(item => item.categoryIds.includes(category.id))
+  const categoryItems = getCatalogProducts(lang).filter(item => item.categoryIds.includes(category.id));
+  const examples = [...categoryItems.filter(item => !item.internalPath), ...categoryItems.filter(item => item.internalPath)]
     .slice(0, 3).map(item => item.name).join("、");
   const description = clampMetaDescription(
     zh

@@ -1,14 +1,17 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
+import HomeInstantSearch, { type InstantSearchItem } from "../../components/HomeInstantSearch";
 import ProductLogo from "../../components/catalog/ProductLogo";
 import ProductVisual from "../../components/catalog/ProductVisual";
 import TopicVisual from "../../components/catalog/TopicVisual";
 import ArticleCover from "../../components/updates/ArticleCover";
 import { getCatalogProducts, getProductCategories, getProductHref, getTopics } from "../../lib/catalog";
+import { PRODUCT_TASK_ALIASES } from "../../lib/catalogMeta";
 import { getCategoryHref } from "../../lib/categoryRoutes";
-import { getUpdates } from "../../lib/discovery";
+import { getComparisonHref, getComparisons } from "../../lib/comparisons";
+import { getArticleUpdates, getUpdates } from "../../lib/discovery";
 import "../../components/catalog/catalog.css";
 import "./discovery-home.css";
 
@@ -30,10 +33,61 @@ export default function HomePage({ lang }: { lang: "en" | "zh" }) {
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
   const topics = getTopics(lang);
   const categories = getProductCategories(lang);
+  const categoryNameById = new Map(categories.map(c => [c.id, c.name]));
   const updates = getUpdates(lang);
   const articles = updates.filter(item => item.kind === "article").slice(0, 2);
   const featuredArticleIds = new Set(articles.map(item => item.id));
   const recent = updates.filter(item => !featuredArticleIds.has(item.id)).slice(0, 4);
+
+  const searchItems: InstantSearchItem[] = [
+    ...products.map(product => ({
+      id: `product:${product.slug}`,
+      kind: (product.internalPath ? "utility" : "product") as "utility" | "product",
+      title: product.name,
+      subtitle: product.tagline,
+      meta: product.internalPath
+        ? (zh ? "站内直用" : "Instant")
+        : (categoryNameById.get(product.categoryIds[0]) ?? "App"),
+      href: getProductHref(product, lang),
+      aliases: PRODUCT_TASK_ALIASES[product.slug] ?? "",
+    })),
+    ...getComparisons().map(pair => {
+      if (pair.kind === "model") {
+        return {
+          id: `compare:${pair.id}`,
+          kind: "compare" as const,
+          title: `${pair.left.name} vs ${pair.right.name}`,
+          subtitle: pair[lang].verdict,
+          meta: zh ? "对比" : "Compare",
+          href: getComparisonHref(pair.id, lang),
+          aliases: pair.id.replace(/-/g, " "),
+        };
+      }
+      const left = products.find(p => p.slug === pair.leftSlug);
+      const right = products.find(p => p.slug === pair.rightSlug);
+      return {
+        id: `compare:${pair.id}`,
+        kind: "compare" as const,
+        title: `${left?.name ?? pair.leftSlug} vs ${right?.name ?? pair.rightSlug}`,
+        subtitle: pair[lang].verdict,
+        meta: zh ? "对比" : "Compare",
+        href: getComparisonHref(pair.id, lang),
+        aliases: pair.id.replace(/-/g, " "),
+      };
+    }),
+    ...getArticleUpdates(lang)
+      .filter(a => a.topicIds.length > 0 || (a.productIds?.length ?? 0) > 0)
+      .slice(0, 24)
+      .map(article => ({
+        id: article.id,
+        kind: "guide" as const,
+        title: article.title,
+        subtitle: article.description,
+        meta: article.label,
+        href: article.href,
+        aliases: article.id.replace(/^article:/, "").replace(/-/g, " "),
+      })),
+  ];
   const spotlight = discoveries.find(product => product.slug === "pexo") ?? discoveries[0];
   const featuredSlugs = ["flora", "sloyd", "msty"];
   const moreFinds = [
@@ -54,12 +108,7 @@ export default function HomePage({ lang }: { lang: "en" | "zh" }) {
             <p>{zh ? "有新意的产品，有意思的用法。为你的下一次创作找点灵感。" : "Fresh products, thoughtful ideas, and practical tools for what you make next."}</p>
           </div>
           <div className="discover-search-area">
-            <form className="discover-search" action={`/${lang}/tools`}>
-              <Search size={18} aria-hidden="true" />
-              <label className="sr-only" htmlFor="home-search">{zh ? "搜索产品或用途" : "Search products or tasks"}</label>
-              <input id="home-search" name="q" type="search" placeholder={zh ? "搜索产品名称、用途或场景…" : "Search products, tasks, or workflows…"} />
-              <button type="submit" aria-label={zh ? "搜索产品" : "Search products"}><ArrowRight size={18} /></button>
-            </form>
+            <HomeInstantSearch lang={lang} items={searchItems} />
             <nav className="discover-quicklinks" aria-label={zh ? "常用入口" : "Popular shortcuts"}>
               <span>{zh ? "直达" : "Try"}</span>
               <Link href={`/${lang}/tools/chatgpt-to-word`}>{zh ? "ChatGPT 转 Word" : "ChatGPT to Word"}</Link>
