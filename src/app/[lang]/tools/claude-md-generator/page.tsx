@@ -158,7 +158,7 @@ export default async function ClaudeMdGeneratorPage({ params }: Props) {
     faqs: content.faqs,
     breadcrumbs: [
       { name: "NavoKit", url: `${SITE_URL}/${lang}` },
-      { name: zh ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
+      { name: zh ? "产品库" : "Products", url: `${SITE_URL}/${lang}/tools` },
       { name: zh ? "CLAUDE.md & AGENTS.md 生成器" : "CLAUDE.md & AGENTS.md Generator", url: pageUrl },
     ],
   });

@@ -162,7 +162,7 @@ export default async function ChatGptToWordPage({ params }: Props) {
     faqs: content.faqs,
     breadcrumbs: [
       { name: "NavoKit", url: `${SITE_URL}/${lang}` },
-      { name: zh ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
+      { name: zh ? "产品库" : "Products", url: `${SITE_URL}/${lang}/tools` },
       { name: zh ? "ChatGPT / DeepSeek 转 Word" : "ChatGPT & DeepSeek to Word", url: pageUrl },
     ],
   });

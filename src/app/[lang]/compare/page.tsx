@@ -9,7 +9,6 @@ import {
   getAlternativeEligibleSlugs,
   getAlternativesHref,
   getComparisonHref,
-  getComparisons,
   getModelComparisons,
   getProductComparisons,
 } from "@/lib/comparisons";
@@ -42,9 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CompareIndexPage({ params }: Props) {
   const { lang } = await params;
   const zh = lang === "zh";
-  const allComparisons = getComparisons();
   const modelComparisons = getModelComparisons();
   const productComparisons = getProductComparisons();
+  const allComparisons = [...productComparisons, ...modelComparisons];
   const alternativeSlugs = getAlternativeEligibleSlugs();
   const url = `${SITE_URL}/${lang}/compare`;
 
@@ -112,24 +111,6 @@ export default async function CompareIndexPage({ params }: Props) {
           </p>
         </header>
 
-        <section className="cat-related" aria-labelledby="compare-models-heading">
-          <div className="cat-section-heading">
-            <h2 id="compare-models-heading">{zh ? `旗舰 AI 模型与订阅档位对比（${modelComparisons.length} 组）` : `Frontier AI models & subscription plans (${modelComparisons.length})`}</h2>
-          </div>
-          <div className="geo-decision-grid">
-            {modelComparisons.map(pair => (
-              <Link key={pair.id} href={getComparisonHref(pair.id, lang)} className="geo-decision-card geo-decision-card--link navo-reveal">
-                <div className="geo-compare-pair-top">
-                  <span className="studio-meta-pill" style={{ fontSize: 11.5 }}>{zh ? `核验 ${pair.verifiedAt}` : `Checked ${pair.verifiedAt}`}</span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </div>
-                <h3><span>{pair.left.name} <span className="geo-vs-badge">vs</span> {pair.right.name}</span></h3>
-                <p>{pair[lang].verdict}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
         <section className="cat-related" aria-labelledby="compare-pairs-heading">
           <div className="cat-section-heading">
             <h2 id="compare-pairs-heading">{zh ? `产品双品深度对比（${productComparisons.length} 组）` : `Head-to-head product comparisons (${productComparisons.length})`}</h2>
@@ -153,6 +134,24 @@ export default async function CompareIndexPage({ params }: Props) {
                 </Link>
               );
             })}
+          </div>
+        </section>
+
+        <section className="cat-related" aria-labelledby="compare-models-heading">
+          <div className="cat-section-heading">
+            <h2 id="compare-models-heading">{zh ? `旗舰 AI 模型与订阅档位对比（${modelComparisons.length} 组）` : `Frontier AI models & subscription plans (${modelComparisons.length})`}</h2>
+          </div>
+          <div className="geo-decision-grid">
+            {modelComparisons.map(pair => (
+              <Link key={pair.id} href={getComparisonHref(pair.id, lang)} className="geo-decision-card geo-decision-card--link navo-reveal">
+                <div className="geo-compare-pair-top">
+                  <span className="studio-meta-pill" style={{ fontSize: 11.5 }}>{zh ? `核验 ${pair.verifiedAt}` : `Checked ${pair.verifiedAt}`}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </div>
+                <h3><span>{pair.left.name} <span className="geo-vs-badge">vs</span> {pair.right.name}</span></h3>
+                <p>{pair[lang].verdict}</p>
+              </Link>
+            ))}
           </div>
         </section>
 

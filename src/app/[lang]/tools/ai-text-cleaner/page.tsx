@@ -160,7 +160,7 @@ export default async function AiTextCleanerPage({ params }: Props) {
     faqs: content.faqs,
     breadcrumbs: [
       { name: "NavoKit", url: `${SITE_URL}/${lang}` },
-      { name: zh ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
+      { name: zh ? "产品库" : "Products", url: `${SITE_URL}/${lang}/tools` },
       { name: zh ? "AI 隐形字符与 Markdown 净化器" : "AI Text & Watermark Cleaner", url: pageUrl },
     ],
   });

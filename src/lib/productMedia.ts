@@ -18,6 +18,76 @@ export const productMedia: Record<string, ProductMedia> = {
     imageSourceUrl: "/images/tool-examples/markdown-social-card.png",
     checkedAt: "2026-10-09",
   },
+  "chatgpt-to-word": {
+    image: "/images/tool-examples/chatgpt-to-word-card.png",
+    imageAlt: {
+      en: "NavoKit ChatGPT & DeepSeek to Word converter turning Markdown and LaTeX math into an editable Word (.docx) document with OMML equations and bordered tables.",
+      zh: "NavoKit ChatGPT / DeepSeek 公式转 Word 示例，将 Markdown 与 LaTeX 公式导出为可编辑原生 OMML 公式与规整表格的 .docx 文档。",
+    },
+    sourceUrl: "https://www.navokit.com/en/tools/chatgpt-to-word",
+    imageSourceUrl: "/images/tool-examples/chatgpt-to-word-card.png",
+    checkedAt: "2027-01-02",
+  },
+  "chatgpt-table-to-excel": {
+    image: "/images/tool-examples/chatgpt-table-to-excel-card.png",
+    imageAlt: {
+      en: "NavoKit ChatGPT Table to Excel preview showing multiple detected AI tables exported into separate .xlsx worksheets.",
+      zh: "NavoKit ChatGPT 表格转 Excel 示例，展示自动提取多张表格并分 Sheet 导出无水印 .xlsx 工作簿。",
+    },
+    sourceUrl: "https://www.navokit.com/en/tools/chatgpt-table-to-excel",
+    imageSourceUrl: "/images/tool-examples/chatgpt-table-to-excel-card.png",
+    checkedAt: "2027-01-02",
+  },
+  "ai-text-cleaner": {
+    image: "/images/tool-examples/ai-text-cleaner-card.png",
+    imageAlt: {
+      en: "NavoKit AI Watermark & Markdown Cleaner using Unicode X-Ray to spot U+200B zero-width spaces and strip Markdown formatting locally.",
+      zh: "NavoKit AI 隐形字符与 Markdown 净化器示例，展示 Unicode X 光透视零宽空格并输出干净纯文本。",
+    },
+    sourceUrl: "https://www.navokit.com/en/tools/ai-text-cleaner",
+    imageSourceUrl: "/images/tool-examples/ai-text-cleaner-card.png",
+    checkedAt: "2027-01-02",
+  },
+  "claude-md-generator": {
+    image: "/images/tool-examples/claude-md-generator-card.png",
+    imageAlt: {
+      en: "NavoKit CLAUDE.md & AGENTS.md Generator exporting matching instructions for Claude Code, Codex, and Cursor.",
+      zh: "NavoKit CLAUDE.md & AGENTS.md 生成器示例，一次配置同步输出 Claude Code、Codex 与 Cursor 项目指令文件。",
+    },
+    sourceUrl: "https://www.navokit.com/en/tools/claude-md-generator",
+    imageSourceUrl: "/images/tool-examples/claude-md-generator-card.png",
+    checkedAt: "2027-01-02",
+  },
+  "llm-vram-calculator": {
+    image: "/images/tool-examples/llm-vram-calculator-card.png",
+    imageAlt: {
+      en: "NavoKit LLM VRAM & GPU Calculator breaking down model weights, KV cache, and hardware fit across NVIDIA GPUs and Apple Silicon Macs.",
+      zh: "NavoKit 本地大模型 VRAM 显存计算器示例，拆解权重、KV Cache 与显卡及 Mac 统一内存适配度。",
+    },
+    sourceUrl: "https://www.navokit.com/en/tools/llm-vram-calculator",
+    imageSourceUrl: "/images/tool-examples/llm-vram-calculator-card.png",
+    checkedAt: "2027-01-02",
+  },
+  "claude-limit-calculator": {
+    image: "/images/tool-examples/claude-limit-calculator-card.png",
+    imageAlt: {
+      en: "NavoKit Claude Weekly Limit & Plan Calculator comparing Pro ($20), Max ($100), and Ultra ($200) session and weekly capacities.",
+      zh: "NavoKit Claude 限额与套餐划算度计算器示例，对照 Pro、Max 与 Ultra 滚动窗口及每周容量。",
+    },
+    sourceUrl: "https://www.navokit.com/en/tools/claude-limit-calculator",
+    imageSourceUrl: "/images/tool-examples/claude-limit-calculator-card.png",
+    checkedAt: "2027-01-02",
+  },
+  "json-to-toon": {
+    image: "/images/tool-examples/json-to-toon-card.png",
+    imageAlt: {
+      en: "NavoKit JSON to TOON Converter compressing repeated JSON object keys into compact tabular TOON syntax to save prompt tokens.",
+      zh: "NavoKit JSON 转 TOON 转换器示例，将重复键名 JSON 数组压缩为紧凑 TOON 格式并实时测算 Token 节省率。",
+    },
+    sourceUrl: "https://www.navokit.com/en/tools/json-to-toon",
+    imageSourceUrl: "/images/tool-examples/json-to-toon-card.png",
+    checkedAt: "2027-01-02",
+  },
   "mermaid-to-image": {
     image: "/images/tool-examples/mermaid-diagram-card.png",
     imageAlt: {

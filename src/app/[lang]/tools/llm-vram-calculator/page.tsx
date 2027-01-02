@@ -160,7 +160,7 @@ export default async function LlmVramCalculatorPage({ params }: Props) {
     faqs: content.faqs,
     breadcrumbs: [
       { name: "NavoKit", url: `${SITE_URL}/${lang}` },
-      { name: zh ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
+      { name: zh ? "产品库" : "Products", url: `${SITE_URL}/${lang}/tools` },
       { name: zh ? "LLM VRAM 显存计算器" : "LLM VRAM Calculator", url: pageUrl },
     ],
   });

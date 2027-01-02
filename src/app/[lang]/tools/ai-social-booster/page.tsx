@@ -87,7 +87,7 @@ export default async function SocialBoosterPage({
       },
       breadcrumbList([
         { name: "NavoKit", url: `${SITE_URL}/${lang}` },
-        { name: lang === "zh" ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
+        { name: lang === "zh" ? "产品库" : "Products", url: `${SITE_URL}/${lang}/tools` },
         { name: lang === "zh" ? "AI 社交媒体文案生成器" : "AI Social Post Generator", url: `${SITE_URL}/${lang}/tools/ai-social-booster` },
       ]),
     ],

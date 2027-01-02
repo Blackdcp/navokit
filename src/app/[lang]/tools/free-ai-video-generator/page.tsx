@@ -78,7 +78,7 @@ export default async function AiVideoPage({
       },
       breadcrumbList([
         { name: "NavoKit", url: `${SITE_URL}/${lang}` },
-        { name: lang === "zh" ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
+        { name: lang === "zh" ? "产品库" : "Products", url: `${SITE_URL}/${lang}/tools` },
         { name: lang === "zh" ? "免费 AI 视频生成器" : "Free AI Video Generator", url: `${SITE_URL}/${lang}/tools/free-ai-video-generator` },
       ]),
     ],

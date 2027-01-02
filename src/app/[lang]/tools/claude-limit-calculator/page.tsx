@@ -155,7 +155,7 @@ export default async function ClaudeLimitCalculatorPage({ params }: Props) {
     faqs: content.faqs,
     breadcrumbs: [
       { name: "NavoKit", url: `${SITE_URL}/${lang}` },
-      { name: zh ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
+      { name: zh ? "产品库" : "Products", url: `${SITE_URL}/${lang}/tools` },
       { name: zh ? "Claude 限额计算器" : "Claude Limit Calculator", url: pageUrl },
     ],
   });

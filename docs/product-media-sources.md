@@ -26,6 +26,15 @@ Added on 2026-10-09 using the project's existing tool examples. Tool-specific ic
 | Tool | Card image | Existing source |
 | --- | --- | --- |
 | Markdown to Image | `/images/tool-examples/markdown-social-card.png` | Existing exported Markdown card, already used in the tool's examples. |
+| Mermaid to Image | `/images/tool-examples/mermaid-diagram-card.png` | NavoKit diagram preview card illustrating local Mermaid-to-PNG/SVG export. |
+| AI Buzzword Checker | `/images/tool-examples/ai-word-checker-card.png` | NavoKit buzzword scan preview card showing highlighted clichés and system prompt export. |
+| ChatGPT & DeepSeek to Word | `/images/tool-examples/chatgpt-to-word-card.png` | NavoKit preview card showing Markdown + LaTeX converted to editable Word OMML equations and bordered tables. |
+| ChatGPT Table to Excel | `/images/tool-examples/chatgpt-table-to-excel-card.png` | NavoKit preview card showing multi-sheet `.xlsx` export from AI tables. |
+| AI Watermark & Markdown Cleaner | `/images/tool-examples/ai-text-cleaner-card.png` | NavoKit preview card showing Unicode X-Ray code-point badges and cleaned plain text. |
+| CLAUDE.md & AGENTS.md Generator | `/images/tool-examples/claude-md-generator-card.png` | NavoKit preview card showing `CLAUDE.md`, `AGENTS.md`, and `.cursorrules` tabs. |
+| LLM VRAM & GPU Calculator | `/images/tool-examples/llm-vram-calculator-card.png` | NavoKit preview card showing weights + KV cache breakdown and GPU/Mac fit. |
+| Claude Weekly Limit & Plan Calculator | `/images/tool-examples/claude-limit-calculator-card.png` | NavoKit preview card comparing Claude Pro, Max, and Ultra session/weekly capacity. |
+| JSON to TOON Converter | `/images/tool-examples/json-to-toon-card.png` | NavoKit preview card showing two-way JSON ↔ TOON prompt token compression. |
 | AI Social Post Generator | `/images/tool-examples/social-workspace-launch.png` | Existing workspace example showing a launch brief and platform drafts. |
 | Free AI Video Generator | `/products/free-ai-video-generator/preview.jpg` | Browser capture of the final frame of `/images/tool-examples/ai-video-red-fox.mp4`, cropped to the image area with player controls excluded. No new generation request was made. |
 

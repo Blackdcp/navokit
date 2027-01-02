@@ -5,25 +5,10 @@ export default function SiteFooter({ lang }: { lang: string }) {
   const zh = lang === "zh";
   const groups = [
     {
-      title: zh ? "免费本地工具" : "Free Local Tools",
-      links: [
-        [zh ? "ChatGPT / DeepSeek 转 Word" : "ChatGPT to Word (.docx)", `/${lang}/tools/chatgpt-to-word`],
-        [zh ? "ChatGPT 表格转 Excel" : "ChatGPT Table to Excel", `/${lang}/tools/chatgpt-table-to-excel`],
-        [zh ? "AI 隐形字符与去格式净化" : "AI Text & Watermark Cleaner", `/${lang}/tools/ai-text-cleaner`],
-        [zh ? "AI 味/套话检测器" : "AI Buzzword Checker", `/${lang}/tools/ai-word-checker`],
-        [zh ? "CLAUDE.md & AGENTS.md 生成" : "CLAUDE.md & AGENTS.md", `/${lang}/tools/claude-md-generator`],
-        [zh ? "Mermaid 转 PNG / SVG" : "Mermaid to PNG & SVG", `/${lang}/tools/mermaid-to-image`],
-        [zh ? "Markdown 转图片卡片" : "Markdown to Image", `/${lang}/tools/markdown-to-image`],
-        [zh ? "本地大模型 VRAM 显存计算" : "LLM VRAM Calculator", `/${lang}/tools/llm-vram-calculator`],
-        [zh ? "Claude 限额与套餐计算器" : "Claude Limit Calculator", `/${lang}/tools/claude-limit-calculator`],
-        [zh ? "JSON 转 TOON 省 Token" : "JSON to TOON Converter", `/${lang}/tools/json-to-toon`],
-      ],
-    },
-    {
       title: zh ? "探索" : "Explore",
       links: [
         [zh ? "产品库" : "Products", `/${lang}/tools`],
-        [zh ? "产品与模型对比" : "Comparisons", `/${lang}/compare`],
+        [zh ? "产品对比" : "Comparisons", `/${lang}/compare`],
         [zh ? "专题" : "Collections", `/${lang}/topics`],
         [zh ? "更新动态" : "Updates", `/${lang}/updates`],
         [zh ? "文章" : "Articles", `/${lang}/blog`],

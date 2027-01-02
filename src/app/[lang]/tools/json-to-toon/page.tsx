@@ -153,7 +153,7 @@ export default async function JsonToToonPage({ params }: Props) {
     faqs: content.faqs,
     breadcrumbs: [
       { name: "NavoKit", url: `${SITE_URL}/${lang}` },
-      { name: zh ? "工具" : "Tools", url: `${SITE_URL}/${lang}/tools` },
+      { name: zh ? "产品库" : "Products", url: `${SITE_URL}/${lang}/tools` },
       { name: zh ? "JSON 转 TOON 转换器" : "JSON to TOON Converter", url: pageUrl },
     ],
   });

@@ -88,7 +88,7 @@ export default async function ChatExporterPage({
       },
       breadcrumbList([
         { name: "NavoKit", url: `${SITE_URL}/${resolvedParams.lang}` },
-        { name: zh ? "工具" : "Tools", url: `${SITE_URL}/${resolvedParams.lang}/tools` },
+        { name: zh ? "产品库" : "Products", url: `${SITE_URL}/${resolvedParams.lang}/tools` },
         { name: zh ? "Markdown 转图片" : "Markdown to Image", url: pageUrl },
       ]),
     ],

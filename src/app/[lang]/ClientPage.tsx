@@ -17,11 +17,23 @@ export default function HomePage({ lang }: { lang: "en" | "zh" }) {
   const products = getCatalogProducts(lang);
   const discoveries = products.filter(product => !product.internalPath);
   const utilities = products.filter(product => product.internalPath);
+  const featuredUtilitySlugs = [
+    "chatgpt-to-word",
+    "chatgpt-table-to-excel",
+    "ai-text-cleaner",
+    "markdown-to-image",
+    "mermaid-to-image",
+    "llm-vram-calculator",
+  ];
+  const featuredUtilities = featuredUtilitySlugs
+    .map(slug => utilities.find(item => item.slug === slug))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
   const topics = getTopics(lang);
   const categories = getProductCategories(lang);
   const updates = getUpdates(lang);
-  const recent = updates.slice(0, 4);
   const articles = updates.filter(item => item.kind === "article").slice(0, 2);
+  const featuredArticleIds = new Set(articles.map(item => item.id));
+  const recent = updates.filter(item => !featuredArticleIds.has(item.id)).slice(0, 4);
   const spotlight = discoveries.find(product => product.slug === "pexo") ?? discoveries[0];
   const featuredSlugs = ["flora", "sloyd", "msty"];
   const moreFinds = [
@@ -51,12 +63,9 @@ export default function HomePage({ lang }: { lang: "en" | "zh" }) {
             <nav className="discover-quicklinks" aria-label={zh ? "常用入口" : "Popular shortcuts"}>
               <span>{zh ? "直达" : "Try"}</span>
               <Link href={`/${lang}/tools/chatgpt-to-word`}>{zh ? "ChatGPT 转 Word" : "ChatGPT to Word"}</Link>
-              <Link href={`/${lang}/tools/chatgpt-table-to-excel`}>{zh ? "表格转 Excel" : "Table to Excel"}</Link>
-              <Link href={`/${lang}/tools/ai-text-cleaner`}>{zh ? "AI 隐形字符净化" : "AI Text Cleaner"}</Link>
-              <Link href={`/${lang}/tools/llm-vram-calculator`}>{zh ? "VRAM 显存计算" : "LLM VRAM Calc"}</Link>
+              <Link href={`/${lang}/tools/markdown-to-image`}>{zh ? "Markdown 转图片" : "Markdown to Image"}</Link>
               <Link href={`/${lang}/tools/mermaid-to-image`}>{zh ? "Mermaid 转图" : "Mermaid to Image"}</Link>
-              <Link href={`/${lang}/tools/ai-word-checker`}>{zh ? "AI 套话检测" : "AI Buzzword Checker"}</Link>
-              <Link href={`/${lang}/compare`}>{zh ? "模型与产品对比" : "Comparisons"}</Link>
+              <Link href={`/${lang}/compare`}>{zh ? "产品对比" : "Comparisons"}</Link>
             </nav>
           </div>
         </section>
@@ -153,8 +162,9 @@ export default function HomePage({ lang }: { lang: "en" | "zh" }) {
         <section className="marketing-container discover-utilities" aria-labelledby="utilities-heading">
           <div className="discover-section-heading">
             <h2 id="utilities-heading">{zh ? "我们的随手工具" : "A few tools of our own"}</h2>
+            <Link href={`/${lang}/tools?kind=utility`}>{zh ? "全部站内工具" : "All NavoKit tools"}<ArrowRight size={15} aria-hidden="true" /></Link>
           </div>
-          <div className="discover-utility-grid">{utilities.map(product => <Link href={getProductHref(product, lang)} key={product.slug}><ProductLogo product={product} size={38} /><div><h3>{product.name}</h3><p>{product.tagline}</p></div></Link>)}</div>
+          <div className="discover-utility-grid">{featuredUtilities.map(product => <Link href={getProductHref(product, lang)} key={product.slug}><ProductLogo product={product} size={38} /><div><h3>{product.name}</h3><p>{product.tagline}</p></div></Link>)}</div>
         </section>
       </main>
       <SiteFooter lang={lang} />
